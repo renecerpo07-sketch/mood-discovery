@@ -1,58 +1,62 @@
-/* eslint-disable @next/next/no-img-element -- catalog provider images */
 import Link from "next/link";
-import { ArrowRight, BookOpen, Clapperboard, Disc3, Tv } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { featured } from "@/lib/services/catalog";
 import { getUser } from "@/lib/supabase/server";
-import { MOODS } from "@/lib/recommendations/moods";
-import { Logo, Cover } from "@/components/layout/primitives";
-import { UniversalSearch } from "@/components/search/universal-search";
+import { Logo } from "@/components/layout/primitives";
 import { Rail } from "@/components/carousels/rail";
 import { AppFooter } from "@/components/navigation/sidebar";
-import { HeroReveal } from "@/components/layout/hero-reveal";
-import { Button } from "@/components/ui/button";
-import { itemHref } from "@/types/content";
-
-
-const CATEGORIES = [
-  { href: "/music", label: "Música", n: "01", text: "Canciones, artistas y álbumes de todo el mundo.", icon: Disc3 },
-  { href: "/movies", label: "Películas", n: "02", text: "Del clásico en blanco y negro al estreno de este viernes.", icon: Clapperboard },
-  { href: "/series", label: "Series", n: "03", text: "Historias largas para quedarse a vivir en ellas.", icon: Tv },
-  { href: "/books", label: "Libros", n: "04", text: "Por título, autor, ISBN, temática o editorial.", icon: BookOpen },
-];
+import { Hero } from "@/components/landing/hero";
+import { MoodSequence, WorldsStory } from "@/components/landing/story";
+import { Bento } from "@/components/landing/bento";
+import { ImageReveal, ScrollProgress } from "@/components/motion/scroll";
+import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
+import { TextReveal } from "@/components/motion/text-reveal";
+import { GlowButton } from "@/components/motion/glow-button";
+import { Aurora } from "@/components/motion/backgrounds";
+import { itemHref, type ContentItem } from "@/types/content";
 
 const STEPS = [
-  { n: "I", title: "Dinos qué te gusta", text: "Una canción, una película, una serie o un libro. O simplemente cómo te sientes hoy." },
-  { n: "II", title: "MOOD encuentra conexiones", text: "Comparamos géneros, temáticas, creadores, épocas e idiomas en catálogos reales y puntuamos la similitud." },
-  { n: "III", title: "Descubre con contexto", text: "Cada recomendación te dice por qué aparece: muy parecido, similar, relacionado o un desvío inesperado." },
+  { n: "01", title: "Dinos qué te gusta", text: "Una canción, una película, una serie o un libro. O simplemente cómo te sientes hoy." },
+  { n: "02", title: "MOOD encuentra conexiones", text: "Comparamos géneros, temáticas, creadores, épocas e idiomas en catálogos reales y puntuamos la similitud." },
+  { n: "03", title: "Descubre con contexto", text: "Cada recomendación explica por qué aparece: muy parecido, similar, relacionado o un desvío inesperado." },
 ];
 
 // Per-user content (session cookie) and live catalog data.
 export const dynamic = "force-dynamic";
 
+/** Interleave lists so the hero mixes covers from every world. */
+function mix(...lists: ContentItem[][]) {
+  const out: ContentItem[] = [];
+  const max = Math.max(...lists.map((l) => l.length));
+  for (let i = 0; i < max; i++) for (const l of lists) if (l[i]?.image) out.push(l[i]);
+  return out;
+}
+
 export default async function Landing() {
   const [data, session] = await Promise.all([featured(), getUser()]);
-  const posters = data.movies.filter((m) => m.image).slice(0, 7);
-  const lead = data.movies.find((m) => m.backdrop);
   const signedIn = Boolean(session);
+  const covers = mix(data.movies, data.music, data.books, data.series);
+  const lead = data.movies.find((m) => m.backdrop) ?? data.series.find((m) => m.backdrop);
 
   return (
-    <div className="min-h-screen bg-ivory">
-      <header className="sticky top-0 z-40 border-b border-transparent bg-ivory/80 backdrop-blur">
-        <nav className="mx-auto flex h-16 max-w-[1320px] items-center justify-between px-5 md:px-10" aria-label="Principal">
-          <Logo />
-          <ul className="hidden items-center gap-8 text-[14px] text-mocha md:flex">
-            <li><Link href="/discover" className="hover:text-charcoal">Descubrir</Link></li>
-            <li><Link href="/mood" className="hover:text-charcoal">Mood Explorer</Link></li>
-            <li><Link href="/discover/cross" className="hover:text-charcoal">Cross Discovery</Link></li>
-            <li><a href="#como-funciona" className="hover:text-charcoal">Cómo funciona</a></li>
+    <div className="min-h-screen overflow-x-clip bg-canvas">
+      <ScrollProgress />
+      <header className="fixed inset-x-0 top-0 z-50 px-3">
+        <nav className="glass mx-auto mt-3 flex h-14 max-w-[1240px] items-center justify-between rounded-full px-5 md:px-6" aria-label="Principal">
+          <Logo className="text-[22px]" />
+          <ul className="hidden items-center gap-7 text-[14px] text-soft md:flex">
+            <li><Link href="/discover" className="transition hover:text-fg">Descubrir</Link></li>
+            <li><Link href="/mood" className="transition hover:text-fg">Mood Explorer</Link></li>
+            <li><Link href="/radar" className="transition hover:text-fg">Radar</Link></li>
+            <li><Link href="/daily" className="transition hover:text-fg">Daily Mood</Link></li>
           </ul>
           <div className="flex items-center gap-2">
             {signedIn ? (
-              <Button nativeButton={false} className="h-9 rounded-full px-4" render={<Link href="/dashboard" />}>Mi dashboard</Button>
+              <Link href="/dashboard" className="inline-flex h-9 items-center rounded-full bg-fg px-4 text-sm font-semibold text-canvas transition hover:bg-lavender">Mi MOOD</Link>
             ) : (
               <>
-                <Button nativeButton={false} variant="ghost" className="h-9 rounded-full px-4" render={<Link href="/login" />}>Entrar</Button>
-                <Button nativeButton={false} className="h-9 rounded-full px-4" render={<Link href="/register" />}>Crear cuenta</Button>
+                <Link href="/login" className="hidden h-9 items-center rounded-full px-4 text-sm text-soft transition hover:text-fg sm:inline-flex">Entrar</Link>
+                <Link href="/register" className="inline-flex h-9 items-center rounded-full bg-fg px-4 text-sm font-semibold text-canvas transition hover:bg-lavender">Crear cuenta</Link>
               </>
             )}
           </div>
@@ -60,135 +64,80 @@ export default async function Landing() {
       </header>
 
       <main>
-        {/* HERO */}
-        <section className="mx-auto grid max-w-[1320px] gap-12 px-5 pb-20 pt-12 md:px-10 md:pt-20 lg:grid-cols-[1.05fr_1fr] lg:items-center">
-          <HeroReveal>
-            <p className="eyebrow mb-6">Plataforma de descubrimiento cultural</p>
-            <h1 className="text-balance font-heading text-[clamp(3rem,7.5vw,7rem)] font-extrabold leading-[0.9] tracking-[-0.055em] text-charcoal">
-              Find what feels <span className="italic text-mocha">like you.</span>
-            </h1>
-            <p className="mt-7 max-w-lg text-[17px] leading-relaxed text-mocha">
-              Música, películas, series y libros conectados por lo que de verdad te gusta y por cómo te sientes. Sin algoritmos opacos: cada recomendación explica su porqué.
-            </p>
-            <UniversalSearch size="lg" className="mt-10 max-w-xl" />
-            <div className="mt-5 flex flex-wrap gap-2 text-[13px] text-taupe">
-              <span>Prueba:</span>
-              {["Lost in Translation", "Rosalía", "Normal People", "Pedro Páramo"].map((s) => (
-                <Link key={s} href={`/discover?q=${encodeURIComponent(s)}`} className="underline decoration-sand underline-offset-4 hover:text-charcoal">{s}</Link>
-              ))}
-            </div>
-          </HeroReveal>
+        <Hero covers={covers} signedIn={signedIn} />
 
-          {posters.length >= 5 ? (
-            <HeroReveal delay={0.15} className="relative h-[460px] md:h-[560px]" aria-hidden>
-              {posters.slice(0, 5).map((p, i) => {
-                const pos = [
-                  "left-[4%] top-[6%] w-[38%] rotate-[-4deg]",
-                  "left-[34%] top-0 w-[36%] z-10 rotate-[2deg]",
-                  "right-0 top-[12%] w-[32%] rotate-[5deg]",
-                  "left-[14%] bottom-0 w-[34%] z-20 rotate-[3deg]",
-                  "right-[8%] bottom-[4%] w-[36%] rotate-[-3deg]",
-                ][i];
-                return (
-                  <Link key={p.ref} href={itemHref(p)} tabIndex={-1} className={`group absolute ${pos} transition-transform duration-700 hover:z-30 hover:-translate-y-2 hover:rotate-0`}>
-                    <Cover src={p.image} alt={p.title} category="movies" priority className="aspect-[2/3] shadow-[0_40px_70px_-30px_rgba(41,40,36,0.55)] ring-1 ring-charcoal/10" />
-                  </Link>
-                );
-              })}
-            </HeroReveal>
-          ) : (
-            <div className="hidden h-[460px] items-center justify-center rounded-3xl bg-charcoal p-10 lg:flex">
-              <p className="font-heading text-5xl font-extrabold leading-[0.95] tracking-tight text-ivory">Música.<br />Cine.<br />Series.<br /><span className="text-taupe">Libros.</span></p>
-            </div>
-          )}
-        </section>
+        <WorldsStory music={data.music} movies={data.movies} series={data.series} books={data.books} />
 
-        {/* CATEGORIES */}
-        <section className="border-y border-sand bg-paper">
-          <div className="mx-auto grid max-w-[1320px] md:grid-cols-4">
-            {CATEGORIES.map(({ href, label, n, text, icon: Icon }) => (
-              <Link key={href} href={href} className="group relative border-b border-sand px-5 py-10 transition-colors last:border-b-0 hover:bg-ivory md:border-b-0 md:border-r md:px-8 md:last:border-r-0">
-                <span className="font-heading text-xs tabular-nums text-taupe">{n}</span>
-                <Icon className="mt-8 size-6 text-mocha" strokeWidth={1.4} />
-                <p className="mt-4 font-heading text-2xl font-extrabold tracking-tight text-charcoal">{label}</p>
-                <p className="mt-2 max-w-[16rem] text-sm text-mocha">{text}</p>
-                <ArrowRight className="absolute right-6 top-10 size-4 text-taupe transition-transform group-hover:translate-x-1" />
-              </Link>
-            ))}
-          </div>
-        </section>
-
-        {/* MOODS */}
-        <section className="mx-auto max-w-[1320px] px-5 py-24 md:px-10">
-          <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-            <div>
-              <p className="eyebrow mb-4">Mood Explorer</p>
-              <h2 className="text-balance font-heading text-4xl font-extrabold tracking-[-0.04em] text-charcoal md:text-5xl">Empieza por cómo te sientes.</h2>
-              <p className="mt-5 max-w-md text-mocha">Elige un estado de ánimo y MOOD reúne música, películas, series y libros que lo acompañan.</p>
-            </div>
-            <div className="flex flex-wrap content-start gap-2.5">
-              {MOODS.map((m) => (
-                <Link key={m.id} href={`/mood?m=${m.id}`} className="group inline-flex items-baseline gap-3 rounded-full border border-sand bg-paper px-5 py-3 transition-all hover:-translate-y-0.5 hover:border-charcoal hover:bg-charcoal">
-                  <span className="font-heading text-lg font-bold text-charcoal group-hover:text-ivory">{m.label}</span>
-                  <span className="hidden text-xs text-taupe group-hover:text-sand md:inline">{m.line}</span>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* FEATURED */}
-        <section className="mx-auto max-w-[1320px] space-y-16 px-5 pb-24 md:px-10">
+        {/* Horizontal experiences */}
+        <section className="mx-auto max-w-[1320px] space-y-24 px-5 py-24 md:px-10">
+          <Rail eyebrow="Trending" title="Álbumes que suenan ahora" items={data.music.slice(0, 12)} wide />
+          <Rail eyebrow="Cinematic" title="Recomendaciones de cine" items={data.movies.slice(0, 16)} />
           {lead?.backdrop && (
-            <Link href={itemHref(lead)} className="group relative block overflow-hidden rounded-3xl">
-              <img src={lead.backdrop} alt="" className="h-[420px] w-full object-cover transition-transform duration-[1.5s] group-hover:scale-[1.02] md:h-[520px]" />
-              <div className="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-charcoal/30 to-transparent" />
-              <div className="absolute bottom-0 left-0 max-w-2xl p-8 md:p-12">
-                <p className="eyebrow !text-sand">Destacado de la semana</p>
-                <p className="mt-3 font-heading text-4xl font-extrabold tracking-tight text-ivory md:text-6xl">{lead.title}</p>
-                {lead.description && <p className="mt-4 line-clamp-2 text-sm text-sand md:text-base">{lead.description}</p>}
-                <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-ivory">Ver ficha y similares <ArrowRight className="size-4" /></span>
-              </div>
+            <Link href={itemHref(lead)} className="group block" data-cursor="card" data-cursor-label="VIEW DETAILS">
+              <ImageReveal src={lead.backdrop} alt="" from="center" className="h-[440px] md:h-[600px]" rounded="rounded-[32px]">
+                <div className="absolute inset-0 bg-gradient-to-t from-canvas via-canvas/40 to-transparent" />
+                <div className="absolute bottom-0 left-0 max-w-2xl p-8 md:p-14">
+                  <p className="eyebrow !text-lavender">Editorial · destacado de la semana</p>
+                  <p className="mt-3 font-display text-4xl font-extrabold tracking-[-0.04em] text-fg md:text-7xl">{lead.title}</p>
+                  {lead.description && <p className="mt-4 line-clamp-2 text-sm text-soft md:text-base">{lead.description}</p>}
+                  <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-fg">
+                    Ver ficha y similares <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+                  </span>
+                </div>
+              </ImageReveal>
             </Link>
           )}
-          <Rail eyebrow="Recomendaciones destacadas" title="Películas en tendencia" items={data.movies.slice(1, 16)} />
-          <Rail eyebrow="Descubrimientos" title="Series mejor valoradas" items={data.series.slice(0, 15)} />
-          <Rail eyebrow="Novedades" title="Álbumes recién publicados" items={data.music.slice(0, 10)} />
-          <Rail eyebrow="Para leer" title="Literatura reciente en español" items={data.books.slice(0, 15)} />
+          <Rail eyebrow="Hidden gems" title="Series para quedarse a vivir" items={data.series.slice(0, 15)} />
+          <Rail eyebrow="Bookshelf" title="Libros populares" items={data.books.slice(0, 15)} />
           {data.errors.length > 0 && data.movies.length === 0 && (
-            <p className="rounded-2xl border border-dashed border-sand p-6 text-center text-sm text-mocha">Los catálogos no están disponibles en este momento. Vuelve a intentarlo más tarde.</p>
+            <p className="rounded-2xl border border-dashed border-line p-6 text-center text-sm text-soft">Los catálogos no están disponibles en este momento. Vuelve a intentarlo más tarde.</p>
           )}
         </section>
 
-        {/* HOW IT WORKS */}
-        <section id="como-funciona" className="bg-charcoal text-ivory">
-          <div className="mx-auto max-w-[1320px] px-5 py-24 md:px-10">
-            <p className="eyebrow !text-taupe mb-4">Cómo funciona</p>
-            <h2 className="max-w-3xl text-balance font-heading text-4xl font-extrabold tracking-[-0.04em] md:text-5xl">Recomendaciones que se explican solas.</h2>
-            <ol className="mt-16 grid gap-10 md:grid-cols-3">
+        <MoodSequence />
+
+        {/* Tools bento */}
+        <section className="mx-auto max-w-[1320px] px-5 py-28 md:px-10">
+          <Reveal kind="fade" className="eyebrow mb-3 !text-lavender">Herramientas</Reveal>
+          <TextReveal as="h2" text="Todo lo que MOOD puede hacer por ti." className="mb-12 max-w-3xl font-display text-4xl font-extrabold tracking-[-0.045em] text-fg md:text-6xl" />
+          <Bento covers={covers.slice(3)} />
+        </section>
+
+        {/* How it works */}
+        <section id="como-funciona" className="relative overflow-hidden border-y border-line bg-surface">
+          <Aurora intensity={0.25} />
+          <div className="relative mx-auto max-w-[1320px] px-5 py-28 md:px-10">
+            <Reveal kind="fade" className="eyebrow mb-4 !text-lavender">Cómo funciona</Reveal>
+            <TextReveal as="h2" by="char" text="Recomendaciones que se explican solas." className="max-w-3xl font-display text-4xl font-extrabold tracking-[-0.045em] text-fg md:text-6xl" />
+            <Stagger as="ol" className="mt-16 grid gap-10 md:grid-cols-3" stagger={0.15}>
               {STEPS.map((s) => (
-                <li key={s.n} className="border-t border-mocha pt-6">
-                  <span className="font-heading text-sm text-taupe">{s.n}</span>
-                  <p className="mt-4 font-heading text-xl font-bold">{s.title}</p>
-                  <p className="mt-2 text-sm leading-relaxed text-sand">{s.text}</p>
-                </li>
+                <StaggerItem as="li" key={s.n} kind="blur" className="border-t border-line pt-6">
+                  <span className="gradient-text font-heading text-sm">{s.n}</span>
+                  <p className="mt-4 font-heading text-xl font-bold text-fg">{s.title}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-soft">{s.text}</p>
+                </StaggerItem>
               ))}
-            </ol>
-            <p className="mt-14 max-w-2xl text-xs leading-relaxed text-taupe">
-              El motor de MOOD funciona con reglas transparentes sobre metadatos públicos de cada catálogo. No es un modelo de inteligencia artificial y no utiliza contenido protegido para entrenar modelos.
+            </Stagger>
+            <p className="mt-14 max-w-2xl text-xs leading-relaxed text-subtle">
+              El motor de MOOD funciona con reglas transparentes sobre metadatos públicos de cada catálogo. No utiliza contenido protegido para entrenar modelos.
             </p>
           </div>
         </section>
 
         {/* CTA */}
-        <section className="mx-auto max-w-[1320px] px-5 py-28 text-center md:px-10">
-          <h2 className="mx-auto max-w-3xl text-balance font-heading text-4xl font-extrabold tracking-[-0.04em] text-charcoal md:text-6xl">Tu universo cultural, en un solo lugar.</h2>
-          <p className="mx-auto mt-5 max-w-lg text-mocha">Guarda favoritos, crea colecciones, valora lo que descubres y deja que tu perfil afine cada recomendación.</p>
-          <div className="mt-10 flex flex-wrap justify-center gap-3">
-            <Button nativeButton={false} className="h-12 rounded-full px-7 text-[15px]" render={<Link href={signedIn ? "/dashboard" : "/register"} />}>
-              {signedIn ? "Ir a mi dashboard" : "Crear mi cuenta"} <ArrowRight />
-            </Button>
-            <Button nativeButton={false} variant="outline" className="h-12 rounded-full bg-paper px-7 text-[15px]" render={<Link href="/discover" />}>Explorar sin cuenta</Button>
+        <section className="relative overflow-hidden px-5 py-36 text-center md:px-10">
+          <Aurora intensity={0.45} />
+          <div className="relative">
+            <TextReveal as="h2" text="Your cultural universe, in one place." gradientWords={["universe,"]} className="mx-auto max-w-4xl font-display text-4xl font-extrabold tracking-[-0.045em] text-fg md:text-7xl" />
+            <Reveal kind="blur" delay={0.2}>
+              <p className="mx-auto mt-6 max-w-lg text-soft">Guarda favoritos, crea colecciones, valora lo que descubres y deja que tu perfil afine cada recomendación.</p>
+              <div className="mt-11 flex flex-wrap justify-center gap-3">
+                <GlowButton href={signedIn ? "/dashboard" : "/register"}>
+                  {signedIn ? "Explore my MOOD" : "Crear mi cuenta"} <ArrowRight className="size-4" />
+                </GlowButton>
+                <GlowButton href="/discover" variant="ghost">Explorar sin cuenta</GlowButton>
+              </div>
+            </Reveal>
           </div>
         </section>
       </main>

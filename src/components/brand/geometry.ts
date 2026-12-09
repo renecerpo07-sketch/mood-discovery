@@ -1,17 +1,20 @@
 /**
  * MOOD brand geometry — "Intersección".
  * Two rings of equal size overlap: what you feel ∩ what you discover. The lens where they meet
- * is the only filled shape and always carries the accent (Mocha). Pure math, no assets, so the
+ * is the only filled shape and always carries the accent gradient (violet → pink). Pure math, no assets, so the
  * same mark renders in React, in static SVG files and inside OG/app-icon images.
  */
 
 export const BRAND = {
-  ivory: "#F5F1EA",
-  sand: "#DED5C8",
-  taupe: "#A69A88",
-  mocha: "#62594E",
-  charcoal: "#292824",
-  paper: "#FBF9F5",
+  canvas: "#101014",
+  surface: "#181820",
+  panel: "#20202A",
+  line: "#30303D",
+  fg: "#F8F7FC",
+  soft: "#A1A1B2",
+  violet: "#A78BFA",
+  pink: "#F0ABFC",
+  lavender: "#C4B5FD",
 } as const;
 
 export interface RingsGeometry {
@@ -48,11 +51,12 @@ export const MARK = rings(15, 6, 16, 1);
 export const WORD_OO = rings(12.5, 5, 14.5);
 
 /** Standalone SVG markup of the mark, e.g. for /public/brand files and favicons. */
-export function markSvg({ fg = BRAND.charcoal, accent = BRAND.mocha, bg, radius = 0.24, size = 64 }: { fg?: string; accent?: string; bg?: string; radius?: number; size?: number } = {}) {
+export function markSvg({ fg = BRAND.fg, accent = BRAND.violet, accent2 = BRAND.pink, bg, radius = 0.24, size = 64 }: { fg?: string; accent?: string; accent2?: string; bg?: string; radius?: number; size?: number } = {}) {
   const g = MARK;
   const scale = (size * 0.78) / g.width;
   const tx = (size - g.width * scale) / 2;
   const ty = (size - g.height * scale) / 2;
   const rect = bg ? `<rect width="${size}" height="${size}" rx="${size * radius}" fill="${bg}"/>` : "";
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}">${rect}<g transform="translate(${tx.toFixed(2)} ${ty.toFixed(2)}) scale(${scale.toFixed(4)})"><path d="${g.lens}" fill="${accent}"/><circle cx="${g.cx1}" cy="${g.cy}" r="${g.r}" fill="none" stroke="${fg}" stroke-width="${g.stroke}"/><circle cx="${g.cx2}" cy="${g.cy}" r="${g.r}" fill="none" stroke="${fg}" stroke-width="${g.stroke}"/></g></svg>`;
+  const defs = `<defs><linearGradient id="mood-lens" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${accent}"/><stop offset="1" stop-color="${accent2}"/></linearGradient></defs>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}">${defs}${rect}<g transform="translate(${tx.toFixed(2)} ${ty.toFixed(2)}) scale(${scale.toFixed(4)})"><path d="${g.lens}" fill="url(#mood-lens)"/><circle cx="${g.cx1}" cy="${g.cy}" r="${g.r}" fill="none" stroke="${fg}" stroke-width="${g.stroke}"/><circle cx="${g.cx2}" cy="${g.cy}" r="${g.r}" fill="none" stroke="${fg}" stroke-width="${g.stroke}"/></g></svg>`;
 }

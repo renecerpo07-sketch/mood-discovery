@@ -137,13 +137,13 @@ function Select({ value, onChange, options, label }: { value: string; onChange: 
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="h-9 appearance-none rounded-full border border-sand bg-paper pl-3.5 pr-8 text-[13px] text-charcoal outline-none transition-colors hover:border-taupe focus-visible:border-taupe"
+        className="h-9 appearance-none rounded-full border border-line bg-panel pl-3.5 pr-8 text-[13px] text-fg outline-none transition-colors hover:border-subtle focus-visible:border-subtle"
       >
         {options.map((o) => (
           <option key={o.value} value={o.value}>{o.label}</option>
         ))}
       </select>
-      <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[10px] text-taupe">▼</span>
+      <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[10px] text-subtle">▼</span>
     </label>
   );
 }
@@ -226,17 +226,17 @@ export function CatalogFinder({ category }: { category: Category }) {
   return (
     <div>
       <form onSubmit={submit} role="search" className="flex flex-col gap-3 md:flex-row md:items-center">
-        <div className="flex h-12 flex-1 items-center gap-3 rounded-full border border-sand bg-paper pl-5 pr-1.5 focus-within:border-taupe">
-          <Search className="size-4 shrink-0 text-taupe" />
-          <input value={input} onChange={(e) => setInput(e.target.value)} placeholder={cfg.placeholder} maxLength={200} aria-label={cfg.placeholder} className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-taupe" />
+        <div className="flex h-12 flex-1 items-center gap-3 rounded-full border border-line bg-panel pl-5 pr-1.5 focus-within:border-subtle">
+          <Search className="size-4 shrink-0 text-subtle" />
+          <input value={input} onChange={(e) => setInput(e.target.value)} placeholder={cfg.placeholder} maxLength={200} aria-label={cfg.placeholder} className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-subtle" />
           {input && (
-            <button type="button" aria-label="Borrar búsqueda" onClick={() => { setInput(""); update({ q: "" }); }} className="rounded-full p-1.5 text-taupe hover:text-charcoal">
+            <button type="button" aria-label="Borrar búsqueda" onClick={() => { setInput(""); update({ q: "" }); }} className="rounded-full p-1.5 text-subtle hover:text-fg">
               <X className="size-4" />
             </button>
           )}
           <Button type="submit" className="h-9 rounded-full px-4">Buscar</Button>
         </div>
-        <Button type="button" variant="outline" className="h-12 rounded-full bg-paper px-5" onClick={() => setShowFilters((s) => !s)} aria-expanded={showFilters}>
+        <Button type="button" variant="outline" className="h-12 rounded-full bg-panel px-5" onClick={() => setShowFilters((s) => !s)} aria-expanded={showFilters}>
           <SlidersHorizontal /> Filtros {activeFilters ? `(${activeFilters})` : ""}
         </Button>
       </form>
@@ -247,7 +247,7 @@ export function CatalogFinder({ category }: { category: Category }) {
         ))}
         {!q && lists && (
           <>
-            <span className="mx-1 h-5 w-px bg-sand" />
+            <span className="mx-1 h-5 w-px bg-line" />
             {lists.map((l) => (
               <Chip key={l.value || "default"} active={list === l.value} onClick={() => update({ list: l.value })}>{l.label}</Chip>
             ))}
@@ -256,11 +256,11 @@ export function CatalogFinder({ category }: { category: Category }) {
       </div>
 
       {showFilters && (
-        <div className="mt-4 space-y-4 rounded-2xl border border-sand bg-paper/70 p-4">
+        <div className="mt-4 space-y-4 rounded-2xl border border-line bg-panel/70 p-4">
           {cfg.apiGenres && (
             <div className="flex flex-wrap gap-2">
-              {genresApi.error && <p className="w-full text-xs text-taupe">No pudimos cargar los géneros.</p>}
-              {genresApi.loading && <Loader2 className="size-4 animate-spin text-taupe" />}
+              {genresApi.error && <p className="w-full text-xs text-subtle">No pudimos cargar los géneros.</p>}
+              {genresApi.loading && <Loader2 className="size-4 animate-spin text-subtle" />}
               {genresApi.data?.map((g) => {
                 const selected = genre.split(",").filter(Boolean);
                 const on = selected.includes(String(g.id));
@@ -280,7 +280,7 @@ export function CatalogFinder({ category }: { category: Category }) {
                   </Chip>
                 );
               })}
-              {q && <p className="w-full text-xs text-taupe">Los géneros se aplican al explorar (sin texto de búsqueda).</p>}
+              {q && <p className="w-full text-xs text-subtle">Los géneros se aplican al explorar (sin texto de búsqueda).</p>}
             </div>
           )}
           {cfg.genreChips && (
@@ -294,7 +294,7 @@ export function CatalogFinder({ category }: { category: Category }) {
           )}
           <div className="flex flex-wrap items-center gap-2">
             {cfg.years && (
-              <label className="inline-flex items-center gap-2 text-[13px] text-mocha">
+              <label className="inline-flex items-center gap-2 text-[13px] text-soft">
                 Año
                 <input
                   type="number"
@@ -304,7 +304,7 @@ export function CatalogFinder({ category }: { category: Category }) {
                   value={year}
                   onChange={(e) => update({ year: e.target.value.slice(0, 4) })}
                   placeholder="2026"
-                  className="h-9 w-24 rounded-full border border-sand bg-paper px-3.5 text-charcoal outline-none focus:border-taupe"
+                  className="h-9 w-24 rounded-full border border-line bg-panel px-3.5 text-fg outline-none focus:border-subtle"
                 />
               </label>
             )}
@@ -323,7 +323,7 @@ export function CatalogFinder({ category }: { category: Category }) {
 
       <div className="mt-8">
         {q && !loading && !error && (
-          <p className="mb-5 text-sm text-mocha">
+          <p className="mb-5 text-sm text-soft">
             {total ? `${total.toLocaleString("es")} resultados para «${q}»` : null}
           </p>
         )}
@@ -341,7 +341,7 @@ export function CatalogFinder({ category }: { category: Category }) {
         )}
         {hasMore && (
           <div className="mt-12 flex justify-center">
-            <Button variant="outline" className="h-11 rounded-full bg-paper px-6" onClick={loadMore} disabled={loading}>
+            <Button variant="outline" className="h-11 rounded-full bg-panel px-6" onClick={loadMore} disabled={loading}>
               {loading ? <Loader2 className="animate-spin" /> : null} Cargar más
             </Button>
           </div>

@@ -53,7 +53,7 @@ export function SurpriseButton({ className, variant = "default", label = "Surpri
         <Sparkles /> {label}
       </Button>
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-h-[90vh] overflow-y-auto bg-ivory sm:max-w-2xl">
+        <DialogContent className="max-h-[90vh] overflow-y-auto bg-canvas sm:max-w-2xl">
           <DialogHeader>
             <p className="eyebrow">Surprise me</p>
             <DialogTitle className="font-heading text-2xl font-extrabold tracking-tight">Algo que no esperabas</DialogTitle>
@@ -67,7 +67,7 @@ export function SurpriseButton({ className, variant = "default", label = "Surpri
           <div className="grid gap-3">
             <AnimatePresence mode="popLayout">
               {loading
-                ? Array.from({ length: 4 }).map((_, i) => <motion.div key={`s${i}`} exit={{ opacity: 0 }} className="h-36 animate-pulse rounded-2xl bg-sand/50" />)
+                ? Array.from({ length: 4 }).map((_, i) => <motion.div key={`s${i}`} exit={{ opacity: 0 }} className="h-36 animate-pulse rounded-2xl bg-line/50" />)
                 : data?.picks.map((rec, i) => <RecommendationCard key={rec.item.ref} rec={rec} index={i} onOpen={() => setOpen(false)} />)}
             </AnimatePresence>
           </div>

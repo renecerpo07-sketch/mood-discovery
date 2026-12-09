@@ -1,4 +1,4 @@
-# MOOD — Find what feels like you.
+# MOOD — Discover what moves you.
 
 MOOD es una plataforma para descubrir **música, películas, series y libros** según tus gustos y tu estado de ánimo. Los catálogos son reales: Deezer (música, con vistas previas de 30 s y enlaces a YouTube), TMDB o, sin clave, Wikidata/Wikipedia (películas) y TVmaze (series), Google Books y Open Library. Las recomendaciones salen de un **motor de similitud propio y explicable**. Cada resultado dice por qué aparece y se clasifica en uno de cuatro niveles: *Muy parecido*, *Similar*, *Relacionado* o *Descubrimiento inesperado*.
 
@@ -14,18 +14,40 @@ MOOD es una plataforma para descubrir **música, películas, series y libros** s
 | Book Finder | `/books` | Busca por título, autor, ISBN, temática, editorial o idioma en Google Books, con Open Library como respaldo. |
 | Mood Explorer | `/mood` | 10 estados de ánimo convertidos en temáticas, géneros y materias. |
 | Cross Discovery | `/discover/cross` | A partir de una obra, encuentra música, artistas, películas, series y libros afines. |
-| Mood Match | `/discover/match` | Compara dos obras y explica qué comparten. |
-| Surprise Me | botón global | Propone algo que no hayas guardado ni descartado. |
-| My Universe | `/universe` | Favoritos, pendientes y colecciones con CRUD completo y orden manual. |
+| Mood Match | `/discover/match` | Combina ánimo, categoría, nivel de energía y tipo de experiencia, con filtros de género. Incluye un comparador de dos obras. |
+| Surprise Me | `/surprise` | Ruleta que baraja y reparte cuatro cartas (película, serie, música y libro). Combina un tema favorito con uno sin explorar y nunca repite lo guardado o descartado. |
+| Daily Mood | `/daily` | Cada día, una canción, una película, una serie y un libro según el ánimo del día, determinista por fecha. Se puede cambiar el ánimo. |
+| Discovery Radar | `/radar` | Tendencias, joyas ocultas, novedades, colecciones editoriales y "Para ti". |
+| Búsqueda global | `Ctrl/⌘ K` o `/` | Paleta con pestañas por categoría, sugerencias en vivo, búsquedas recientes, ideas de género y navegación por teclado. |
+| Mi colección | `/universe` | Favoritos, colecciones (crear, renombrar, borrar y ordenar), por ver, por leer, álbumes y artistas, y completados. Todo persistido en Supabase. |
 | Taste Profile | `/profile` | Gráficos de temáticas, géneros, creadores, décadas y categorías. |
-| Dashboard | `/dashboard` | Recomendaciones "Para ti", moods favoritos y descubrimientos recientes. |
+| Inicio | `/dashboard` | Saludo, ánimo actual, accesos a Daily, Radar y Surprise, "Para ti", tendencias, historial y catálogos. |
+| Cuentas | `/register`, `/login`, `/settings` | Supabase Auth: correo y contraseña con verificación, Google OAuth, recuperación de contraseña, avatar, @usuario, cambio de correo y contraseña, cuentas conectadas y eliminación de cuenta. Ver [docs/AUTH.md](docs/AUTH.md). |
 | Onboarding | `/onboarding` | 7 pasos opcionales para sembrar tu perfil de gusto. |
 
 Valoraciones: **Me encanta / Me gusta / No es para mí**. Actualizan el perfil de gusto y los resultados que descartas no vuelven a aparecer.
 
+## Diseño
+
+Tema oscuro *Nocturne*:
+
+- fondos `#101014` y `#181820`, tarjetas `#20202A` y bordes `#30303D`;
+- acentos violeta `#A78BFA`, rosa `#F0ABFC` y lavanda `#C4B5FD`;
+- texto `#F8F7FC` y secundario `#A1A1B2`.
+
+Tipografías: Plus Jakarta Sans (titulares), Manrope (subtítulos) e Inter (texto).
+
+Movimiento (`src/components/motion/`):
+
+- revelados al hacer scroll, texto que aparece por palabras o letras y revelado cinematográfico de imágenes;
+- parallax, secciones fijas (sticky), carruseles horizontales y barra de progreso;
+- tarjetas con inclinación 3D, botones magnéticos y cursor personalizado con etiquetas (DISCOVER, EXPLORE, VIEW DETAILS, OPEN).
+
+Todo respeta `prefers-reduced-motion`, y el cursor personalizado se desactiva en pantallas táctiles.
+
 ## Identidad
 
-El símbolo de MOOD, **Intersección**, son dos anillos iguales que se cruzan: lo que sientes y lo que descubres. La zona común es la única forma rellena y va en Mocha. En el logotipo, ese símbolo hace de doble O: **M◯◯D**.
+El símbolo de MOOD, **Intersección**, son dos anillos iguales que se cruzan: lo que sientes y lo que descubres. La zona común es la única forma rellena y lleva el degradado violeta y rosa. En el logotipo, ese símbolo hace de doble O: **M◯◯D**.
 
 - Guía de marca en vivo: `/brand` (paleta, tipografía, reglas y descargas).
 - Geometría única en `src/components/brand/geometry.ts`: de ahí salen el componente React, el favicon (`src/app/icon.svg`), el icono de Apple, la imagen para redes (`opengraph-image`), el manifest y los SVG de `public/brand/`.
@@ -92,6 +114,7 @@ Los componentes visuales nunca llaman directamente a APIs externas. Usan `/api/*
 - [Arquitectura técnica](docs/ARCHITECTURE.md)
 - [APIs: externas e internas](docs/API.md)
 - [Instalación y Supabase](docs/INSTALL.md)
+- [Autenticación, Google OAuth y cuentas](docs/AUTH.md)
 - [Despliegue en Vercel](docs/DEPLOY.md)
 - [Pruebas y QA](docs/TESTING.md)
 - [Registro de tareas](docs/TASK_LOG.md)

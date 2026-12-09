@@ -51,7 +51,7 @@ export function DiscoverResults() {
               <p className="eyebrow mb-3 flex items-center gap-2"><History className="size-3" /> Búsquedas recientes</p>
               <div className="flex flex-wrap gap-2">
                 {recent.map((r) => (
-                  <Link key={r.id} href={`/discover?q=${encodeURIComponent(r.query)}`} className="rounded-full border border-sand bg-paper px-3.5 py-1.5 text-[13px] text-mocha hover:border-taupe hover:text-charcoal">
+                  <Link key={r.id} href={`/discover?q=${encodeURIComponent(r.query)}`} className="rounded-full border border-line bg-panel px-3.5 py-1.5 text-[13px] text-soft hover:border-subtle hover:text-fg">
                     {r.query}
                   </Link>
                 ))}
@@ -65,7 +65,7 @@ export function DiscoverResults() {
             action={
               <div className="flex flex-wrap justify-center gap-2">
                 {["In the Mood for Love", "Radiohead", "Cien años de soledad", "Dark"].map((s) => (
-                  <Button key={s} nativeButton={false} variant="outline" className="rounded-full bg-paper" render={<Link href={`/discover?q=${encodeURIComponent(s)}`} />}>
+                  <Button key={s} nativeButton={false} variant="outline" className="rounded-full bg-panel" render={<Link href={`/discover?q=${encodeURIComponent(s)}`} />}>
                     {s}
                   </Button>
                 ))}
@@ -78,8 +78,8 @@ export function DiscoverResults() {
       {q && error && <ErrorState message={error.message} onRetry={retry} />}
       {q && loading && <GridSkeleton count={5} />}
       {q && data && total === 0 && <EmptyState icon={Compass} title={`Nada para «${q}»`} text="Revisa la ortografía o prueba con el nombre original." />}
-      {q && data && ORDER.map((o) => <Rail key={o.key} eyebrow={o.eyebrow} title={o.label} items={data[o.key]} action={data[o.key].length ? <Button nativeButton={false} variant="link" className="text-charcoal" render={<Link href={`/${o.key}?q=${encodeURIComponent(q)}`} />}>Ver todo</Button> : null} />)}
-      {data?.errors.length ? <p className="text-xs text-taupe">Algunas fuentes no respondieron: {data.errors.join(" · ")}</p> : null}
+      {q && data && ORDER.map((o) => <Rail key={o.key} eyebrow={o.eyebrow} title={o.label} items={data[o.key]} action={data[o.key].length ? <Button nativeButton={false} variant="link" className="text-fg" render={<Link href={`/${o.key}?q=${encodeURIComponent(q)}`} />}>Ver todo</Button> : null} />)}
+      {data?.errors.length ? <p className="text-xs text-subtle">Algunas fuentes no respondieron: {data.errors.join(" · ")}</p> : null}
     </div>
   );
 }

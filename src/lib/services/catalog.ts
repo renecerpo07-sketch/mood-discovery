@@ -8,7 +8,7 @@ import * as books from "@/lib/providers/books";
 import { memo, ProviderError } from "@/lib/api/http";
 import { dominantThemes, rank } from "@/lib/recommendations/engine";
 import { THEME_TO_BOOK_SUBJECT, THEME_TO_MUSIC, THEME_TO_TMDB_MOVIE, THEME_TO_TMDB_TV, type Theme } from "@/lib/recommendations/taxonomy";
-import { MOOD_BY_ID, type MoodId } from "@/lib/recommendations/moods";
+import { MOOD_BY_ID, MOODS, type MoodId } from "@/lib/recommendations/moods";
 import { topThemes, type TasteProfile } from "@/lib/recommendations/profile";
 import { parseRef, type Category, type ContentItem, type Page, type Recommendation } from "@/types/content";
 
@@ -428,4 +428,134 @@ export async function featured() {
     within(safe(() => deezer.chart(0, "album", 1), emptyPage, errors), 6000, emptyPage),
   ]);
   return { movies: movies.items.filter((m) => m.image), series: series.items.filter((m) => m.image), books: bookRes.items.filter((b) => b.image), music: music.items, errors };
+}
+
+/* ------------------------------------------------------------------ */
+/* Daily Mood: one song, one movie, one series and one book per day    */
+/* ------------------------------------------------------------------ */
+
+function dayNumber(dateKey: string) {
+  return Math.floor(Date.parse(`${dateKey}T00:00:00Z`) / 86_400_000);
+}
+
+/**
+ * The day's mood rotates through the ten moods (or uses the one the user asks for).
+ * Picks are deterministic for a given date + mood, ranked against the user's taste
+ * profile when there is one, and never repeat saved or dismissed content.
+ */
+export async function daily(dateKey: string, o: RecOptions & { mood?: MoodId } = {}) {
+  const day = dayNumber(dateKey);
+  const moodId = o.mood ?? MOODS[((day % MOODS.length) + MOODS.length) % MOODS.length].id;
+  const feed = await moodFeed(moodId, { ...o, page: 1 + (day % 2) });
+  const rnd = mulberry32(day * 31 + moodId.length);
+  const pick = (recs: Recommendation[]) => (recs.length ? recs[Math.floor(rnd() * Math.min(recs.length, 4))] : null);
+  return {
+    date: dateKey,
+    mood: feed.mood,
+    picks: { music: pick(feed.music), movies: pick(feed.movies), series: pick(feed.series), books: pick(feed.books) },
+    errors: feed.errors,
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Discovery Radar                                                     */
+/* ------------------------------------------------------------------ */
+
+export type RadarSection = "trending" | "gems" | "new" | "editorial";
+
+/** Editorial selections: hand-written collections, each powered by a mood's live feed. */
+export const EDITORIAL = [
+  { id: "neon-nights", title: "Noches de neón", line: "Misterio, ciudades de madrugada y sintetizadores.", mood: "mysterious" as MoodId },
+  { id: "slow-sunday", title: "Domingo lento", line: "Para bajar el volumen del mundo.", mood: "relaxed" as MoodId },
+  { id: "no-map", title: "Viaje sin mapa", line: "Horizontes lejanos y mundos por explorar.", mood: "adventurous" as MoodId },
+];
+
+export async function radar(section: RadarSection, o: RecOptions = {}) {
+  const errors: string[] = [];
+  const exclude = new Set(o.exclude);
+  const keep = (items: ContentItem[]) => items.filter((i) => i.image && !exclude.has(i.ref));
+  switch (section) {
+    case "trending": {
+      const [movies, series, albums, tracks] = await Promise.all([
+        safe(() => screen.list("movie", "trending"), emptyPage, errors),
+        safe(() => screen.list("tv", "trending"), emptyPage, errors),
+        safe(() => deezer.chart(0, "album", 1), emptyPage, errors),
+        safe(() => deezer.chart(0, "track", 1), emptyPage, errors),
+      ]);
+      return { section, items: interleave([keep(movies.items), keep(albums.items), keep(series.items), keep(tracks.items)]).slice(0, 24), errors };
+    }
+    case "gems": {
+      // Well rated but outside the top of the charts: deeper pages of "top rated" + less-played style playlists.
+      const [movies, series, music, bookRes] = await Promise.all([
+        safe(() => screen.list("movie", "top_rated", 3), emptyPage, errors),
+        safe(() => screen.list("tv", "top_rated", 2), emptyPage, errors),
+        safe(() => deezer.tracksForStyle("indie folk", 20, 2), [], errors),
+        safe(() => books.searchBooks("literary fiction", { field: "subject", page: 3 }), emptyPage, errors),
+      ]);
+      return { section, items: interleave([keep(movies.items), keep(music), keep(series.items), keep(bookRes.items)]).slice(0, 24), errors };
+    }
+    case "new": {
+      const year = new Date().getFullYear();
+      const [movies, series, tracks, bookRes] = await Promise.all([
+        safe(() => screen.discover("movie", { year, sort: "primary_release_date.desc", minVotes: 20 }), emptyPage, errors),
+        safe(() => screen.list("tv", "trending", 2), emptyPage, errors),
+        safe(() => deezer.chart(0, "track", 2), emptyPage, errors),
+        safe(() => books.searchBooks("fiction", { field: "subject", orderBy: "newest" }), emptyPage, errors),
+      ]);
+      return { section, items: interleave([keep(movies.items), keep(tracks.items), keep(bookRes.items), keep(series.items)]).slice(0, 24), errors };
+    }
+    case "editorial": {
+      const feeds = await Promise.all(EDITORIAL.map((e) => moodFeed(e.mood, o).catch(() => null)));
+      return {
+        section,
+        collections: EDITORIAL.map((e, i) => {
+          const f = feeds[i];
+          const items = f ? interleave([f.movies, f.music, f.series, f.books]).map((r) => r.item) : [];
+          return { ...e, items: keep(items).slice(0, 10) };
+        }),
+        errors,
+      };
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Mood Match builder: mood + category + energy + desired experience   */
+/* ------------------------------------------------------------------ */
+
+export const EXPERIENCES = {
+  comfort: { label: "Reconfortante", themes: ["calm", "joy", "nostalgia"] },
+  intense: { label: "Intensa", themes: ["mystery", "adventure", "scifi"] },
+  thoughtful: { label: "Que me haga pensar", themes: ["philosophy", "history", "melancholy"] },
+  escape: { label: "Evasión", themes: ["fantasy", "dreamy", "travel"] },
+  inspiring: { label: "Inspiradora", themes: ["inspiration", "coming-of-age", "joy"] },
+} as const satisfies Record<string, { label: string; themes: Theme[] }>;
+export type Experience = keyof typeof EXPERIENCES;
+
+/**
+ * Candidates come from the chosen mood's live feed plus, when the requested energy differs,
+ * the feed of the mood whose energy is closest; they are then re-ranked against a seed made
+ * of the mood's themes and the desired experience.
+ */
+export async function moodMatch(o: RecOptions & { mood: MoodId; category?: Category; energy?: number; experience?: Experience }) {
+  const m = MOOD_BY_ID[o.mood];
+  const energy = o.energy ?? m.energy;
+  const partner = Math.abs(energy - m.energy) >= 2
+    ? [...MOODS].filter((x) => x.id !== m.id).sort((a, b) => Math.abs(a.energy - energy) - Math.abs(b.energy - energy))[0]
+    : null;
+  const feeds = await Promise.all([moodFeed(m.id, o), partner ? moodFeed(partner.id, o) : null]);
+  const cats: Category[] = o.category ? [o.category] : ["music", "movies", "series", "books"];
+  const pool = feeds.flatMap((f) => (f ? cats.flatMap((c) => f[c].map((r) => r.item)) : []));
+  const exp = o.experience ? EXPERIENCES[o.experience] : null;
+  const seed: ContentItem = {
+    ref: "mood:match", provider: "tmdb", kind: "movie", category: o.category ?? "movies", providerId: "match",
+    title: `tu combinación «${m.label.toLowerCase()}${exp ? ` · ${exp.label.toLowerCase()}` : ""}»`,
+    genres: [], keywords: [...m.themes, ...(exp?.themes ?? [])], creators: [],
+  };
+  return {
+    mood: m,
+    blendedWith: partner,
+    recommendations: rank(seed, pool, { profile: o.profile, exclude: new Set(o.exclude), limit: 24, serendipity: 0.1 }),
+    errors: feeds.flatMap((f) => f?.errors ?? []),
+  };
 }

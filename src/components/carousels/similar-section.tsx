@@ -51,19 +51,19 @@ export function SimilarSection({ item }: { item: ContentItem }) {
   return (
     <section>
       <SectionHeader eyebrow="Motor de similitud MOOD" title={`Si te gusta, prueba estas ${noun}`} />
-      <p className="-mt-2 mb-6 max-w-2xl text-sm text-mocha">
+      <p className="-mt-2 mb-6 max-w-2xl text-sm text-soft">
         Calculado comparando géneros, temáticas, palabras clave, creadores, época e idioma, ajustado a tus valoraciones. Cada resultado explica por qué aparece.
       </p>
       {error && <ErrorState message={error.message} onRetry={retry} />}
       {loading && (
         <div className="grid gap-3 md:grid-cols-2">
           {Array.from({ length: 6 }).map((_, i) => (
-            <div key={i} className="h-40 animate-pulse rounded-2xl bg-sand/50" />
+            <div key={i} className="h-40 animate-pulse rounded-2xl bg-line/50" />
           ))}
         </div>
       )}
       {data && <RecommendationGrid recs={data.recommendations} source="similar" seedRef={item.ref} />}
-      {data?.errors.length ? <p className="mt-4 text-xs text-taupe">Algunas fuentes no respondieron: {data.errors.join(" · ")}</p> : null}
+      {data?.errors.length ? <p className="mt-4 text-xs text-subtle">Algunas fuentes no respondieron: {data.errors.join(" · ")}</p> : null}
     </section>
   );
 }

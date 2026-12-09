@@ -31,7 +31,7 @@ export default function ForgotPasswordPage() {
       <p className="eyebrow mb-3">Recuperar acceso</p>
       <h1 className="font-heading text-3xl font-extrabold tracking-tight">¿Olvidaste tu contraseña?</h1>
       {sent ? (
-        <p className="mt-4 text-sm leading-relaxed text-mocha">Si existe una cuenta con ese correo, recibirás un enlace para crear una nueva contraseña.</p>
+        <p className="mt-4 text-sm leading-relaxed text-soft">Si existe una cuenta con ese correo, recibirás un enlace para crear una nueva contraseña.</p>
       ) : (
         <form onSubmit={submit} className="mt-8 space-y-4" noValidate>
           {error && <FormMessage>{error}</FormMessage>}
@@ -39,7 +39,7 @@ export default function ForgotPasswordPage() {
           <Button type="submit" className="h-11 w-full rounded-full" disabled={busy}>{busy && <Loader2 className="animate-spin" />} Enviar enlace</Button>
         </form>
       )}
-      <p className="mt-6 text-sm"><Link href="/login" className="text-mocha hover:text-charcoal">← Volver a iniciar sesión</Link></p>
+      <p className="mt-6 text-sm"><Link href="/login" className="text-soft hover:text-fg">← Volver a iniciar sesión</Link></p>
     </div>
   );
 }

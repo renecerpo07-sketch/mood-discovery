@@ -112,7 +112,7 @@ export async function DetailView({ refParam, category }: { refParam: string; cat
       {item.backdrop && (
         <div className="relative -mx-5 -mt-8 mb-10 h-[38vh] min-h-[260px] overflow-hidden md:-mx-10 md:-mt-12 md:h-[46vh]">
           <img src={item.backdrop} alt="" className="absolute inset-0 size-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-ivory via-ivory/40 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-canvas via-canvas/40 to-transparent" />
         </div>
       )}
 
@@ -122,7 +122,7 @@ export async function DetailView({ refParam, category }: { refParam: string; cat
           alt={item.title}
           category={item.category}
           priority
-          className={`w-48 shadow-[0_30px_60px_-30px_rgba(41,40,36,0.6)] ring-1 ring-charcoal/5 md:w-full ${item.category === "music" ? "aspect-square" : "aspect-[2/3]"}`}
+          className={`w-48 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.6)] ring-1 ring-fg/5 md:w-full ${item.category === "music" ? "aspect-square" : "aspect-[2/3]"}`}
           rounded={item.kind === "artist" ? "rounded-full" : "rounded-2xl"}
         />
         <div className="md:pt-24">
@@ -130,25 +130,25 @@ export async function DetailView({ refParam, category }: { refParam: string; cat
             {CATEGORY_LABEL[item.category]}
             {item.year ? ` · ${item.year}` : ""}
           </p>
-          <h1 className="mt-3 text-balance font-heading text-4xl font-extrabold tracking-[-0.04em] text-charcoal md:text-6xl">{item.title}</h1>
-          {item.originalTitle && item.originalTitle !== item.title && <p className="mt-2 text-sm italic text-taupe">{item.originalTitle}</p>}
+          <h1 className="mt-3 text-balance font-heading text-4xl font-extrabold tracking-[-0.04em] text-fg md:text-6xl">{item.title}</h1>
+          {item.originalTitle && item.originalTitle !== item.title && <p className="mt-2 text-sm italic text-subtle">{item.originalTitle}</p>}
           {item.subtitle && (
-            <p className="mt-3 text-lg text-mocha">
+            <p className="mt-3 text-lg text-soft">
               {item.category === "movies" ? "Dirigida por " : item.category === "series" ? "Creada por " : item.category === "books" ? "de " : ""}
-              <span className="font-medium text-charcoal">{item.subtitle}</span>
+              <span className="font-medium text-fg">{item.subtitle}</span>
             </p>
           )}
-          {typeof m.tagline === "string" && <p className="mt-4 font-heading text-lg italic text-mocha">“{m.tagline}”</p>}
+          {typeof m.tagline === "string" && <p className="mt-4 font-heading text-lg italic text-soft">“{m.tagline}”</p>}
 
           <div className="mt-5 flex flex-wrap items-center gap-2">
             {item.rating ? (
-              <span className="inline-flex h-7 items-center gap-1 rounded-full bg-charcoal px-3 text-xs font-semibold text-ivory">
-                <Star className="size-3 fill-ivory" /> {item.rating.toFixed(1)}
-                {item.ratingCount ? <span className="font-normal text-sand">· {item.ratingCount.toLocaleString("es")}</span> : null}
+              <span className="inline-flex h-7 items-center gap-1 rounded-full bg-fg px-3 text-xs font-semibold text-canvas">
+                <Star className="size-3 fill-canvas" /> {item.rating.toFixed(1)}
+                {item.ratingCount ? <span className="font-normal text-line">· {item.ratingCount.toLocaleString("es")}</span> : null}
               </span>
             ) : null}
             {item.genres.slice(0, 6).map((g) => (
-              <span key={g} className="inline-flex h-7 items-center rounded-full border border-sand bg-paper px-3 text-xs text-mocha">{g}</span>
+              <span key={g} className="inline-flex h-7 items-center rounded-full border border-line bg-panel px-3 text-xs text-soft">{g}</span>
             ))}
           </div>
 
@@ -162,22 +162,22 @@ export async function DetailView({ refParam, category }: { refParam: string; cat
 
           <div className="mt-6 flex flex-wrap gap-2">
             {item.externalUrl && (
-              <Button nativeButton={false} variant="link" className="h-auto px-0 text-charcoal" render={<a href={item.externalUrl} target="_blank" rel="noreferrer" />}>
+              <Button nativeButton={false} variant="link" className="h-auto px-0 text-fg" render={<a href={item.externalUrl} target="_blank" rel="noreferrer" />}>
                 {LINK_LABEL[item.provider]} <ArrowUpRight />
               </Button>
             )}
             {item.category === "music" && (
-              <Button nativeButton={false} variant="link" className="ml-4 h-auto px-0 text-charcoal" render={<a href={youtubeSearchUrl(item)} target="_blank" rel="noreferrer" />}>
+              <Button nativeButton={false} variant="link" className="ml-4 h-auto px-0 text-fg" render={<a href={youtubeSearchUrl(item)} target="_blank" rel="noreferrer" />}>
                 {item.kind === "artist" ? "Buscar en YouTube" : "Escuchar en YouTube"} <ArrowUpRight />
               </Button>
             )}
             {typeof m.previewLink === "string" && (
-              <Button nativeButton={false} variant="link" className="ml-4 h-auto px-0 text-charcoal" render={<a href={m.previewLink} target="_blank" rel="noreferrer" />}>
+              <Button nativeButton={false} variant="link" className="ml-4 h-auto px-0 text-fg" render={<a href={m.previewLink} target="_blank" rel="noreferrer" />}>
                 Vista previa <ArrowUpRight />
               </Button>
             )}
             {typeof m.openLibraryUrl === "string" && (
-              <Button nativeButton={false} variant="link" className="ml-4 h-auto px-0 text-charcoal" render={<a href={m.openLibraryUrl} target="_blank" rel="noreferrer" />}>
+              <Button nativeButton={false} variant="link" className="ml-4 h-auto px-0 text-fg" render={<a href={m.openLibraryUrl} target="_blank" rel="noreferrer" />}>
                 Open Library <ArrowUpRight />
               </Button>
             )}
@@ -190,7 +190,7 @@ export async function DetailView({ refParam, category }: { refParam: string; cat
           {item.description && (
             <section>
               <SectionHeader eyebrow="Sinopsis" title={item.category === "books" ? "Sobre el libro" : "La historia"} />
-              <p className="max-w-3xl whitespace-pre-line text-[15px] leading-[1.8] text-mocha">{item.description}</p>
+              <p className="max-w-3xl whitespace-pre-line text-[15px] leading-[1.8] text-soft">{item.description}</p>
             </section>
           )}
 
@@ -200,12 +200,12 @@ export async function DetailView({ refParam, category }: { refParam: string; cat
               <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
                 {item.cast.slice(0, 12).map((p) => (
                   <li key={p.name + p.role} className="flex items-center gap-3">
-                    <div className="size-12 shrink-0 overflow-hidden rounded-full bg-sand">
+                    <div className="size-12 shrink-0 overflow-hidden rounded-full bg-line">
                       {p.image && <img src={p.image} alt={p.name} loading="lazy" className="size-full object-cover" />}
                     </div>
                     <div className="min-w-0">
-                      <Link href={`/${item.category}?q=${encodeURIComponent(p.name)}&field=person`} className="line-clamp-1 text-sm font-medium text-charcoal hover:underline">{p.name}</Link>
-                      {p.role && <p className="line-clamp-1 text-xs text-taupe">{p.role}</p>}
+                      <Link href={`/${item.category}?q=${encodeURIComponent(p.name)}&field=person`} className="line-clamp-1 text-sm font-medium text-fg hover:underline">{p.name}</Link>
+                      {p.role && <p className="line-clamp-1 text-xs text-subtle">{p.role}</p>}
                     </div>
                   </li>
                 ))}
@@ -216,13 +216,13 @@ export async function DetailView({ refParam, category }: { refParam: string; cat
           {tracks && tracks.length > 0 && (
             <section>
               <SectionHeader eyebrow="Álbum" title="Lista de canciones" />
-              <ol className="divide-y divide-sand rounded-2xl border border-sand bg-paper">
+              <ol className="divide-y divide-line rounded-2xl border border-line bg-panel">
                 {tracks.map((t) => (
                   <li key={t.id}>
-                    <Link href={itemHref({ ref: `${item.provider}:track:${t.id}`, category: "music" })} className="flex items-center gap-4 px-4 py-3 text-sm hover:bg-sand/30">
-                      <span className="w-6 text-right tabular-nums text-taupe">{t.number}</span>
-                      <span className="flex-1 text-charcoal">{t.name}</span>
-                      <span className="tabular-nums text-taupe">{msToMin(t.durationMs)}</span>
+                    <Link href={itemHref({ ref: `${item.provider}:track:${t.id}`, category: "music" })} className="flex items-center gap-4 px-4 py-3 text-sm hover:bg-line/30">
+                      <span className="w-6 text-right tabular-nums text-subtle">{t.number}</span>
+                      <span className="flex-1 text-fg">{t.name}</span>
+                      <span className="tabular-nums text-subtle">{msToMin(t.durationMs)}</span>
                     </Link>
                   </li>
                 ))}
@@ -237,22 +237,22 @@ export async function DetailView({ refParam, category }: { refParam: string; cat
 
         <aside className="space-y-6">
           {visibleFacts.length > 0 && (
-            <dl className="divide-y divide-sand rounded-2xl border border-sand bg-paper px-5">
+            <dl className="divide-y divide-line rounded-2xl border border-line bg-panel px-5">
               {visibleFacts.map(([k, v]) => (
                 <div key={k} className="flex justify-between gap-4 py-3 text-sm">
-                  <dt className="text-taupe">{k}</dt>
-                  <dd className="text-right text-charcoal">{String(v)}</dd>
+                  <dt className="text-subtle">{k}</dt>
+                  <dd className="text-right text-fg">{String(v)}</dd>
                 </div>
               ))}
             </dl>
           )}
-          <div className="space-y-3 rounded-2xl bg-charcoal p-6 text-ivory">
-            <p className="eyebrow !text-sand">Ir más allá</p>
+          <div className="space-y-3 rounded-2xl bg-fg p-6 text-canvas">
+            <p className="eyebrow !text-line">Ir más allá</p>
             <p className="font-heading text-lg font-bold leading-snug">Conecta «{item.title}» con el resto de tu cultura.</p>
-            <Button nativeButton={false} render={<Link href={`/discover/cross?ref=${encodeURIComponent(item.ref)}`} />} className="h-10 w-full rounded-full bg-ivory text-charcoal hover:bg-sand">
+            <Button nativeButton={false} render={<Link href={`/discover/cross?ref=${encodeURIComponent(item.ref)}`} />} className="h-10 w-full rounded-full bg-canvas text-fg hover:bg-line">
               <Orbit /> Cross Discovery
             </Button>
-            <Button nativeButton={false} render={<Link href={`/discover/match?a=${encodeURIComponent(item.ref)}`} />} variant="outline" className="h-10 w-full rounded-full border-mocha bg-transparent text-ivory hover:bg-mocha hover:text-ivory">
+            <Button nativeButton={false} render={<Link href={`/discover/match?a=${encodeURIComponent(item.ref)}`} />} variant="outline" className="h-10 w-full rounded-full border-soft bg-transparent text-canvas hover:bg-soft hover:text-canvas">
               <GitCompareArrows /> Comparar en Mood Match
             </Button>
           </div>
@@ -261,7 +261,7 @@ export async function DetailView({ refParam, category }: { refParam: string; cat
               <p className="eyebrow mb-3">Palabras clave</p>
               <div className="flex flex-wrap gap-1.5">
                 {item.keywords.slice(0, 16).map((k) => (
-                  <span key={k} className="rounded-full bg-sand/50 px-2.5 py-1 text-xs text-mocha">{k}</span>
+                  <span key={k} className="rounded-full bg-line/50 px-2.5 py-1 text-xs text-soft">{k}</span>
                 ))}
               </div>
             </div>

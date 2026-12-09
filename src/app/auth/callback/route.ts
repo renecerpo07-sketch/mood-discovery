@@ -13,6 +13,8 @@ export async function GET(request: NextRequest) {
   const tokenHash = url.searchParams.get("token_hash");
   const type = url.searchParams.get("type") as EmailOtpType | null;
   const next = safeNext(url.searchParams.get("next"));
+  // Provider-side failures (e.g. the user cancelled Google consent) come back as ?error=...
+  if (url.searchParams.get("error")) return NextResponse.redirect(new URL("/login?error=oauth", url.origin));
   const supabase = await getServerSupabase();
   if (!supabase) return NextResponse.redirect(new URL("/login?error=config", url.origin));
 

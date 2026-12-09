@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Bookmark, BookmarkCheck, FolderPlus, Heart, ThumbsDown, ThumbsUp, Sparkles } from "lucide-react";
+import { Bookmark, BookmarkCheck, CheckCircle2, Circle, FolderPlus, Heart, ThumbsDown, ThumbsUp, Sparkles } from "lucide-react";
 import { motion } from "motion/react";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -27,7 +27,7 @@ export function FavoriteButton({ item, className, size = "icon" }: { item: Conte
       className={cn("rounded-full", className)}
     >
       <motion.span key={String(active)} initial={{ scale: 0.6 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 500, damping: 18 }}>
-        <Heart className={cn("size-4", active && "fill-charcoal text-charcoal")} />
+        <Heart className={cn("size-4", active && "fill-fg text-fg")} />
       </motion.span>
     </Button>
   );
@@ -59,7 +59,7 @@ export function RatingButtons({ item, compact = false }: { item: ContentItem; co
             className={cn(
               "inline-flex items-center gap-1.5 rounded-full border text-xs font-medium transition-all",
               compact ? "size-7 justify-center" : "h-8 px-3",
-              active ? "border-charcoal bg-charcoal text-ivory" : "border-sand bg-paper text-mocha hover:border-taupe hover:text-charcoal",
+              active ? "border-fg bg-fg text-canvas" : "border-line bg-panel text-soft hover:border-subtle hover:text-fg",
             )}
           >
             <Icon className="size-3.5" />
@@ -79,19 +79,31 @@ export function RatingButtons({ item, compact = false }: { item: ContentItem; co
   );
 }
 
+const LIST_LABELS: Record<ContentItem["category"], { queue: string; queued: string; markDone: string; done: string }> = {
+  music: { queue: "Por escuchar", queued: "En por escuchar", markDone: "Escuchado", done: "Escuchado ✓" },
+  movies: { queue: "Por ver", queued: "En por ver", markDone: "Vista", done: "Vista ✓" },
+  series: { queue: "Por ver", queued: "En por ver", markDone: "Vista", done: "Vista ✓" },
+  books: { queue: "Por leer", queued: "En por leer", markDone: "Leído", done: "Leído ✓" },
+};
+
 export function ItemActions({ item }: { item: ContentItem }) {
-  const { favorites, watchlist, toggleFavorite, requireAuth } = useLibrary();
+  const { favorites, watchlist, completed, toggleFavorite, requireAuth } = useLibrary();
   const [open, setOpen] = useState(false);
   const fav = favorites.has(item.ref);
   const pending = watchlist.has(item.ref);
+  const done = completed.has(item.ref);
+  const copy = LIST_LABELS[item.category];
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap gap-2">
         <Button size="lg" onClick={() => toggleFavorite(item)} className="h-10 rounded-full px-5" variant={fav ? "default" : "outline"} aria-pressed={fav}>
-          <Heart className={cn(fav && "fill-ivory")} /> {fav ? "En favoritos" : "Favorito"}
+          <Heart className={cn(fav && "fill-canvas")} /> {fav ? "En favoritos" : "Favorito"}
         </Button>
         <Button size="lg" onClick={() => toggleFavorite(item, "watchlist")} className="h-10 rounded-full px-5" variant={pending ? "default" : "outline"} aria-pressed={pending}>
-          {pending ? <BookmarkCheck /> : <Bookmark />} {pending ? "En pendientes" : "Pendiente"}
+          {pending ? <BookmarkCheck /> : <Bookmark />} {pending ? copy.queued : copy.queue}
+        </Button>
+        <Button size="lg" onClick={() => toggleFavorite(item, "completed")} className="h-10 rounded-full px-5" variant={done ? "default" : "outline"} aria-pressed={done}>
+          {done ? <CheckCircle2 /> : <Circle />} {done ? copy.done : copy.markDone}
         </Button>
         <Button size="lg" variant="outline" className="h-10 rounded-full px-5" onClick={() => requireAuth() && setOpen(true)}>
           <FolderPlus /> Colección

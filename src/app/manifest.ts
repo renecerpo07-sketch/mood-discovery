@@ -3,13 +3,13 @@ import { BRAND } from "@/components/brand/geometry";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "MOOD — Find what feels like you",
+    name: "MOOD — Discover what moves you",
     short_name: "MOOD",
     description: "Descubre música, películas, series y libros a partir de tus gustos y de cómo te sientes.",
     start_url: "/",
     display: "standalone",
-    background_color: BRAND.ivory,
-    theme_color: BRAND.ivory,
+    background_color: BRAND.canvas,
+    theme_color: BRAND.canvas,
     lang: "es",
     icons: [
       { src: "/icon.svg", sizes: "any", type: "image/svg+xml" },

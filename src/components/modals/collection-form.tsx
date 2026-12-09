@@ -54,7 +54,7 @@ export function CollectionFormDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="bg-paper sm:max-w-md">
+      <DialogContent className="bg-panel sm:max-w-md">
         <form onSubmit={submit} className="space-y-4">
           <DialogHeader>
             <DialogTitle className="font-heading text-lg">{title}</DialogTitle>
@@ -82,11 +82,11 @@ export function ConfirmDialog({ open, onOpenChange, title, text, confirm, onConf
   const [busy, setBusy] = useState(false);
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="bg-paper sm:max-w-sm">
+      <DialogContent className="bg-panel sm:max-w-sm">
         <DialogHeader>
           <DialogTitle className="font-heading text-lg">{title}</DialogTitle>
         </DialogHeader>
-        <p className="text-sm text-mocha">{text}</p>
+        <p className="text-sm text-soft">{text}</p>
         <DialogFooter>
           <Button variant="ghost" onClick={() => onOpenChange(false)}>Cancelar</Button>
           <Button

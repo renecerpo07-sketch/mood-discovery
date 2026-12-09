@@ -42,10 +42,10 @@ export function AiExplain({ seedRef, candidateRef }: { seedRef: string; candidat
     }
   }
 
-  if (text) return <p className="mt-2 rounded-lg bg-ivory px-3 py-2 text-[12.5px] leading-relaxed text-charcoal"><span className="eyebrow mr-1 !text-[9px]">IA</span>{text}</p>;
+  if (text) return <p className="mt-2 rounded-lg bg-canvas px-3 py-2 text-[12.5px] leading-relaxed text-fg"><span className="eyebrow mr-1 !text-[9px]">IA</span>{text}</p>;
   return (
     <div className="mt-1.5">
-      <button type="button" onClick={run} disabled={loading} className="inline-flex items-center gap-1 text-[12px] text-mocha underline-offset-4 hover:text-charcoal hover:underline disabled:opacity-60">
+      <button type="button" onClick={run} disabled={loading} className="inline-flex items-center gap-1 text-[12px] text-soft underline-offset-4 hover:text-fg hover:underline disabled:opacity-60">
         {loading ? <Loader2 className="size-3 animate-spin" /> : <WandSparkles className="size-3" />} Explicación ampliada con IA
       </button>
       {error && <p className="text-[11px] text-destructive">{error}</p>}

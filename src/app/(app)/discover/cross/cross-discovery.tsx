@@ -47,22 +47,22 @@ export function CrossDiscovery() {
       {loading && (
         <div className="space-y-4">
           {Array.from({ length: 3 }).map((_, i) => (
-            <div key={i} className="h-40 animate-pulse rounded-2xl bg-sand/50" />
+            <div key={i} className="h-40 animate-pulse rounded-2xl bg-line/50" />
           ))}
         </div>
       )}
       {data && !loading && (
         <>
-          <div className="rounded-2xl border border-sand bg-paper p-6">
+          <div className="rounded-2xl border border-line bg-panel p-6">
             <p className="eyebrow mb-2">Hilos detectados</p>
             {data.themes.length ? (
               <div className="flex flex-wrap gap-2">
                 {data.themes.map((t) => (
-                  <span key={t} className="rounded-full bg-charcoal px-3 py-1 text-sm text-ivory">{THEME_LABEL[t]}</span>
+                  <span key={t} className="rounded-full bg-fg px-3 py-1 text-sm text-canvas">{THEME_LABEL[t]}</span>
                 ))}
               </div>
             ) : (
-              <p className="text-sm text-mocha">Este título tiene pocos metadatos temáticos; usamos tu perfil para tender puentes.</p>
+              <p className="text-sm text-soft">Este título tiene pocos metadatos temáticos; usamos tu perfil para tender puentes.</p>
             )}
           </div>
           {SECTIONS.filter((s) => s.key !== data.seed.category && !(s.key === "artists" && data.seed.category === "music")).map((s) => (
@@ -71,7 +71,7 @@ export function CrossDiscovery() {
               <RecommendationGrid recs={data[s.key]} source="cross" seedRef={data.seed.ref} empty="No encontramos conexiones fiables en este catálogo." />
             </section>
           ))}
-          {data.errors.length ? <p className="text-xs text-taupe">Algunas fuentes no respondieron: {data.errors.join(" · ")}</p> : null}
+          {data.errors.length ? <p className="text-xs text-subtle">Algunas fuentes no respondieron: {data.errors.join(" · ")}</p> : null}
         </>
       )}
     </div>

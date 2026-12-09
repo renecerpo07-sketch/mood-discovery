@@ -15,12 +15,13 @@ npm run dev
    - `NEXT_PUBLIC_SUPABASE_URL`
    - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (o `NEXT_PUBLIC_SUPABASE_ANON_KEY` en proyectos antiguos)
 3. Aplica el esquema. Hay dos formas:
-   - **SQL Editor:** pega y ejecuta `supabase/migrations/20261209000000_init.sql`.
+   - **SQL Editor:** pega y ejecuta, en orden, `supabase/migrations/20261209000000_init.sql` y `supabase/migrations/20261210000000_accounts.sql`.
    - **CLI:** `npx supabase link --project-ref <ref>` y después `npx supabase db push`.
 4. En **Authentication → URL Configuration**:
    - **Site URL:** `http://localhost:3000` (en producción, tu dominio).
    - **Redirect URLs:** `http://localhost:3000/auth/callback` y `https://<tu-dominio>/auth/callback`.
 5. (Opcional) En **Authentication → Providers → Email**, decide si exiges confirmación por correo. MOOD gestiona ambos casos.
+6. (Opcional) Google OAuth: sigue [AUTH.md](AUTH.md#3-google-oauth-paso-a-paso).
 
 La clave `service_role` **no** se necesita y no debe añadirse a la app.
 

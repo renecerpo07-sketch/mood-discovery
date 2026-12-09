@@ -21,7 +21,7 @@ export interface Snapshot {
 
 export interface FavoriteRow extends Snapshot {
   id: string;
-  list: "favorite" | "watchlist";
+  list: ListKind;
   keywords: string[];
   language: string | null;
   created_at: string;
@@ -61,6 +61,8 @@ export interface HistoryRow {
   explanation: string | null;
   created_at: string;
 }
+
+export type ListKind = "favorite" | "watchlist" | "completed";
 
 const https = (u?: string | null) => (u && u.startsWith("https://") ? u : null);
 
@@ -110,13 +112,13 @@ function check<T>(res: { data: T; error: { message: string } | null }) {
 }
 
 /* ---------- favorites & watchlist ---------- */
-export async function listFavorites(sb: SupabaseClient, list?: "favorite" | "watchlist") {
+export async function listFavorites(sb: SupabaseClient, list?: ListKind) {
   let q = sb.from("favorite_items").select("*").order("created_at", { ascending: false }).limit(1000);
   if (list) q = q.eq("list", list);
   return check(await q) as FavoriteRow[];
 }
 
-export async function addFavorite(sb: SupabaseClient, item: ContentItem, list: "favorite" | "watchlist" = "favorite") {
+export async function addFavorite(sb: SupabaseClient, item: ContentItem, list: ListKind = "favorite") {
   const user_id = await uid(sb);
   return check(
     await sb
@@ -127,7 +129,7 @@ export async function addFavorite(sb: SupabaseClient, item: ContentItem, list: "
   ) as FavoriteRow;
 }
 
-export async function removeFavorite(sb: SupabaseClient, ref: string, list: "favorite" | "watchlist" = "favorite") {
+export async function removeFavorite(sb: SupabaseClient, ref: string, list: ListKind = "favorite") {
   check(await sb.from("favorite_items").delete().eq("item_ref", ref).eq("list", list));
 }
 
@@ -238,13 +240,13 @@ export async function listRecommendationHistory(sb: SupabaseClient, limit = 30) 
 }
 
 /* ---------- profile, preferences, moods, settings ---------- */
-export interface ProfileRow { id: string; display_name: string | null; bio: string | null; onboarding_completed: boolean }
+export interface ProfileRow { id: string; display_name: string | null; username: string | null; avatar_url: string | null; bio: string | null; onboarding_completed: boolean }
 export interface PreferencesRow { categories: Category[]; genres: string[]; themes: string[]; languages: string[] }
 export interface DiscoverySettingsRow { content_languages: string[]; region: string; serendipity: number; hide_disliked: boolean; save_search_history: boolean }
 
 export async function getProfile(sb: SupabaseClient) {
   const id = await uid(sb);
-  return check(await sb.from("profiles").select("id, display_name, bio, onboarding_completed").eq("id", id).maybeSingle()) as ProfileRow | null;
+  return check(await sb.from("profiles").select("id, display_name, username, avatar_url, bio, onboarding_completed").eq("id", id).maybeSingle()) as ProfileRow | null;
 }
 
 export async function upsertProfile(sb: SupabaseClient, patch: Partial<Omit<ProfileRow, "id">>) {
@@ -284,6 +286,8 @@ export async function trackMood(sb: SupabaseClient, mood: MoodId) {
       { onConflict: "user_id,mood" },
     ),
   );
+  // History is an append-only log; a missing table (migration not applied yet) must not break mood selection.
+  await sb.from("mood_history").insert({ user_id, mood });
 }
 
 export async function getDiscoverySettings(sb: SupabaseClient) {
@@ -293,4 +297,43 @@ export async function getDiscoverySettings(sb: SupabaseClient) {
 export async function saveDiscoverySettings(sb: SupabaseClient, patch: Partial<DiscoverySettingsRow>) {
   const user_id = await uid(sb);
   check(await sb.from("user_discovery_settings").upsert({ user_id, ...patch }));
+}
+
+/* ------------------------------------------------------------------ */
+/* Account                                                             */
+/* ------------------------------------------------------------------ */
+
+export const AVATAR_MAX_BYTES = 2 * 1024 * 1024;
+export const AVATAR_TYPES = ["image/png", "image/jpeg", "image/webp", "image/gif"];
+
+/** Uploads to the private-per-user folder of the public "avatars" bucket and returns the public URL. */
+export async function uploadAvatar(sb: SupabaseClient, file: File) {
+  if (!AVATAR_TYPES.includes(file.type)) throw new Error("Formato no admitido (usa PNG, JPG, WebP o GIF).");
+  if (file.size > AVATAR_MAX_BYTES) throw new Error("La imagen supera 2 MB.");
+  const id = await uid(sb);
+  const ext = file.type.split("/")[1].replace("jpeg", "jpg");
+  const path = `${id}/avatar-${Date.now()}.${ext}`;
+  const { error } = await sb.storage.from("avatars").upload(path, file, { upsert: true, contentType: file.type, cacheControl: "3600" });
+  if (error) throw new Error(error.message);
+  const url = sb.storage.from("avatars").getPublicUrl(path).data.publicUrl;
+  await upsertProfile(sb, { avatar_url: url });
+  await sb.auth.updateUser({ data: { avatar_url: url } });
+  return url;
+}
+
+export async function isUsernameAvailable(sb: SupabaseClient, username: string) {
+  // The RPC ignores the caller's own row, so keeping your current username counts as available.
+  const { data, error } = await sb.rpc("username_available", { candidate: username });
+  if (error) throw new Error(error.message);
+  return Boolean(data);
+}
+
+/** Deletes the auth user and, via ON DELETE CASCADE, every row the user owns. */
+export async function deleteMyAccount(sb: SupabaseClient) {
+  const id = await uid(sb);
+  // Remove uploaded avatars first (best effort): SQL cannot delete Storage objects directly.
+  const { data: files } = await sb.storage.from("avatars").list(id);
+  if (files?.length) await sb.storage.from("avatars").remove(files.map((f) => `${id}/${f.name}`));
+  const { error } = await sb.rpc("delete_my_account");
+  if (error) throw new Error(error.message);
 }

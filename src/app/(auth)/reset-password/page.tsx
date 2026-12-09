@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Field, FormMessage } from "@/components/layout/auth-form";
+import { FormMessage, PasswordField } from "@/components/layout/auth-form";
 import { getBrowserSupabase } from "@/lib/supabase/client";
 
 export default function ResetPasswordPage() {
@@ -34,8 +34,8 @@ export default function ResetPasswordPage() {
       <h1 className="font-heading text-3xl font-extrabold tracking-tight">Elige una contraseña nueva</h1>
       <form onSubmit={submit} className="mt-8 space-y-4" noValidate>
         {error && <FormMessage>{error}</FormMessage>}
-        <Field id="password" label="Contraseña" type="password" autoComplete="new-password" minLength={8} required />
-        <Field id="confirm" label="Repite la contraseña" type="password" autoComplete="new-password" minLength={8} required />
+        <PasswordField id="password" label="Contraseña"  autoComplete="new-password" minLength={8} required />
+        <PasswordField id="confirm" label="Repite la contraseña"  autoComplete="new-password" minLength={8} required />
         <Button type="submit" className="h-11 w-full rounded-full" disabled={busy}>{busy && <Loader2 className="animate-spin" />} Guardar contraseña</Button>
       </form>
     </div>

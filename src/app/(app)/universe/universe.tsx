@@ -14,19 +14,23 @@ import { getBrowserSupabase } from "@/lib/supabase/client";
 import { deleteCollection, fromSnapshot, updateCollection, type CollectionRow } from "@/lib/database/repo";
 import type { Category } from "@/types/content";
 
-const TABS: { key: "favorites" | "watchlist" | "collections" | Category; label: string }[] = [
-  { key: "favorites", label: "Mis favoritos" },
-  { key: "music", label: "Mi música" },
-  { key: "movies", label: "Mis películas" },
-  { key: "series", label: "Mis series" },
-  { key: "books", label: "Mis libros" },
-  { key: "watchlist", label: "Mi lista pendiente" },
-  { key: "collections", label: "Mis colecciones" },
+type TabKey = "favorites" | "watchlist" | "reading" | "albums" | "completed" | "collections" | Category;
+const TABS: { key: TabKey; label: string }[] = [
+  { key: "favorites", label: "Favoritos" },
+  { key: "collections", label: "Colecciones" },
+  { key: "watchlist", label: "Por ver" },
+  { key: "reading", label: "Por leer" },
+  { key: "albums", label: "Álbumes y artistas" },
+  { key: "completed", label: "Completados" },
+  { key: "music", label: "Música" },
+  { key: "movies", label: "Películas" },
+  { key: "series", label: "Series" },
+  { key: "books", label: "Libros" },
 ];
 
 export function Universe() {
-  const { ready, user, favorites, watchlist, collections, createCollection, refreshCollections } = useLibrary();
-  const [tab, setTab] = useState<(typeof TABS)[number]["key"]>("favorites");
+  const { ready, user, favorites, watchlist, completed, collections, createCollection, refreshCollections } = useLibrary();
+  const [tab, setTab] = useState<TabKey>("favorites");
   const [creating, setCreating] = useState(false);
   const [editing, setEditing] = useState<CollectionRow | null>(null);
   const [deleting, setDeleting] = useState<CollectionRow | null>(null);
@@ -34,12 +38,16 @@ export function Universe() {
   const items = useMemo(() => {
     const favs = [...favorites.values()];
     if (tab === "favorites") return favs.map(fromSnapshot);
-    if (tab === "watchlist") return [...watchlist.values()].map(fromSnapshot);
+    const pending = [...watchlist.values()];
+    if (tab === "watchlist") return pending.filter((f) => f.category === "movies" || f.category === "series").map(fromSnapshot);
+    if (tab === "reading") return pending.filter((f) => f.category === "books").map(fromSnapshot);
+    if (tab === "completed") return [...completed.values()].map(fromSnapshot);
     if (tab === "collections") return [];
-    // category tabs include favorites + pending of that category
-    const all = new Map([...watchlist.values(), ...favs].map((f) => [f.item_ref, f]));
+    // every saved list, de-duplicated by item
+    const all = new Map([...completed.values(), ...pending, ...favs].map((f) => [f.item_ref, f]));
+    if (tab === "albums") return [...all.values()].filter((f) => f.kind === "album" || f.kind === "artist").map(fromSnapshot);
     return [...all.values()].filter((f) => f.category === tab).map(fromSnapshot);
-  }, [tab, favorites, watchlist]);
+  }, [tab, favorites, watchlist, completed]);
 
   if (!ready) return <GridSkeleton />;
   if (!user) return <EmptyState icon={Library} title="Inicia sesión para ver tu universo" action={<Button nativeButton={false} render={<Link href="/login?next=/universe" />}>Entrar</Button>} />;
@@ -76,10 +84,10 @@ export function Universe() {
           </div>
         ) : (
           <EmptyState
-            icon={tab === "watchlist" ? Bookmark : Heart}
-            title={tab === "watchlist" ? "Tu lista pendiente está vacía" : "Aún no hay nada aquí"}
+            icon={tab === "watchlist" || tab === "reading" ? Bookmark : Heart}
+            title={tab === "watchlist" || tab === "reading" ? "Tu lista pendiente está vacía" : "Aún no hay nada aquí"}
             text="Usa el corazón o el botón «Pendiente» en cualquier ficha para guardarla."
-            action={<Button nativeButton={false} variant="outline" className="rounded-full bg-paper" render={<Link href="/discover" />}>Descubrir contenido</Button>}
+            action={<Button nativeButton={false} variant="outline" className="rounded-full bg-panel" render={<Link href="/discover" />}>Descubrir contenido</Button>}
           />
         )
       )}
@@ -94,11 +102,11 @@ export function Universe() {
           ) : (
             <ul className="grid gap-3 md:grid-cols-2">
               {collections.map((c, i) => (
-                <li key={c.id} className="group flex items-center gap-4 rounded-2xl border border-sand bg-paper p-5 hover:border-taupe">
+                <li key={c.id} className="group flex items-center gap-4 rounded-2xl border border-line bg-panel p-5 hover:border-subtle">
                   <Link href={`/universe/${c.id}`} className="min-w-0 flex-1">
-                    <p className="font-heading text-lg font-bold text-charcoal">{c.name}</p>
-                    {c.description && <p className="line-clamp-1 text-sm text-mocha">{c.description}</p>}
-                    <p className="mt-1 text-xs text-taupe">{c.collection_items?.[0]?.count ?? 0} elementos</p>
+                    <p className="font-heading text-lg font-bold text-fg">{c.name}</p>
+                    {c.description && <p className="line-clamp-1 text-sm text-soft">{c.description}</p>}
+                    <p className="mt-1 text-xs text-subtle">{c.collection_items?.[0]?.count ?? 0} elementos</p>
                   </Link>
                   <DropdownMenu>
                     <DropdownMenuTrigger render={<Button variant="ghost" size="icon" aria-label={`Opciones de ${c.name}`} />}>

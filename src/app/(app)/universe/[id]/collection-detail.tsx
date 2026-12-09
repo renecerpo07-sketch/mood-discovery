@@ -73,16 +73,16 @@ export function CollectionDetail({ id }: { id: string }) {
 
   return (
     <div>
-      <Link href="/universe" className="mb-6 inline-flex items-center gap-1.5 text-sm text-mocha hover:text-charcoal"><ArrowLeft className="size-4" /> My Universe</Link>
+      <Link href="/universe" className="mb-6 inline-flex items-center gap-1.5 text-sm text-soft hover:text-fg"><ArrowLeft className="size-4" /> My Universe</Link>
       <PageHeader eyebrow={`Colección · ${data.items.length} elementos`} title={data.name} lead={data.description ?? undefined}>
         <div className="flex gap-2">
-          <Button variant="outline" className="rounded-full bg-paper" onClick={() => setEditing(true)}><Pencil /> Editar</Button>
+          <Button variant="outline" className="rounded-full bg-panel" onClick={() => setEditing(true)}><Pencil /> Editar</Button>
           <Button variant="destructive" className="rounded-full" onClick={() => setDeleting(true)}><Trash2 /> Eliminar</Button>
         </div>
       </PageHeader>
 
       {data.items.length === 0 ? (
-        <EmptyState icon={Library} title="Colección vacía" text="Abre cualquier ficha y pulsa «Colección» para añadirla aquí." action={<Button nativeButton={false} variant="outline" className="rounded-full bg-paper" render={<Link href="/discover" />}>Descubrir</Button>} />
+        <EmptyState icon={Library} title="Colección vacía" text="Abre cualquier ficha y pulsa «Colección» para añadirla aquí." action={<Button nativeButton={false} variant="outline" className="rounded-full bg-panel" render={<Link href="/discover" />}>Descubrir</Button>} />
       ) : (
         <ol className="grid grid-cols-2 gap-x-5 gap-y-9 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5">
           {data.items.map((it, i) => (
@@ -90,8 +90,8 @@ export function CollectionDetail({ id }: { id: string }) {
               <Link href={itemHref({ ref: it.item_ref, category: it.category })}>
                 <Cover src={it.image_url} alt={it.title} category={it.category} className={cn(it.category === "music" ? "aspect-square" : "aspect-[2/3]")} />
                 <p className="eyebrow mt-3 !text-[10px]">{CATEGORY_LABEL[it.category]}{it.year ? ` · ${it.year}` : ""}</p>
-                <p className="line-clamp-2 font-heading text-[15px] font-bold text-charcoal">{it.title}</p>
-                {it.subtitle && <p className="line-clamp-1 text-[13px] text-mocha">{it.subtitle}</p>}
+                <p className="line-clamp-2 font-heading text-[15px] font-bold text-fg">{it.title}</p>
+                {it.subtitle && <p className="line-clamp-1 text-[13px] text-soft">{it.subtitle}</p>}
               </Link>
               <div className="absolute right-2 top-2 flex gap-1 opacity-100 transition-opacity md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100">
                 <Button size="icon-sm" variant="secondary" className="rounded-full" aria-label="Mover antes" disabled={i === 0} onClick={() => move(i, -1)}><ArrowLeft /></Button>

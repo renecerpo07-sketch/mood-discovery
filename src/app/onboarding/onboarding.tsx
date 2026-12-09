@@ -85,16 +85,16 @@ export function Onboarding() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-ivory">
+    <div className="flex min-h-screen flex-col bg-canvas">
       <header className="flex items-center justify-between px-6 py-6 md:px-12">
         <Logo />
-        <Link href="/dashboard" className="inline-flex items-center gap-1 text-sm text-mocha hover:text-charcoal">Saltar <X className="size-4" /></Link>
+        <Link href="/dashboard" className="inline-flex items-center gap-1 text-sm text-soft hover:text-fg">Saltar <X className="size-4" /></Link>
       </header>
       <div className="px-6 md:px-12">
         <div className="mx-auto flex max-w-3xl gap-1.5" aria-label={`Paso ${step + 1} de ${STEPS.length}: ${STEPS[step]}`}>
           {STEPS.map((s, i) => (
-            <div key={s} className="h-1 flex-1 overflow-hidden rounded-full bg-sand">
-              <motion.div className="h-full bg-charcoal" initial={false} animate={{ width: i <= step ? "100%" : "0%" }} transition={{ duration: 0.4 }} />
+            <div key={s} className="h-1 flex-1 overflow-hidden rounded-full bg-line">
+              <motion.div className="h-full bg-fg" initial={false} animate={{ width: i <= step ? "100%" : "0%" }} transition={{ duration: 0.4 }} />
             </div>
           ))}
         </div>
@@ -109,20 +109,20 @@ export function Onboarding() {
               {step === 0 && (
                 <div>
                   <h1 className="font-heading text-4xl font-extrabold tracking-[-0.04em] md:text-6xl">Hola. Vamos a conocer tu gusto.</h1>
-                  <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-mocha">Unas pocas preguntas para que MOOD empiece a recomendarte cosas que se parezcan a ti. Todo es opcional y podrás cambiarlo cuando quieras.</p>
+                  <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-soft">Unas pocas preguntas para que MOOD empiece a recomendarte cosas que se parezcan a ti. Todo es opcional y podrás cambiarlo cuando quieras.</p>
                 </div>
               )}
 
               {step === 1 && (
                 <div>
                   <h1 className="font-heading text-3xl font-extrabold tracking-tight md:text-4xl">¿Qué te interesa descubrir?</h1>
-                  <p className="mt-3 text-sm text-mocha">Elige una o varias. No hace falta elegir las cuatro.</p>
+                  <p className="mt-3 text-sm text-soft">Elige una o varias. No hace falta elegir las cuatro.</p>
                   <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4">
                     {(["music", "movies", "series", "books"] as Category[]).map((c) => {
                       const Icon = CATEGORY_ICON[c];
                       const on = categories.includes(c);
                       return (
-                        <button key={c} type="button" aria-pressed={on} onClick={() => setCategories(toggle(categories, c))} className={cn("flex flex-col items-start gap-6 rounded-2xl border p-5 text-left transition-colors", on ? "border-charcoal bg-charcoal text-ivory" : "border-sand bg-paper hover:border-taupe")}>
+                        <button key={c} type="button" aria-pressed={on} onClick={() => setCategories(toggle(categories, c))} className={cn("flex flex-col items-start gap-6 rounded-2xl border p-5 text-left transition-colors", on ? "border-fg bg-fg text-canvas" : "border-line bg-panel hover:border-subtle")}>
                           <Icon className="size-5" strokeWidth={1.5} />
                           <span className="font-heading text-lg font-bold">{CATEGORY_LABEL[c]}</span>
                         </button>
@@ -135,7 +135,7 @@ export function Onboarding() {
               {step === 2 && (
                 <div>
                   <h1 className="font-heading text-3xl font-extrabold tracking-tight md:text-4xl">Dinos algo que te encante.</h1>
-                  <p className="mt-3 text-sm text-mocha">Busca una canción, película, serie o libro favorito. Añade tantos como quieras, o ninguno.</p>
+                  <p className="mt-3 text-sm text-soft">Busca una canción, película, serie o libro favorito. Añade tantos como quieras, o ninguno.</p>
                   <div className="mt-8 max-w-xl">
                     <ItemPicker label="Añadir favorito" value={null} onChange={(i) => i && !favorites.some((f) => f.ref === i.ref) && setFavorites([...favorites, i])} />
                   </div>
@@ -145,7 +145,7 @@ export function Onboarding() {
                         <li key={f.ref} className="relative">
                           <Cover src={f.image} alt={f.title} category={f.category} className={f.category === "music" ? "aspect-square" : "aspect-[2/3]"} />
                           <p className="mt-1.5 line-clamp-1 text-xs font-medium">{f.title}</p>
-                          <button type="button" aria-label={`Quitar ${f.title}`} onClick={() => setFavorites(favorites.filter((x) => x.ref !== f.ref))} className="absolute right-1.5 top-1.5 rounded-full bg-paper/90 p-1 text-charcoal shadow">
+                          <button type="button" aria-label={`Quitar ${f.title}`} onClick={() => setFavorites(favorites.filter((x) => x.ref !== f.ref))} className="absolute right-1.5 top-1.5 rounded-full bg-panel/90 p-1 text-fg shadow">
                             <X className="size-3" />
                           </button>
                         </li>
@@ -159,7 +159,7 @@ export function Onboarding() {
                 <div className="space-y-8">
                   <div>
                     <h1 className="font-heading text-3xl font-extrabold tracking-tight md:text-4xl">Tus preferencias.</h1>
-                    <p className="mt-3 text-sm text-mocha">Marca géneros y atmósferas que te atraen.</p>
+                    <p className="mt-3 text-sm text-soft">Marca géneros y atmósferas que te atraen.</p>
                   </div>
                   {cats.map((c) => (
                     <div key={c}>
@@ -185,7 +185,7 @@ export function Onboarding() {
               {step === 4 && (
                 <div>
                   <h1 className="font-heading text-3xl font-extrabold tracking-tight md:text-4xl">¿Qué estados de ánimo te representan?</h1>
-                  <p className="mt-3 mb-8 text-sm text-mocha">Los usaremos como punto de partida en Mood Explorer y en tus recomendaciones.</p>
+                  <p className="mt-3 mb-8 text-sm text-soft">Los usaremos como punto de partida en Mood Explorer y en tus recomendaciones.</p>
                   <MoodPicker multiple value={moods} onChange={(id) => setMoods(toggle(moods, id))} />
                 </div>
               )}
@@ -193,7 +193,7 @@ export function Onboarding() {
               {step === 5 && (
                 <div>
                   <h1 className="font-heading text-3xl font-extrabold tracking-tight md:text-4xl">Tu perfil, en resumen.</h1>
-                  <dl className="mt-8 divide-y divide-sand rounded-2xl border border-sand bg-paper px-5">
+                  <dl className="mt-8 divide-y divide-line rounded-2xl border border-line bg-panel px-5">
                     {[
                       ["Categorías", categories.map((c) => CATEGORY_LABEL[c]).join(", ") || "Todas"],
                       ["Favoritos", favorites.map((f) => f.title).join(", ") || "—"],
@@ -202,8 +202,8 @@ export function Onboarding() {
                       ["Estados de ánimo", moods.length ? `${moods.length} seleccionados` : "—"],
                     ].map(([k, v]) => (
                       <div key={k} className="grid grid-cols-[140px_1fr] gap-4 py-3.5 text-sm">
-                        <dt className="text-taupe">{k}</dt>
-                        <dd className="text-charcoal">{v}</dd>
+                        <dt className="text-subtle">{k}</dt>
+                        <dd className="text-fg">{v}</dd>
                       </div>
                     ))}
                   </dl>
@@ -214,20 +214,20 @@ export function Onboarding() {
               {step === 6 && (
                 <div>
                   <h1 className="font-heading text-3xl font-extrabold tracking-tight md:text-4xl">Tus primeras recomendaciones.</h1>
-                  <p className="mt-3 mb-8 text-sm text-mocha">Valora lo que veas: cada «Me encanta» o «No es para mí» afina tu perfil.</p>
+                  <p className="mt-3 mb-8 text-sm text-soft">Valora lo que veas: cada «Me encanta» o «No es para mí» afina tu perfil.</p>
                   {recs === null ? (
-                    <div className="grid gap-3 md:grid-cols-2">{Array.from({ length: 4 }).map((_, i) => <div key={i} className="h-40 animate-pulse rounded-2xl bg-sand/50" />)}</div>
+                    <div className="grid gap-3 md:grid-cols-2">{Array.from({ length: 4 }).map((_, i) => <div key={i} className="h-40 animate-pulse rounded-2xl bg-line/50" />)}</div>
                   ) : recs.length ? (
                     <div className="grid gap-3 md:grid-cols-2">{recs.slice(0, 8).map((r, i) => <RecommendationCard key={r.item.ref} rec={r} index={i} />)}</div>
                   ) : (
-                    <p className="text-sm text-mocha">Todavía no hay suficientes señales. Explora el dashboard y guarda lo que te guste.</p>
+                    <p className="text-sm text-soft">Todavía no hay suficientes señales. Explora el dashboard y guarda lo que te guste.</p>
                   )}
                 </div>
               )}
             </motion.div>
           </AnimatePresence>
 
-          <div className="mt-12 flex items-center justify-between border-t border-sand pt-6">
+          <div className="mt-12 flex items-center justify-between border-t border-line pt-6">
             <Button variant="ghost" onClick={() => setStep((s) => Math.max(0, s - 1))} disabled={step === 0 || step === 6 || saving}>
               <ArrowLeft /> Atrás
             </Button>

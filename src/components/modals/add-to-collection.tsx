@@ -40,13 +40,13 @@ export function AddToCollectionDialog({ item, open, onOpenChange }: { item: Cont
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="bg-paper sm:max-w-md">
+      <DialogContent className="bg-panel sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="font-heading text-lg">Añadir a una colección</DialogTitle>
           <DialogDescription className="line-clamp-1">«{item.title}»</DialogDescription>
         </DialogHeader>
         <div className="max-h-64 space-y-1 overflow-y-auto">
-          {collections.length === 0 && <p className="py-3 text-sm text-mocha">Aún no tienes colecciones. Crea la primera:</p>}
+          {collections.length === 0 && <p className="py-3 text-sm text-soft">Aún no tienes colecciones. Crea la primera:</p>}
           {collections.map((c) => (
             <button
               key={c.id}
@@ -56,14 +56,14 @@ export function AddToCollectionDialog({ item, open, onOpenChange }: { item: Cont
               className="flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left text-sm hover:bg-muted disabled:opacity-60"
             >
               <span>
-                <span className="font-medium text-charcoal">{c.name}</span>
-                <span className="ml-2 text-xs text-taupe">{c.collection_items?.[0]?.count ?? 0} elementos</span>
+                <span className="font-medium text-fg">{c.name}</span>
+                <span className="ml-2 text-xs text-subtle">{c.collection_items?.[0]?.count ?? 0} elementos</span>
               </span>
-              {added.has(c.id) ? <Check className="size-4 text-mocha" /> : <Plus className="size-4 text-taupe" />}
+              {added.has(c.id) ? <Check className="size-4 text-soft" /> : <Plus className="size-4 text-subtle" />}
             </button>
           ))}
         </div>
-        <form onSubmit={create} className="flex gap-2 border-t border-sand pt-4">
+        <form onSubmit={create} className="flex gap-2 border-t border-line pt-4">
           <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="Nueva colección…" maxLength={80} aria-label="Nombre de la nueva colección" aria-invalid={Boolean(error)} />
           <Button type="submit" disabled={busy !== null}>
             <FolderPlus /> Crear

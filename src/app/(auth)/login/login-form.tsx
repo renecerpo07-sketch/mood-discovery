@@ -4,14 +4,14 @@ import Link from "next/link";
 import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Loader2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Field, FormMessage } from "@/components/layout/auth-form";
+import { Divider, Field, FormMessage, GoogleButton, PasswordField } from "@/components/layout/auth-form";
 import { getBrowserSupabase } from "@/lib/supabase/client";
 import { credentialsSchema } from "@/lib/validation/schemas";
 
 const ERRORS: Record<string, string> = {
   link: "El enlace no es válido o ha caducado. Solicita uno nuevo.",
   config: "La autenticación no está configurada en este despliegue.",
+  oauth: "No se pudo completar el acceso con Google. Inténtalo de nuevo.",
 };
 
 export function LoginForm() {
@@ -37,7 +37,13 @@ export function LoginForm() {
     const { error } = await sb.auth.signInWithPassword(parsed.data);
     setBusy(false);
     if (error) {
-      setMessage(error.message === "Invalid login credentials" ? "Correo o contraseña incorrectos." : error.message);
+      setMessage(
+        error.message === "Invalid login credentials"
+          ? "Correo o contraseña incorrectos."
+          : /not confirmed/i.test(error.message)
+            ? "Aún no has verificado tu correo. Revisa tu bandeja de entrada."
+            : error.message,
+      );
       return;
     }
     router.push(next && next.startsWith("/") && !next.startsWith("//") ? next : "/dashboard");
@@ -46,21 +52,26 @@ export function LoginForm() {
 
   return (
     <div>
-      <p className="eyebrow mb-3">Bienvenida de nuevo</p>
-      <h1 className="font-heading text-3xl font-extrabold tracking-tight">Inicia sesión</h1>
-      <p className="mt-2 text-sm text-mocha">
-        ¿No tienes cuenta? <Link href="/register" className="font-medium text-charcoal underline underline-offset-4">Créala aquí</Link>
+      <p className="eyebrow mb-3 !text-lavender">Te damos la bienvenida</p>
+      <h1 className="font-display text-3xl font-extrabold tracking-[-0.03em]">Inicia sesión</h1>
+      <p className="mt-2 text-sm text-soft">
+        ¿No tienes cuenta? <Link href="/register" className="font-medium text-fg underline underline-offset-4">Créala aquí</Link>
       </p>
-      <form onSubmit={submit} className="mt-8 space-y-4" noValidate>
+      <div className="mt-8">
+        <GoogleButton next={next} onError={setMessage} />
+      </div>
+      <Divider />
+      <form onSubmit={submit} className="space-y-4" noValidate>
         {message && <FormMessage>{message}</FormMessage>}
         <Field id="email" label="Correo electrónico" type="email" autoComplete="email" required error={errors.email} />
-        <Field id="password" label="Contraseña" type="password" autoComplete="current-password" required error={errors.password} />
+        <PasswordField id="password" label="Contraseña" autoComplete="current-password" required error={errors.password} />
         <div className="flex justify-end">
-          <Link href="/forgot-password" className="text-xs text-mocha hover:text-charcoal">¿Olvidaste tu contraseña?</Link>
+          <Link href="/forgot-password" className="text-xs text-soft hover:text-fg">¿Olvidaste tu contraseña?</Link>
         </div>
-        <Button type="submit" className="h-11 w-full rounded-full" disabled={busy}>
-          {busy && <Loader2 className="animate-spin" />} Entrar
-        </Button>
+        <button type="submit" disabled={busy} className="bg-mood-gradient flex h-11 w-full items-center justify-center gap-2 rounded-full text-sm font-semibold text-canvas transition hover:brightness-110 disabled:opacity-60">
+          {busy && <Loader2 className="size-4 animate-spin" />} Entrar
+        </button>
+        <p className="text-center text-xs text-subtle">Tu sesión se mantiene iniciada en este dispositivo hasta que cierres sesión.</p>
       </form>
     </div>
   );

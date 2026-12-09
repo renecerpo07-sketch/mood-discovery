@@ -34,19 +34,19 @@ export function PreviewPlayer({ trackRef, title, className }: { trackRef: string
   const label = state === "playing" ? `Pausar vista previa de ${title}` : `Escuchar 30 segundos de ${title}`;
 
   return (
-    <div className={cn("flex items-center gap-3 rounded-full border border-sand bg-paper py-1.5 pl-1.5 pr-5", className)}>
+    <div className={cn("flex items-center gap-3 rounded-full border border-line bg-panel py-1.5 pl-1.5 pr-5", className)}>
       <button
         type="button"
         onClick={toggle}
         aria-label={label}
-        className="flex size-10 shrink-0 items-center justify-center rounded-full bg-charcoal text-ivory transition hover:bg-mocha focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-charcoal"
+        className="flex size-10 shrink-0 items-center justify-center rounded-full bg-fg text-canvas transition hover:bg-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg"
       >
-        {state === "loading" ? <Loader2 className="size-4 animate-spin" /> : state === "playing" ? <Pause className="size-4 fill-ivory" /> : <Play className="size-4 translate-x-px fill-ivory" />}
+        {state === "loading" ? <Loader2 className="size-4 animate-spin" /> : state === "playing" ? <Pause className="size-4 fill-canvas" /> : <Play className="size-4 translate-x-px fill-canvas" />}
       </button>
       <div className="min-w-0 flex-1">
-        <p className="text-xs font-medium text-charcoal">{state === "error" ? "Vista previa no disponible" : "Vista previa · 30 s"}</p>
-        <div className="mt-1.5 h-1 w-40 overflow-hidden rounded-full bg-sand md:w-56" role="progressbar" aria-label="Progreso de la vista previa" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress)}>
-          <div className="h-full rounded-full bg-charcoal transition-[width] duration-200" style={{ width: `${progress}%` }} />
+        <p className="text-xs font-medium text-fg">{state === "error" ? "Vista previa no disponible" : "Vista previa · 30 s"}</p>
+        <div className="mt-1.5 h-1 w-40 overflow-hidden rounded-full bg-line md:w-56" role="progressbar" aria-label="Progreso de la vista previa" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress)}>
+          <div className="h-full rounded-full bg-fg transition-[width] duration-200" style={{ width: `${progress}%` }} />
         </div>
       </div>
       <audio

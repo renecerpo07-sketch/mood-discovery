@@ -53,19 +53,19 @@ export function MoodExplorer() {
 
       {mood && (
         <div>
-          <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-sand pb-5">
+          <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-line pb-5">
             <div className="flex flex-wrap gap-2">
               {TABS.map((t) => (
                 <Chip key={t.key} active={tab === t.key} onClick={() => setTab(t.key)}>{t.label}</Chip>
               ))}
             </div>
-            <Button variant="outline" className="rounded-full bg-paper" onClick={() => setPageState({ mood, page: (page % 5) + 1 })} disabled={loading}>
+            <Button variant="outline" className="rounded-full bg-panel" onClick={() => setPageState({ mood, page: (page % 5) + 1 })} disabled={loading}>
               <Shuffle /> Otras opciones
             </Button>
           </div>
           {loading ? (
             <div className="grid gap-3 md:grid-cols-2">
-              {Array.from({ length: 6 }).map((_, i) => <div key={i} className="h-40 animate-pulse rounded-2xl bg-sand/50" />)}
+              {Array.from({ length: 6 }).map((_, i) => <div key={i} className="h-40 animate-pulse rounded-2xl bg-line/50" />)}
             </div>
           ) : (
             data && (
@@ -76,7 +76,7 @@ export function MoodExplorer() {
                     <RecommendationGrid recs={data[k]} source="mood" empty="Esta fuente no devolvió resultados para este estado de ánimo." />
                   </section>
                 ))}
-                {data.errors.length ? <p className="text-xs text-taupe">Algunas fuentes no respondieron: {data.errors.join(" · ")}</p> : null}
+                {data.errors.length ? <p className="text-xs text-subtle">Algunas fuentes no respondieron: {data.errors.join(" · ")}</p> : null}
               </div>
             )
           )}

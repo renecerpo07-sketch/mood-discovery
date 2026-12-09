@@ -21,7 +21,7 @@ do $$ begin
 exception when duplicate_object then null; end $$;
 
 do $$ begin
-  create type public.mood_id as enum ('nostalgic', 'melancholic', 'romantic', 'joyful', 'calm', 'inspiring', 'mysterious', 'reflective', 'adventurous', 'motivated');
+  create type public.mood_id as enum ('happy', 'nostalgic', 'romantic', 'melancholic', 'relaxed', 'motivated', 'mysterious', 'dreamy', 'adventurous', 'reflective');
 exception when duplicate_object then null; end $$;
 
 -- updated_at helper ----------------------------------------------------------
