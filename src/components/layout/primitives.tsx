@@ -4,12 +4,12 @@ import { AlertCircle, Disc3, BookOpen, Clapperboard, Tv, type LucideIcon } from 
 import { cn } from "@/lib/utils";
 import type { Category } from "@/types/content";
 import { Button } from "@/components/ui/button";
+import { Wordmark } from "@/components/brand/mood-mark";
 
 export function Logo({ className, href = "/" }: { className?: string; href?: string }) {
   return (
-    <Link href={href} className={cn("group inline-flex items-baseline gap-1 font-heading text-[22px] font-extrabold tracking-[-0.06em] text-charcoal", className)} aria-label="MOOD, inicio">
-      MOOD
-      <span className="size-1.5 rounded-full bg-mocha transition-transform duration-500 group-hover:scale-150" />
+    <Link href={href} className={cn("group inline-flex text-[24px]", className)} aria-label="MOOD, inicio">
+      <Wordmark />
     </Link>
   );
 }

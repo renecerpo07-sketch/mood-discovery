@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { MoodMark } from "@/components/brand/mood-mark";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import {
@@ -143,7 +144,7 @@ export function AppFooter() {
   return (
     <footer className="border-t border-sand px-5 py-8 text-xs text-taupe md:px-10">
       <div className="mx-auto flex max-w-[1240px] flex-col gap-3 md:flex-row md:items-center md:justify-between">
-        <p>MOOD — Find what feels like you.</p>
+        <p className="flex items-center gap-2"><MoodMark className="h-3.5 w-auto" /> MOOD — Find what feels like you. <Link href="/brand" className="underline underline-offset-2 hover:text-charcoal">Marca</Link></p>
         <p className="max-w-2xl leading-relaxed">
           Música de <a className="underline underline-offset-2 hover:text-charcoal" href="https://www.deezer.com/" target="_blank" rel="noreferrer">Deezer</a> (vistas previas oficiales de 30 s) con enlaces a YouTube. Películas y series de{" "}
           <a className="underline underline-offset-2 hover:text-charcoal" href="https://www.themoviedb.org/" target="_blank" rel="noreferrer">TMDB</a> cuando está configurado (este producto usa la API de TMDB pero no está avalado ni certificado por TMDB);

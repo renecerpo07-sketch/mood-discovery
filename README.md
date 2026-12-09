@@ -23,6 +23,14 @@ MOOD es una plataforma para descubrir **música, películas, series y libros** s
 
 Valoraciones: **Me encanta / Me gusta / No es para mí**. Actualizan el perfil de gusto y los resultados que descartas no vuelven a aparecer.
 
+## Identidad
+
+El símbolo de MOOD, **Intersección**, son dos anillos iguales que se cruzan: lo que sientes y lo que descubres. La zona común es la única forma rellena y va en Mocha. En el logotipo, ese símbolo hace de doble O: **M◯◯D**.
+
+- Guía de marca en vivo: `/brand` (paleta, tipografía, reglas y descargas).
+- Geometría única en `src/components/brand/geometry.ts`: de ahí salen el componente React, el favicon (`src/app/icon.svg`), el icono de Apple, la imagen para redes (`opengraph-image`), el manifest y los SVG de `public/brand/`.
+- Para regenerar los SVG estáticos tras cambiar la geometría: `node scripts/brand-assets.mts`.
+
 ## Stack
 
 Next.js 16 (App Router, Turbopack, `proxy.ts`) · React 19 · TypeScript · Tailwind CSS v4 · shadcn/ui (Base UI) · Motion · Supabase (Auth + Postgres con RLS) · Zod · Recharts · Vitest.
