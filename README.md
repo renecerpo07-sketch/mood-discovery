@@ -1,6 +1,6 @@
 # MOOD — Find what feels like you.
 
-MOOD es una plataforma para descubrir **música, películas, series y libros** según tus gustos y tu estado de ánimo. Los catálogos son reales: Spotify Web API, TMDB, Google Books y Open Library. Las recomendaciones salen de un **motor de similitud propio y explicable**. Cada resultado dice por qué aparece y se clasifica en uno de cuatro niveles: *Muy parecido*, *Similar*, *Relacionado* o *Descubrimiento inesperado*.
+MOOD es una plataforma para descubrir **música, películas, series y libros** según tus gustos y tu estado de ánimo. Los catálogos son reales: Deezer (música, con vistas previas de 30 s y enlaces a YouTube), TMDB o, sin clave, Wikidata/Wikipedia (películas) y TVmaze (series), Google Books y Open Library. Las recomendaciones salen de un **motor de similitud propio y explicable**. Cada resultado dice por qué aparece y se clasifica en uno de cuatro niveles: *Muy parecido*, *Similar*, *Relacionado* o *Descubrimiento inesperado*.
 
 > MOOD **no** es una IA y no se presenta como tal. Hay un proveedor de IA opcional (Anthropic) que solo redacta explicaciones más largas, y únicamente si configuras una clave.
 
@@ -8,8 +8,8 @@ MOOD es una plataforma para descubrir **música, películas, series y libros** s
 
 | Herramienta | Ruta | Qué hace |
 |---|---|---|
-| Music Finder | `/music` | Busca canciones, artistas y álbumes en Spotify. Filtra por tipo, año y género. |
-| Movie Finder | `/movies` | Busca en TMDB y lista populares, mejor valoradas o tendencia. Filtra por género, año, idioma y orden, o por persona (actor/director). |
+| Music Finder | `/music` | Busca canciones, artistas y álbumes en Deezer y explora sus listas por género. Vista previa de 30 s y enlace a YouTube. |
+| Movie Finder | `/movies` | Busca en TMDB (o en Wikidata sin clave) y lista destacadas, novedades o clásicos. Filtra por género, año, idioma y orden, o por persona (actor/director). |
 | Series Finder | `/series` | Lo mismo para TV: populares, mejor valoradas, por género, año y creador. |
 | Book Finder | `/books` | Busca por título, autor, ISBN, temática, editorial o idioma en Google Books, con Open Library como respaldo. |
 | Mood Explorer | `/mood` | 10 estados de ánimo convertidos en temáticas, géneros y materias. |
@@ -35,14 +35,15 @@ cp .env.example .env.local   # rellena tus claves
 npm run dev                  # http://localhost:3000
 ```
 
-Sin claves la app funciona en modo parcial:
+Sin ninguna clave, todos los catálogos funcionan:
 
-- **Libros** funciona siempre (Open Library no necesita clave).
-- **Películas y series** necesitan TMDB.
-- **Música** necesita Spotify.
+- **Música:** Deezer (API pública, sin clave).
+- **Películas:** Wikidata + Wikipedia (pósters y sinopsis). Con `TMDB_API_READ_TOKEN` pasa a TMDB, con valoraciones y más datos.
+- **Series:** TVmaze (sin clave). Con TMDB pasa a TMDB.
+- **Libros:** Google Books con respaldo de Open Library.
 - **Cuentas, favoritos y colecciones** necesitan Supabase.
 
-Cada sección que no está configurada muestra un estado claro y no inventa datos. `GET /api/status` indica qué proveedores están activos.
+Lo que no está configurado muestra un estado claro y no inventa datos. `GET /api/status` indica qué proveedores están activos.
 
 ## Scripts
 
@@ -64,7 +65,7 @@ src/
   hooks/               cliente de la API interna (useApi, usePaged)
   lib/
     api/               fetchJson: caché LRU, reintentos, timeouts, control de concurrencia
-    providers/         spotify.ts, tmdb.ts, books.ts (Google Books + Open Library) → ContentItem normalizado
+    providers/         deezer.ts, tmdb.ts, wikidata.ts, tvmaze.ts, screen.ts (elige TMDB o la fuente abierta), books.ts → ContentItem normalizado
     recommendations/   taxonomy, moods, engine (similitud + niveles + explicaciones), profile
     services/          catalog.ts: orquestación (búsqueda, detalle, similares, cross, mood, sorpresa)
     database/          repo.ts (CRUD Supabase), taste.ts (contexto de gusto del usuario)
@@ -90,5 +91,6 @@ Los componentes visuales nunca llaman directamente a APIs externas. Usan `/api/*
 ## Atribución
 
 - Este producto usa la API de TMDB, pero TMDB no lo respalda ni lo certifica.
-- Los datos musicales proceden de Spotify. MOOD no reproduce audio; enlaza a Spotify. El contenido de Spotify no se usa para entrenar modelos.
+- Música de Deezer: vistas previas oficiales de 30 s y enlaces a Deezer y a YouTube (búsqueda, sin clave).
+- Películas de Wikidata (CC0) con textos e imágenes de Wikipedia (CC BY-SA) cuando no hay TMDB. Series de TVmaze (CC BY-SA).
 - Los datos bibliográficos proceden de Google Books y Open Library.

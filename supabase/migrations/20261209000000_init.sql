@@ -13,7 +13,7 @@ do $$ begin
 exception when duplicate_object then null; end $$;
 
 do $$ begin
-  create type public.content_provider as enum ('spotify', 'tmdb', 'gbooks', 'openlibrary');
+  create type public.content_provider as enum ('deezer', 'tmdb', 'tvmaze', 'wikidata', 'gbooks', 'openlibrary');
 exception when duplicate_object then null; end $$;
 
 do $$ begin
@@ -60,7 +60,7 @@ create table if not exists public.user_preferences (
 create table if not exists public.favorite_items (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users (id) on delete cascade,
-  item_ref text not null check (item_ref ~ '^(spotify|tmdb|gbooks|openlibrary):(track|album|artist|movie|tv|book):[A-Za-z0-9_\-]{1,64}$'),
+  item_ref text not null check (item_ref ~ '^(deezer|tmdb|tvmaze|wikidata|gbooks|openlibrary):(track|album|artist|movie|tv|book):[A-Za-z0-9_\-]{1,64}$'),
   provider public.content_provider not null,
   kind public.content_kind not null,
   category public.content_category not null,
@@ -94,7 +94,7 @@ create table if not exists public.collection_items (
   id uuid primary key default gen_random_uuid(),
   collection_id uuid not null references public.collections (id) on delete cascade,
   user_id uuid not null references auth.users (id) on delete cascade,
-  item_ref text not null check (item_ref ~ '^(spotify|tmdb|gbooks|openlibrary):(track|album|artist|movie|tv|book):[A-Za-z0-9_\-]{1,64}$'),
+  item_ref text not null check (item_ref ~ '^(deezer|tmdb|tvmaze|wikidata|gbooks|openlibrary):(track|album|artist|movie|tv|book):[A-Za-z0-9_\-]{1,64}$'),
   provider public.content_provider not null,
   kind public.content_kind not null,
   category public.content_category not null,
@@ -115,7 +115,7 @@ create index if not exists collection_items_collection_idx on public.collection_
 create table if not exists public.ratings (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users (id) on delete cascade,
-  item_ref text not null check (item_ref ~ '^(spotify|tmdb|gbooks|openlibrary):(track|album|artist|movie|tv|book):[A-Za-z0-9_\-]{1,64}$'),
+  item_ref text not null check (item_ref ~ '^(deezer|tmdb|tvmaze|wikidata|gbooks|openlibrary):(track|album|artist|movie|tv|book):[A-Za-z0-9_\-]{1,64}$'),
   provider public.content_provider not null,
   kind public.content_kind not null,
   category public.content_category not null,

@@ -1,4 +1,4 @@
-/* eslint-disable @next/next/no-img-element -- TMDB / provider images */
+/* eslint-disable @next/next/no-img-element -- catalog provider images */
 import Link from "next/link";
 import { ArrowRight, BookOpen, Clapperboard, Disc3, Tv } from "lucide-react";
 import { featured } from "@/lib/services/catalog";

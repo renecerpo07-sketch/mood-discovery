@@ -9,10 +9,11 @@
 | 4. Motor de recomendación | ✅ | Taxonomía, similitud, 4 niveles, explicaciones y perfil de gusto. IA solo como opción. |
 | 5. UI y flujos | ✅ | Landing, dashboard, 4 buscadores, fichas, Mood Explorer, Cross Discovery, Mood Match, Surprise Me, My Universe, perfil, ajustes y onboarding de 7 pasos. |
 | 6. Supabase y auth | ✅ código / ⏳ en vivo | Migración con RLS, proxy de rutas, callback y recuperación. Falta probarlo con un proyecto real. |
-| 7. QA | ✅ | typecheck, lint, 30 tests y build de producción en verde. |
+| 7. QA | ✅ | typecheck, lint, 38 tests y build de producción en verde. |
 | 8. Docs y ZIP | ✅ | README, `.env.example` y `docs/`. |
-| 9. GitHub | ⏳ | Requiere autorización del usuario. |
-| 10. Vercel | ⏳ | Requiere autorización y credenciales del usuario. |
+| 9. GitHub | ✅ | Repositorio público renecerpo07-sketch/mood-discovery, rama main. |
+| 10. Vercel | ✅ | Publicado en https://mood-discovery.vercel.app, conectado al repositorio. |
+| 11. Fuentes sin claves | ✅ | A petición del usuario: Spotify sustituido por Deezer (vista previa de 30 s) + enlaces a YouTube. SoundCloud exige Artist Pro y YouTube Data API solo da ~100 búsquedas/día gratis. Sin TMDB: películas de Wikidata/Wikipedia y series de TVmaze. |
 
 ## Decisiones técnicas
 

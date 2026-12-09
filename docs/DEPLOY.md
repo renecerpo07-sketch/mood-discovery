@@ -7,8 +7,7 @@
 3. Antes de desplegar, abre **Environment Variables** y añade, para Production y Preview, las variables de `.env.example`:
    - `NEXT_PUBLIC_SITE_URL`: `https://<proyecto>.vercel.app` o tu dominio.
    - `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
-   - `TMDB_API_READ_TOKEN`.
-   - `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`.
+   - Opcional: `TMDB_API_READ_TOKEN` (sin ella, películas de Wikidata y series de TVmaze).
    - Opcionales: `GOOGLE_BOOKS_API_KEY`, `ANTHROPIC_API_KEY`, `AI_MODEL`, `DEFAULT_CONTENT_LANGUAGE`.
 4. Despliega.
 
@@ -38,5 +37,5 @@ npx vercel --prod
 ## Notas
 
 - `next.config.ts` añade las cabeceras de seguridad (`X-Frame-Options`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`).
-- Las imágenes externas (TMDB, Spotify, Google Books, Open Library) se cargan con `<img>` y no pasan por el optimizador de Vercel, así que no consumen su cuota.
+- Las imágenes externas (Deezer, TMDB, Wikipedia, TVmaze, Google Books, Open Library) se cargan con `<img>` y no pasan por el optimizador de Vercel, así que no consumen su cuota.
 - El nombre `mood-discovery.vercel.app` solo está disponible si ningún otro proyecto de Vercel lo usa. Si está ocupado, Vercel asigna `mood-discovery-<sufijo>.vercel.app`.

@@ -24,17 +24,15 @@ npm run dev
 
 La clave `service_role` **no** se necesita y no debe añadirse a la app.
 
-## 2. TMDB
+## 2. Música, películas y series: sin claves
+
+- **Música:** Deezer, API pública. No hay nada que configurar.
+- **Películas:** sin TMDB se usan Wikidata y Wikipedia. **Series:** sin TMDB se usa TVmaze.
+
+## 3. TMDB (opcional, recomendado para cine y series)
 
 1. Crea una cuenta en https://www.themoviedb.org/ y solicita acceso a la API en **Settings → API**.
-2. Copia el **API Read Access Token** en `TMDB_API_READ_TOKEN`.
-
-## 3. Spotify
-
-1. Entra en https://developer.spotify.com/dashboard y crea una app que use la **Web API**.
-2. Como Redirect URI puedes poner `http://127.0.0.1:3000/callback`. MOOD usa Client Credentials y no la necesita, pero el formulario la pide.
-3. Copia el Client ID y el Client Secret en `SPOTIFY_CLIENT_ID` y `SPOTIFY_CLIENT_SECRET`.
-4. Desde 2026, las apps en Development Mode exigen que la cuenta propietaria tenga **Spotify Premium**.
+2. Copia el **API Read Access Token** en `TMDB_API_READ_TOKEN`. Con él, películas y series pasan a TMDB (valoraciones, reparto completo y recomendaciones nativas).
 
 ## 4. Google Books (opcional)
 

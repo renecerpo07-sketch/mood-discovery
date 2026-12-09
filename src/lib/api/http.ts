@@ -85,10 +85,14 @@ export interface FetchJsonOptions {
   ttl?: number;
   retries?: number;
   timeoutMs?: number;
+  /** Throw (a ProviderError) for error payloads sent with HTTP 200, before anything is cached. */
+  check?: (json: unknown) => void;
+  /** Also use the persistent Next fetch cache (default true). In-memory caching always applies. */
+  nextCache?: boolean;
 }
 
 export async function fetchJson<T>(url: string, opts: FetchJsonOptions): Promise<T> {
-  const { provider, headers, method = "GET", body, ttl = 600, retries = 2, timeoutMs = 9000 } = opts;
+  const { provider, headers, method = "GET", body, ttl = 600, retries = 2, timeoutMs = 9000, check, nextCache = true } = opts;
   const key = method === "GET" ? url : "";
   if (key && ttl > 0) {
     const hit = cacheGet<T>(key);
@@ -109,7 +113,7 @@ export async function fetchJson<T>(url: string, opts: FetchJsonOptions): Promise
         headers: { Accept: "application/json", ...headers },
         body,
         signal: controller.signal,
-        ...(method === "GET" && ttl > 0 ? { next: { revalidate: ttl } } : { cache: "no-store" as const }),
+        ...(method === "GET" && ttl > 0 && nextCache ? { next: { revalidate: ttl } } : { cache: "no-store" as const }),
       });
 
       if (res.status === 404) throw new ProviderError("No encontrado", provider, 404, "not_found");
@@ -136,6 +140,7 @@ export async function fetchJson<T>(url: string, opts: FetchJsonOptions): Promise
       }
 
       const json = (await res.json()) as T;
+      check?.(json);
       if (key && ttl > 0) cacheSet(key, json, ttl * 1000);
       return json;
     } catch (err) {

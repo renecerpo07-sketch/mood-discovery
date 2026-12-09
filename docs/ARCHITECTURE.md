@@ -6,7 +6,7 @@
 UI (src/app, src/components)
   │  fetch /api/*  (hooks/use-api.ts)        │  llamadas de servidor (RSC)
   ▼                                          ▼
-API routes (src/app/api/*)  ──►  services/catalog.ts  ──►  providers/{tmdb,spotify,books}.ts
+API routes (src/app/api/*)  ──►  services/catalog.ts  ──►  providers/{deezer,screen→tmdb|wikidata|tvmaze,books}.ts
   │  Zod (validation/schemas.ts)              │                   │
   │  respond.ts (ok/fail → HTTP)              ▼                   ▼
   │                                   recommendations/*     api/http.ts (fetchJson)
@@ -21,7 +21,7 @@ database/repo.ts ── Supabase (RLS)                            · semáforo p
 
 ## Referencias de contenido
 
-Todo elemento se identifica con `ref = "{provider}:{kind}:{id}"`, por ejemplo `tmdb:movie:550`, `spotify:artist:4Z8W4fKeB5YxbusRsdQVPb` u `openlibrary:book:OL274505W`. `parseRef` valida el formato con una expresión regular estricta antes de usarlo en una URL externa. La ruta de detalle es `/{music|movies|series|books}/{encodeURIComponent(ref)}`.
+Todo elemento se identifica con `ref = "{provider}:{kind}:{id}"`, por ejemplo `tmdb:movie:550`, `deezer:artist:27`, `wikidata:movie:Q107270`, `tvmaze:tv:42361` u `openlibrary:book:OL274505W`. `parseRef` valida el formato con una expresión regular estricta antes de usarlo en una URL externa. La ruta de detalle es `/{music|movies|series|books}/{encodeURIComponent(ref)}`.
 
 ## Capa HTTP (`lib/api/http.ts`)
 
@@ -30,14 +30,16 @@ Todo elemento se identifica con `ref = "{provider}:{kind}:{id}"`, por ejemplo `t
 - **Timeout** con `AbortController` (9 s).
 - **Control de concurrencia:** semáforo de 6 peticiones simultáneas por host.
 - **Errores tipados:** `ProviderError` con los códigos `not_configured | upstream | rate_limited | not_found | timeout`.
-- `memo(key, ttl, fn)` cachea resultados compuestos (géneros, tokens de Spotify).
+- `memo(key, ttl, fn)` cachea resultados compuestos (géneros, playlists por estilo, pool de series).
 
 ## Proveedores
 
 | Proveedor | Autenticación | Notas |
 |---|---|---|
 | TMDB | Bearer (Read Access Token) o `api_key` | Idioma `es-ES` por defecto. El detalle trae `credits`, `keywords`, `recommendations` y `similar` con `append_to_response`. |
-| Spotify | Client Credentials (token cacheado) | Restricciones de Development Mode (2026): `limit` ≤ 10 en `/search`, sin lotes, sin top tracks, sin `/recommendations`, sin `popularity`/`followers`. MOOD solo usa búsqueda, lookups individuales y álbumes de artista. No reproduce audio. |
+| Deezer | sin clave | Música. Géneros desde el álbum; artistas relacionados nativos; vista previa de 30 s vía `/api/preview` (URL firmada que caduca). Enlace a YouTube sin clave. |
+| Wikidata + Wikipedia | sin clave (User-Agent) | Películas cuando no hay TMDB. SPARQL para listas y filtros; pósters de Wikipedia. Consultas en frío de 5–20 s, luego en caché. |
+| TVmaze | sin clave | Series cuando no hay TMDB. Búsqueda, ficha con reparto y creadores, pool de series ordenado por popularidad de TVmaze. |
 | Google Books | `key` opcional | Sin clave, la cuota compartida suele devolver 429. En ese caso se pasa a Open Library sin reintentos largos. |
 | Open Library | sin clave | Búsqueda, obras y materias por ISBN (enriquece Google Books). |
 

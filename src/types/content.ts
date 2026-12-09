@@ -1,8 +1,8 @@
-/** Normalized content model shared by every provider (Spotify, TMDB, Google Books, Open Library). */
+/** Normalized content model shared by every provider (Deezer, TMDB, TVmaze, Wikidata, Google Books, Open Library). */
 
 export type Category = "music" | "movies" | "series" | "books";
 export type ContentKind = "track" | "album" | "artist" | "movie" | "tv" | "book";
-export type Provider = "spotify" | "tmdb" | "gbooks" | "openlibrary";
+export type Provider = "deezer" | "tmdb" | "tvmaze" | "wikidata" | "gbooks" | "openlibrary";
 
 export interface Person {
   name: string;
@@ -89,7 +89,7 @@ export function parseRef(ref: string): { provider: Provider; kind: ContentKind; 
   const decoded = decodeURIComponent(ref);
   const [provider, kind, ...rest] = decoded.split(":");
   const id = rest.join(":");
-  const providers: Provider[] = ["spotify", "tmdb", "gbooks", "openlibrary"];
+  const providers: Provider[] = ["deezer", "tmdb", "tvmaze", "wikidata", "gbooks", "openlibrary"];
   const kinds: ContentKind[] = ["track", "album", "artist", "movie", "tv", "book"];
   if (!providers.includes(provider as Provider) || !kinds.includes(kind as ContentKind) || !id) return null;
   if (!/^[A-Za-z0-9_\-]{1,64}$/.test(id)) return null;

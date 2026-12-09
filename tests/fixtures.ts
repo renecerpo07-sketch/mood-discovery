@@ -57,7 +57,7 @@ export const mysteryBook = item({
 });
 
 export const sadAlbum = item({
-  ref: "spotify:album:a1",
+  ref: "deezer:album:1",
   title: "Album",
   genres: ["indie folk", "slowcore"],
   creators: ["Band"],

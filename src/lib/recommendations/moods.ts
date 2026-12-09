@@ -11,7 +11,7 @@ export interface Mood {
   themes: Theme[];
   movieGenres: string; // TMDB movie genre ids (pipe = OR)
   tvGenres: string;
-  music: string[]; // Spotify genre filters
+  music: string[]; // music styles (Deezer playlist search)
   bookSubjects: string[];
 }
 

@@ -18,8 +18,11 @@ interface FinderConfig {
   placeholder: string;
   fields: FieldOption[];
   lists?: FieldOption[];
-  genreChips?: string[]; // music genres / book subjects (free text)
-  tmdbGenres?: boolean;
+  genreChips?: string[]; // book subjects (free text)
+  /** Genre list from /api/genres (Deezer for music, TMDB-compatible ids for movies/series). */
+  apiGenres?: boolean;
+  /** Only one genre at a time (Deezer charts are per genre). */
+  singleGenre?: boolean;
   years?: boolean;
   sort?: FieldOption[];
   languages?: FieldOption[];
@@ -46,8 +49,8 @@ export const FINDERS: Record<Category, FinderConfig> = {
       { value: "artist", label: "Artistas" },
       { value: "album", label: "Álbumes" },
     ],
-    genreChips: ["indie", "rock", "pop", "jazz", "soul", "hip hop", "electronic", "folk", "classical", "latin", "bolero", "ambient", "r&b", "metal"],
-    years: true,
+    apiGenres: true,
+    singleGenre: true,
     aspect: "aspect-square",
   },
   movies: {
@@ -61,7 +64,7 @@ export const FINDERS: Record<Category, FinderConfig> = {
       { value: "top_rated", label: "Mejor valoradas" },
       { value: "trending", label: "Tendencia" },
     ],
-    tmdbGenres: true,
+    apiGenres: true,
     years: true,
     sort: [
       { value: "popularity.desc", label: "Popularidad" },
@@ -82,7 +85,7 @@ export const FINDERS: Record<Category, FinderConfig> = {
       { value: "top_rated", label: "Mejor valoradas" },
       { value: "trending", label: "Tendencia" },
     ],
-    tmdbGenres: true,
+    apiGenres: true,
     years: true,
     sort: [
       { value: "popularity.desc", label: "Popularidad" },
@@ -111,6 +114,16 @@ export const FINDERS: Record<Category, FinderConfig> = {
     aspect: "aspect-[2/3]",
   },
 };
+
+const OPEN_MOVIE_LISTS: FieldOption[] = [
+  { value: "popular", label: "Destacadas recientes" },
+  { value: "trending", label: "Novedades" },
+  { value: "top_rated", label: "Clásicos" },
+];
+const OPEN_MOVIE_SORTS: FieldOption[] = [
+  { value: "popularity.desc", label: "Más conocidas" },
+  { value: "primary_release_date.desc", label: "Más recientes" },
+];
 
 const SUBJECT_ES: Record<string, string> = {
   fiction: "Ficción", poetry: "Poesía", mystery: "Misterio", romance: "Romance", fantasy: "Fantasía", "science fiction": "Ciencia ficción",
@@ -145,7 +158,12 @@ export function CatalogFinder({ category }: { category: Category }) {
   const [input, setInput] = useState(params.get("q") ?? "");
   const q = params.get("q") ?? "";
   const field = params.get("field") ?? cfg.fields[0].value;
-  const list = params.get("list") ?? cfg.lists?.[0]?.value ?? "";
+  // Without TMDB, movies come from Wikidata: no ratings, so lists/sorts change to what it can rank honestly.
+  const status = useApi<{ tmdb: boolean }>(category === "movies" ? "/api/status" : null);
+  const openMovies = category === "movies" && status.data?.tmdb === false;
+  const lists = openMovies ? OPEN_MOVIE_LISTS : cfg.lists;
+  const sorts = openMovies ? OPEN_MOVIE_SORTS : cfg.sort;
+  const list = params.get("list") ?? lists?.[0]?.value ?? "";
   const genre = params.get("genre") ?? "";
   const year = params.get("year") ?? "";
   const sort = params.get("sort") ?? "";
@@ -168,7 +186,7 @@ export function CatalogFinder({ category }: { category: Category }) {
     router.replace(`${pathname}?${next.toString()}`, { scroll: false });
   };
 
-  const genresApi = useApi<{ id: number; name: string }[]>(cfg.tmdbGenres ? `/api/genres?category=${category}` : null);
+  const genresApi = useApi<{ id: number; name: string }[]>(cfg.apiGenres ? `/api/genres?category=${category}` : null);
 
   const key = JSON.stringify({ category, q, field, list, genre, year, sort, language });
   const makeUrl = useMemo(() => {
@@ -180,10 +198,10 @@ export function CatalogFinder({ category }: { category: Category }) {
         sp.set("field", field);
         if (year) sp.set("year", year);
         if (language && category === "books") sp.set("language", language);
-        if (genre && category === "music") sp.set("genre", genre);
         return `/api/search?${sp}`;
       }
       sp.set("category", category);
+      if (category === "music") sp.set("field", field);
       if (list) sp.set("list", list);
       if (genre) sp.set(category === "books" ? "subject" : "genre", genre);
       if (year) sp.set("year", year);
@@ -227,10 +245,10 @@ export function CatalogFinder({ category }: { category: Category }) {
         {cfg.fields.length > 1 && cfg.fields.map((f) => (
           <Chip key={f.value} active={field === f.value} onClick={() => update({ field: f.value })}>{f.label}</Chip>
         ))}
-        {!q && cfg.lists && (
+        {!q && lists && (
           <>
             <span className="mx-1 h-5 w-px bg-sand" />
-            {cfg.lists.map((l) => (
+            {lists.map((l) => (
               <Chip key={l.value || "default"} active={list === l.value} onClick={() => update({ list: l.value })}>{l.label}</Chip>
             ))}
           </>
@@ -239,19 +257,30 @@ export function CatalogFinder({ category }: { category: Category }) {
 
       {showFilters && (
         <div className="mt-4 space-y-4 rounded-2xl border border-sand bg-paper/70 p-4">
-          {cfg.tmdbGenres && (
+          {cfg.apiGenres && (
             <div className="flex flex-wrap gap-2">
+              {genresApi.error && <p className="w-full text-xs text-taupe">No pudimos cargar los géneros.</p>}
               {genresApi.loading && <Loader2 className="size-4 animate-spin text-taupe" />}
               {genresApi.data?.map((g) => {
                 const selected = genre.split(",").filter(Boolean);
                 const on = selected.includes(String(g.id));
                 return (
-                  <Chip key={g.id} active={on} onClick={() => update({ genre: (on ? selected.filter((x) => x !== String(g.id)) : [...selected, String(g.id)]).join(",") })}>
+                  <Chip
+                    key={g.id}
+                    active={on}
+                    onClick={() =>
+                      update({
+                        genre: cfg.singleGenre
+                          ? on ? "" : String(g.id)
+                          : (on ? selected.filter((x) => x !== String(g.id)) : [...selected, String(g.id)]).join(","),
+                      })
+                    }
+                  >
                     {g.name}
                   </Chip>
                 );
               })}
-              {q && cfg.tmdbGenres && <p className="w-full text-xs text-taupe">Los géneros se aplican al explorar (sin texto de búsqueda).</p>}
+              {q && <p className="w-full text-xs text-taupe">Los géneros se aplican al explorar (sin texto de búsqueda).</p>}
             </div>
           )}
           {cfg.genreChips && (
@@ -279,7 +308,7 @@ export function CatalogFinder({ category }: { category: Category }) {
                 />
               </label>
             )}
-            {cfg.sort && !q && <Select label="Ordenar" value={sort || cfg.sort[0].value} onChange={(v) => update({ sort: v })} options={cfg.sort} />}
+            {sorts && !q && <Select label="Ordenar" value={sort || sorts[0].value} onChange={(v) => update({ sort: v })} options={sorts} />}
             {cfg.languages && (category === "books" || !q) && (
               <Select label="Idioma" value={language} onChange={(v) => update({ language: v })} options={cfg.languages} />
             )}

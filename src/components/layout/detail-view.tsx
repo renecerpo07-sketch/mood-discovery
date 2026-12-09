@@ -11,10 +11,14 @@ import { ItemActions } from "@/components/cards/item-actions";
 import { SimilarSection } from "@/components/carousels/similar-section";
 import { Rail } from "@/components/carousels/rail";
 import { Button } from "@/components/ui/button";
+import { PreviewPlayer } from "@/components/cards/preview-player";
+import { youtubeSearchUrl } from "@/lib/providers/deezer";
 
 const LINK_LABEL: Record<ContentItem["provider"], string> = {
   tmdb: "Ver en TMDB",
-  spotify: "Escuchar en Spotify",
+  deezer: "Escuchar en Deezer",
+  tvmaze: "Ver en TVmaze",
+  wikidata: "Leer en Wikipedia",
   gbooks: "Ver en Google Books",
   openlibrary: "Ver en Open Library",
 };
@@ -90,6 +94,10 @@ export async function DetailView({ refParam, category }: { refParam: string; cat
     ["Estado", m.status ? STATUS_ES[m.status as string] ?? m.status : null],
     ["Álbum", m.album],
     ["Pistas", m.totalTracks],
+    ["Sello", m.label],
+    ["BPM", m.bpm],
+    ["Cadena", m.network],
+    ["País", m.country],
     ["Editorial", m.publisher],
     ["Páginas", m.pages],
     ["ISBN", (m.isbn13 ?? m.isbn10) as string],
@@ -144,6 +152,10 @@ export async function DetailView({ refParam, category }: { refParam: string; cat
             ))}
           </div>
 
+          {item.provider === "deezer" && item.kind === "track" && m.hasPreview ? (
+            <PreviewPlayer trackRef={item.ref} title={item.title} className="mt-6 w-fit" />
+          ) : null}
+
           <div className="mt-7">
             <ItemActions item={item} />
           </div>
@@ -152,6 +164,11 @@ export async function DetailView({ refParam, category }: { refParam: string; cat
             {item.externalUrl && (
               <Button nativeButton={false} variant="link" className="h-auto px-0 text-charcoal" render={<a href={item.externalUrl} target="_blank" rel="noreferrer" />}>
                 {LINK_LABEL[item.provider]} <ArrowUpRight />
+              </Button>
+            )}
+            {item.category === "music" && (
+              <Button nativeButton={false} variant="link" className="ml-4 h-auto px-0 text-charcoal" render={<a href={youtubeSearchUrl(item)} target="_blank" rel="noreferrer" />}>
+                {item.kind === "artist" ? "Buscar en YouTube" : "Escuchar en YouTube"} <ArrowUpRight />
               </Button>
             )}
             {typeof m.previewLink === "string" && (
@@ -202,7 +219,7 @@ export async function DetailView({ refParam, category }: { refParam: string; cat
               <ol className="divide-y divide-sand rounded-2xl border border-sand bg-paper">
                 {tracks.map((t) => (
                   <li key={t.id}>
-                    <Link href={itemHref({ ref: `spotify:track:${t.id}`, category: "music" })} className="flex items-center gap-4 px-4 py-3 text-sm hover:bg-sand/30">
+                    <Link href={itemHref({ ref: `${item.provider}:track:${t.id}`, category: "music" })} className="flex items-center gap-4 px-4 py-3 text-sm hover:bg-sand/30">
                       <span className="w-6 text-right tabular-nums text-taupe">{t.number}</span>
                       <span className="flex-1 text-charcoal">{t.name}</span>
                       <span className="tabular-nums text-taupe">{msToMin(t.durationMs)}</span>

@@ -4,8 +4,6 @@ import "server-only";
 export const env = {
   tmdbToken: process.env.TMDB_API_READ_TOKEN ?? "",
   tmdbKey: process.env.TMDB_API_KEY ?? "",
-  spotifyClientId: process.env.SPOTIFY_CLIENT_ID ?? "",
-  spotifyClientSecret: process.env.SPOTIFY_CLIENT_SECRET ?? "",
   googleBooksKey: process.env.GOOGLE_BOOKS_API_KEY ?? "",
   aiKey: process.env.ANTHROPIC_API_KEY ?? "",
   aiModel: process.env.AI_MODEL ?? "claude-haiku-5-5",
@@ -13,8 +11,12 @@ export const env = {
 };
 
 export const providerStatus = () => ({
+  // Movies & series always work: TMDB when configured, otherwise Wikidata (movies) + TVmaze (series).
   tmdb: Boolean(env.tmdbToken || env.tmdbKey),
-  spotify: Boolean(env.spotifyClientId && env.spotifyClientSecret),
+  movies: true,
+  series: true,
+  // Music: Deezer public API, no key.
+  music: true,
   // Google Books works without a key (lower quota); Open Library needs none.
   books: true,
   ai: Boolean(env.aiKey),

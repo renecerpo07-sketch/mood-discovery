@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const REF_REGEX = /^(spotify|tmdb|gbooks|openlibrary):(track|album|artist|movie|tv|book):[A-Za-z0-9_\-]{1,64}$/;
+export const REF_REGEX = /^(deezer|tmdb|tvmaze|wikidata|gbooks|openlibrary):(track|album|artist|movie|tv|book):[A-Za-z0-9_\-]{1,64}$/;
 
 export const refSchema = z.string().regex(REF_REGEX, "Referencia de contenido no válida");
 export const categorySchema = z.enum(["music", "movies", "series", "books"]);
@@ -24,6 +24,7 @@ export const browseSchema = z.object({
   sort: z.enum(["popularity.desc", "vote_average.desc", "primary_release_date.desc", "first_air_date.desc"]).optional(),
   language: z.string().regex(/^[a-z]{2}$/).optional(),
   subject: z.string().max(60).optional(),
+  field: z.enum(["track", "album", "artist"]).optional(),
   page: z.coerce.number().int().min(1).max(500).default(1),
 });
 

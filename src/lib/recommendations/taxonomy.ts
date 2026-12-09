@@ -39,7 +39,7 @@ export function norm(s: string) {
 const RULES: Array<[string[], Theme[]]> = [
   // Film / TV genres (es + en)
   [["misterio", "mystery", "detective", "whodunit", "enigma"], ["mystery"]],
-  [["suspense", "thriller", "suspenso"], ["thriller", "dark"]],
+  [["suspense", "thriller", "suspenso", "espionage", "espionaje"], ["thriller", "dark"]],
   [["crimen", "crime", "policiac", "noir", "mafia", "gangster", "heist", "serial killer"], ["crime", "dark"]],
   [["drama"], ["drama"]],
   [["romance", "romantic", "romantica", "love", "amor", "bolero", "balada"], ["romance"]],
@@ -47,7 +47,7 @@ const RULES: Array<[string[], Theme[]]> = [
   [["aventura", "adventure", "action & adventure", "explorer", "quest"], ["adventure"]],
   [["accion", "action", "martial arts"], ["action", "energy"]],
   [["fantasia", "fantasy", "sci-fi & fantasy", "magic", "magia", "fairy", "dragons", "mythology", "mitologia"], ["fantasy", "dreamy"]],
-  [["ciencia ficcion", "science fiction", "sci-fi", "scifi", "dystopia", "distopia", "space", "espacio", "cyberpunk", "robot", "time travel"], ["scifi"]],
+  [["ciencia ficcion", "science fiction", "sci-fi", "scifi", "dystopia", "distopia", "space", "espacio", "cyberpunk", "robot", "time travel", "science-fiction"], ["scifi"]],
   [["terror", "horror", "ghost", "fantasma", "supernatural", "sobrenatural", "gothic", "gotic"], ["horror", "dark"]],
   [["historia", "history", "historical", "historic", "period piece", "epoca"], ["history", "nostalgia"]],
   [["belica", "war", "guerra", "war & politics", "military"], ["war", "history"]],
@@ -73,7 +73,7 @@ const RULES: Array<[string[], Theme[]]> = [
   [["friendship", "amistad", "hope", "esperanza", "inspiring", "inspirador", "underdog", "sports", "deporte"], ["inspiration"]],
   [["city", "ciudad", "urban", "new york", "street"], ["urban"]],
   [["dream", "sueno", "surreal", "magical realism", "realismo magico"], ["dreamy"]],
-  // Music genres (Spotify)
+  // Music genres (Deezer genres + playlist styles)
   [["indie folk", "folk", "singer-songwriter", "cantautor", "acoustic", "acustic"], ["calm", "melancholy"]],
   [["ambient", "new age", "drone"], ["calm", "dreamy"]],
   [["lo-fi", "lofi", "chill", "downtempo", "bossa nova"], ["calm"]],
@@ -85,12 +85,12 @@ const RULES: Array<[string[], Theme[]]> = [
   [["synthwave", "new wave", "disco", "city pop", "italo"], ["nostalgia", "energy"]],
   [["pop", "dance", "k-pop", "j-pop", "europop"], ["joy", "energy"]],
   [["reggaeton", "latin pop", "latin music", "musica latina", "salsa", "cumbia", "bachata", "merengue", "afrobeat", "dancehall"], ["joy", "energy"]],
-  [["rock", "garage", "grunge", "britpop", "alternative"], ["energy"]],
+  [["rock", "garage", "grunge", "britpop", "alternative", "alternativo"], ["energy"]],
   [["punk", "hardcore"], ["energy", "society"]],
   [["metal", "industrial", "doom"], ["energy", "dark"]],
   [["hip hop", "hip-hop", "rap", "trap", "drill", "grime"], ["energy", "urban", "society"]],
-  [["electronic", "electronica", "techno", "house", "edm", "trance", "drum and bass"], ["energy", "urban"]],
-  [["soundtrack", "score", "banda sonora", "cinematic", "epic"], ["adventure", "inspiration"]],
+  [["electronic", "electronica", "electro", "techno", "house", "edm", "trance", "drum and bass"], ["energy", "urban"]],
+  [["soundtrack", "peliculas/juegos", "films/games", "score", "banda sonora", "cinematic", "epic"], ["adventure", "inspiration"]],
   [["gospel", "worship"], ["spirituality", "inspiration"]],
   [["trova", "nueva cancion", "tango", "fado", "flamenco", "chanson"], ["nostalgia", "melancholy"]],
   [["trip hop", "darkwave", "goth", "witch house"], ["dark", "mystery"]],
@@ -144,7 +144,8 @@ export const THEME_TO_TMDB_TV: Partial<Record<Theme, number[]>> = {
   horror: [9648], science: [99], nature: [99],
 };
 
-export const THEME_TO_SPOTIFY: Partial<Record<Theme, string[]>> = {
+/** Music styles per theme: used to find Deezer playlists (and their tracks) for a theme. */
+export const THEME_TO_MUSIC: Partial<Record<Theme, string[]>> = {
   mystery: ["trip hop", "darkwave"], thriller: ["darkwave", "industrial"], crime: ["trip hop", "hip hop"],
   drama: ["chamber pop", "indie folk"], romance: ["bolero", "soul", "r&b"], comedy: ["pop", "funk"],
   adventure: ["soundtrack", "epic"], action: ["rock", "electronic"], fantasy: ["dream pop", "celtic"],

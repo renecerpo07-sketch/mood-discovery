@@ -6,7 +6,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { fetchJson, ProviderError } from "@/lib/api/http";
 import { buildBooksQuery, normalizeOlDoc, normalizeVolume, splitCategories } from "@/lib/providers/books";
-import { normalizeAlbum, normalizeArtist, normalizeTrack } from "@/lib/providers/spotify";
+import { deezerCheck, normalizeAlbum, normalizeArtist, normalizeTrack, youtubeSearchUrl } from "@/lib/providers/deezer";
+import { filterShows, normalizeShow, type RawShow } from "@/lib/providers/tvmaze";
+import { cleanGenre, filmQuery } from "@/lib/providers/wikidata";
 import { normalizeDetails, normalizeListItem } from "@/lib/providers/tmdb";
 import { searchQuerySchema, browseSchema, refSchema } from "@/lib/validation/schemas";
 
@@ -80,14 +82,67 @@ describe("books normalization", () => {
   });
 });
 
-describe("spotify normalization", () => {
-  const album = { id: "al1", name: "Album", release_date: "1997-05-21", images: [{ url: "https://i.scdn.co/a" }], artists: [{ id: "ar1", name: "Band" }] };
-  it("normalizes tracks, albums and artists and links to Spotify", () => {
-    const t = normalizeTrack({ id: "tr1", name: "Song", artists: [{ id: "ar1", name: "Band" }], album, duration_ms: 1000 });
-    expect(t).toMatchObject({ ref: "spotify:track:tr1", year: 1997, subtitle: "Band", externalUrl: "https://open.spotify.com/track/tr1" });
-    expect(t.meta?.artistId).toBe("ar1");
-    expect(normalizeAlbum(album).kind).toBe("album");
-    expect(normalizeArtist({ id: "ar1", name: "Band" }).genres).toEqual([]); // genres may be absent; never invented
+describe("deezer normalization", () => {
+  const album = { id: 302127, title: "Discovery", release_date: "2001-03-07", cover_xl: "https://cdn-images.dzcdn.net/a.jpg" };
+  it("normalizes tracks, albums and artists and links to Deezer", () => {
+    const t = normalizeTrack({ id: 3135556, title: "Harder", duration: 224, preview: "https://cdnt-preview.dzcdn.net/x.mp3", artist: { id: 27, name: "Daft Punk" }, album }, ["Electro"]);
+    expect(t).toMatchObject({ ref: "deezer:track:3135556", year: 2001, subtitle: "Daft Punk", genres: ["Electro"], externalUrl: "https://www.deezer.com/track/3135556" });
+    expect(t.meta).toMatchObject({ artistId: "27", durationMs: 224000, hasPreview: 1 });
+    // The signed preview URL is never stored on the item.
+    expect(JSON.stringify(t)).not.toContain("cdnt-preview");
+    const al = normalizeAlbum({ ...album, genres: { data: [{ id: 106, name: "Electro" }] }, nb_tracks: 14, artist: { id: 27, name: "Daft Punk" } });
+    expect(al).toMatchObject({ kind: "album", genres: ["Electro"], creators: ["Daft Punk"] });
+    expect(normalizeArtist({ id: 27, name: "Daft Punk" }).genres).toEqual([]); // never invented
+  });
+  it("turns Deezer's HTTP-200 error bodies into typed errors", () => {
+    expect(() => deezerCheck({ error: { code: 800, message: "no data" } })).toThrow(ProviderError);
+    try {
+      deezerCheck({ error: { code: 4, message: "Quota" } });
+    } catch (e) {
+      expect((e as ProviderError).code).toBe("rate_limited");
+    }
+    expect(() => deezerCheck({ data: [] })).not.toThrow();
+  });
+  it("builds a YouTube search link without any key", () => {
+    expect(youtubeSearchUrl({ title: "Harder", subtitle: "Daft Punk", kind: "track" })).toBe("https://www.youtube.com/results?search_query=Harder%20Daft%20Punk");
+  });
+});
+
+describe("tvmaze normalization", () => {
+  const show: RawShow = {
+    id: 42361, url: "https://www.tvmaze.com/shows/42361/normal-people", name: "Normal People", type: "Scripted", language: "English",
+    genres: ["Drama", "Romance"], status: "Ended", premiered: "2020-04-26", rating: { average: 8 }, weight: 96,
+    image: { original: "http://static.tvmaze.com/x.jpg" }, summary: "<p><b>Normal People</b> tracks…</p>",
+    _embedded: { crew: [{ type: "Creator", person: { name: "Sally Rooney" } }], seasons: [{ number: 1, episodeOrder: 12 }] },
+  };
+  it("normalizes a show with creators, Spanish genres, https images and plain text", () => {
+    const s = normalizeShow(show);
+    expect(s).toMatchObject({ ref: "tvmaze:tv:42361", title: "Normal People", year: 2020, language: "en", rating: 8, creators: ["Sally Rooney"], genres: ["Drama", "Romance"] });
+    expect(s.image).toBe("https://static.tvmaze.com/x.jpg");
+    expect(s.description).toBe("Normal People tracks…");
+    expect(s.meta).toMatchObject({ seasons: 1, episodes: 12 });
+  });
+  it("filters by TMDB genre ids, language and year", () => {
+    const other: RawShow = { ...show, id: 1, genres: ["Comedy"], language: "Spanish", premiered: "2015-01-01" };
+    expect(filterShows([show, other], { genre: "10749" }).map((x) => x.id)).toEqual([42361]);
+    expect(filterShows([show, other], { language: "es" }).map((x) => x.id)).toEqual([1]);
+    expect(filterShows([show, other], { year: 2015 }).map((x) => x.id)).toEqual([1]);
+  });
+});
+
+describe("wikidata", () => {
+  it("maps TMDB genre ids and filters into a bounded SPARQL query", () => {
+    const q = filmQuery({ genre: "18|10749", language: "es", year: 2003, page: 2 });
+    expect(q).toContain("VALUES ?g { wd:Q130232 wd:Q1054574 }");
+    expect(q).toContain("wdt:P364 wd:Q1321");
+    expect(q).toContain("YEAR(?d) = 2003");
+    expect(q).toContain("LIMIT 20 OFFSET 20");
+    expect(filmQuery({ genre: "18,35" })).toContain("wd:Q157443.");
+    expect(filmQuery({ person: "Q1; DROP" })).not.toContain("DROP");
+  });
+  it("cleans genre labels", () => {
+    expect(cleanGenre("película de comedia")).toBe("Comedia");
+    expect(cleanGenre("drama film")).toBe("Drama");
   });
 });
 
@@ -143,11 +198,35 @@ describe("API route handlers", () => {
     expect(res.status).toBe(400);
   });
 
-  it("GET /api/search reports an unconfigured provider with 503", async () => {
+  it("GET /api/search uses Wikidata for movies when TMDB is not configured", async () => {
+    const fetchMock = vi.fn(async (url: string) => {
+      if (url.includes("list=search")) return json({ query: { searchinfo: { totalhits: 1 }, search: [{ title: "Q107270" }] } });
+      if (url.includes("wbgetentities") && url.includes("claims"))
+        return json({ entities: { Q107270: { id: "Q107270", labels: { es: { value: "Lost in Translation" } }, claims: { P136: [{ mainsnak: { datavalue: { value: { id: "Q130232" } } } }], P577: [{ mainsnak: { datavalue: { value: { time: "+2003-08-29T00:00:00Z", precision: 11 } } } }] }, sitelinks: { enwiki: { title: "Lost in Translation" } } } } });
+      if (url.includes("wbgetentities")) return json({ entities: {} });
+      if (url.includes("pageimages")) return json({ query: { pages: [{ title: "Lost in Translation", thumbnail: { source: "https://upload.wikimedia.org/p.jpg?x=1" } }] } });
+      throw new Error("unexpected " + url);
+    });
+    vi.stubGlobal("fetch", fetchMock);
     const { GET } = await import("@/app/api/search/route");
-    const res = await GET(new Request("http://x/api/search?q=dune&category=movies"));
-    expect(res.status).toBe(503);
-    expect((await res.json()).code).toBe("not_configured");
+    const res = await GET(new Request("http://x/api/search?q=lost%20in%20translation&category=movies"));
+    expect(res.status).toBe(200);
+    const body = await res.json();
+    expect(body.items[0]).toMatchObject({ ref: "wikidata:movie:Q107270", title: "Lost in Translation", year: 2003, genres: ["Drama"], image: "https://upload.wikimedia.org/p.jpg" });
+    expect(fetchMock.mock.calls.every(([u]) => !String(u).includes("themoviedb"))).toBe(true);
+  });
+
+  it("GET /api/search uses TVmaze for series when TMDB is not configured", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => json([{ show: { id: 1, url: "https://www.tvmaze.com/shows/1", name: "Dark", genres: ["Mystery"], language: "German" } }])));
+    const { GET } = await import("@/app/api/search/route");
+    const res = await GET(new Request("http://x/api/search?q=dark&category=series"));
+    expect((await res.json()).items[0]).toMatchObject({ ref: "tvmaze:tv:1", language: "de", genres: ["Misterio"] });
+  });
+
+  it("GET /api/preview only accepts Deezer track refs", async () => {
+    const { GET } = await import("@/app/api/preview/route");
+    expect((await GET(new Request("http://x/api/preview?ref=deezer:album:1"))).status).toBe(400);
+    expect((await GET(new Request("http://x/api/preview?ref=https://evil"))).status).toBe(400);
   });
 
   it("GET /api/search falls back to Open Library when Google Books fails", async () => {

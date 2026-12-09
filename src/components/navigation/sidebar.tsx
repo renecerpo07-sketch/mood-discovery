@@ -145,12 +145,10 @@ export function AppFooter() {
       <div className="mx-auto flex max-w-[1240px] flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <p>MOOD — Find what feels like you.</p>
         <p className="max-w-2xl leading-relaxed">
-          Datos de películas y series de{" "}
-          <a className="underline underline-offset-2 hover:text-charcoal" href="https://www.themoviedb.org/" target="_blank" rel="noreferrer">TMDB</a>
-          {" "}(este producto usa la API de TMDB pero no está avalado ni certificado por TMDB). Metadatos musicales de{" "}
-          <a className="underline underline-offset-2 hover:text-charcoal" href="https://open.spotify.com/" target="_blank" rel="noreferrer">Spotify</a>
-          . Libros de Google Books y{" "}
-          <a className="underline underline-offset-2 hover:text-charcoal" href="https://openlibrary.org/" target="_blank" rel="noreferrer">Open Library</a>.
+          Música de <a className="underline underline-offset-2 hover:text-charcoal" href="https://www.deezer.com/" target="_blank" rel="noreferrer">Deezer</a> (vistas previas oficiales de 30 s) con enlaces a YouTube. Películas y series de{" "}
+          <a className="underline underline-offset-2 hover:text-charcoal" href="https://www.themoviedb.org/" target="_blank" rel="noreferrer">TMDB</a> cuando está configurado (este producto usa la API de TMDB pero no está avalado ni certificado por TMDB);
+          si no, películas de <a className="underline underline-offset-2 hover:text-charcoal" href="https://www.wikidata.org/" target="_blank" rel="noreferrer">Wikidata</a> y <a className="underline underline-offset-2 hover:text-charcoal" href="https://www.wikipedia.org/" target="_blank" rel="noreferrer">Wikipedia</a> (CC BY-SA) y series de{" "}
+          <a className="underline underline-offset-2 hover:text-charcoal" href="https://www.tvmaze.com/" target="_blank" rel="noreferrer">TVmaze</a> (CC BY-SA). Libros de Google Books y <a className="underline underline-offset-2 hover:text-charcoal" href="https://openlibrary.org/" target="_blank" rel="noreferrer">Open Library</a>.
         </p>
       </div>
     </footer>

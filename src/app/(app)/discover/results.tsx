@@ -18,9 +18,9 @@ import { useState } from "react";
 type AllResults = Record<Category, ContentItem[]> & { errors: string[] };
 
 const ORDER: { key: Category; label: string; eyebrow: string }[] = [
-  { key: "music", label: "Canciones", eyebrow: "Spotify" },
-  { key: "movies", label: "Películas", eyebrow: "TMDB" },
-  { key: "series", label: "Series", eyebrow: "TMDB" },
+  { key: "music", label: "Canciones", eyebrow: "Deezer" },
+  { key: "movies", label: "Películas", eyebrow: "Cine" },
+  { key: "series", label: "Series", eyebrow: "Televisión" },
   { key: "books", label: "Libros", eyebrow: "Google Books · Open Library" },
 ];
 

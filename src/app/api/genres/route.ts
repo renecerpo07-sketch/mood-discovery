@@ -4,7 +4,7 @@ import { genres } from "@/lib/services/catalog";
 
 export async function GET(req: Request) {
   try {
-    const { category } = z.object({ category: z.enum(["movies", "series"]) }).parse(params(req));
+    const { category } = z.object({ category: z.enum(["music", "movies", "series"]) }).parse(params(req));
     return ok(await genres(category), 86400);
   } catch (err) {
     return fail(err);

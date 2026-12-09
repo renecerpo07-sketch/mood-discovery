@@ -1,10 +1,13 @@
 import "server-only";
 import * as tmdb from "@/lib/providers/tmdb";
-import * as spotify from "@/lib/providers/spotify";
+import * as screen from "@/lib/providers/screen";
+import * as tvmaze from "@/lib/providers/tvmaze";
+import * as wikidata from "@/lib/providers/wikidata";
+import * as deezer from "@/lib/providers/deezer";
 import * as books from "@/lib/providers/books";
 import { memo, ProviderError } from "@/lib/api/http";
 import { dominantThemes, rank } from "@/lib/recommendations/engine";
-import { THEME_TO_BOOK_SUBJECT, THEME_TO_SPOTIFY, THEME_TO_TMDB_MOVIE, THEME_TO_TMDB_TV, type Theme } from "@/lib/recommendations/taxonomy";
+import { THEME_TO_BOOK_SUBJECT, THEME_TO_MUSIC, THEME_TO_TMDB_MOVIE, THEME_TO_TMDB_TV, type Theme } from "@/lib/recommendations/taxonomy";
 import { MOOD_BY_ID, type MoodId } from "@/lib/recommendations/moods";
 import { topThemes, type TasteProfile } from "@/lib/recommendations/profile";
 import { parseRef, type Category, type ContentItem, type Page, type Recommendation } from "@/types/content";
@@ -38,23 +41,18 @@ export async function searchCategory(category: Category, q: string, o: SearchOpt
   const page = o.page ?? 1;
   switch (category) {
     case "music": {
-      const type = (["track", "artist", "album"].includes(o.field ?? "") ? o.field : "track") as spotify.SpotifySearchType;
-      let query = q;
-      if (o.year) query += ` year:${o.year}`;
-      if (o.genre && type !== "album") query += ` genre:"${o.genre.replace(/"/g, "")}"`;
-      return spotify.search(query, type, page);
+      // Deezer search has no year/genre filters: those apply when browsing charts.
+      const type = (["track", "artist", "album"].includes(o.field ?? "") ? o.field : "track") as deezer.DeezerType;
+      return deezer.search(q, type, page);
     }
     case "movies":
     case "series": {
       const media = category === "movies" ? "movie" : "tv";
       if (o.field === "person") {
-        const people = await tmdb.searchPeople(q);
-        const person = people[0];
-        if (!person) return emptyPage;
-        const works = await tmdb.personWorks(person.id, media);
+        const works = await screen.personWorks(media, q);
         return { items: works, page: 1, totalPages: 1, totalResults: works.length, hasMore: false };
       }
-      return tmdb.search(media, q, page, { year: o.year });
+      return screen.search(media, q, page, { year: o.year });
     }
     case "books":
       return books.searchBooks(q, { field: (o.field as books.BookField) ?? "all", language: o.language, page });
@@ -65,9 +63,9 @@ export async function searchCategory(category: Category, q: string, o: SearchOpt
 export async function searchAll(q: string) {
   const errors: string[] = [];
   const [music, movies, series, bookRes] = await Promise.all([
-    safe(() => spotify.search(q, "track", 1), emptyPage, errors),
-    safe(() => tmdb.search("movie", q, 1), emptyPage, errors),
-    safe(() => tmdb.search("tv", q, 1), emptyPage, errors),
+    safe(() => deezer.search(q, "track", 1), emptyPage, errors),
+    safe(() => screen.search("movie", q, 1), emptyPage, errors),
+    safe(() => screen.search("tv", q, 1), emptyPage, errors),
     safe(() => books.searchBooks(q, { page: 1 }), emptyPage, errors),
   ]);
   return {
@@ -91,27 +89,32 @@ export interface BrowseOptions {
   language?: string;
   page?: number;
   subject?: string;
+  /** music: track|album|artist chart */
+  field?: string;
 }
 
 export async function browse(category: Category, o: BrowseOptions = {}): Promise<Page<ContentItem>> {
   const page = o.page ?? 1;
   if (category === "movies" || category === "series") {
     const media = category === "movies" ? "movie" : "tv";
+    const list = o.list === "popular" || o.list === "top_rated" || o.list === "trending" ? o.list : undefined;
     if (o.genre || o.year || o.language || o.list === "discover" || o.sort) {
-      return tmdb.discover(media, { genre: o.genre, year: o.year, sort: o.sort, language: o.language, page });
+      return screen.discover(media, { genre: o.genre, year: o.year, sort: o.sort, language: o.language, page, list });
     }
-    return tmdb.list(media, (o.list as "popular" | "top_rated" | "trending") ?? "popular", page);
+    return screen.list(media, list ?? "popular", page);
   }
   if (category === "music") {
-    // New-releases endpoint is unavailable in Development Mode: use search filters instead.
-    const query = o.genre ? `genre:"${o.genre}"${o.year ? ` year:${o.year}` : ""}` : o.year ? `year:${o.year}` : "tag:new";
-    return spotify.search(query, o.genre ? "track" : "album", page);
+    // Deezer charts: global (genre 0) or per genre.
+    const type = (["track", "artist", "album"].includes(o.field ?? "") ? o.field : "track") as deezer.DeezerType;
+    const genreId = Number(o.genre) || 0;
+    return deezer.chart(genreId, type, page);
   }
   return books.searchBooks(o.subject || "fiction", { field: "subject", language: o.language, page, orderBy: o.list === "new" ? "newest" : "relevance" });
 }
 
-export async function genres(category: "movies" | "series") {
-  return tmdb.getGenres(category === "movies" ? "movie" : "tv");
+export async function genres(category: "music" | "movies" | "series") {
+  if (category === "music") return deezer.getGenres();
+  return screen.genres(category === "movies" ? "movie" : "tv");
 }
 
 /* ------------------------------------------------------------------ */
@@ -135,17 +138,23 @@ export async function getItem(ref: string): Promise<ItemDetail> {
       const d = await tmdb.details(media, p.id);
       return { item: d.item, related: [...d.recommendations, ...d.similar] };
     }
-    case "spotify": {
+    case "tvmaze":
+      return { item: await tvmaze.details(p.id), related: [] };
+    case "wikidata": {
+      const d = await wikidata.details(p.id);
+      if (!d) throw new ProviderError("No encontrado", "wikidata", 404, "not_found");
+      return { item: d.item, related: d.related };
+    }
+    case "deezer": {
       if (p.kind === "artist") {
-        const [item, albums] = await Promise.all([spotify.getArtist(p.id), safe(() => spotify.artistAlbums(p.id), [])]);
-        return { item, related: [], albums };
+        const [{ item, albums }, related] = await Promise.all([deezer.getArtist(p.id), safe(() => deezer.relatedArtists(p.id), [])]);
+        return { item, related: related.map((a) => ({ ...a, genres: a.genres.length ? a.genres : item.genres })), albums };
       }
       if (p.kind === "album") {
-        const { item, tracks } = await spotify.getAlbum(p.id);
-        return { item: await spotify.withArtistGenres(item), related: [], tracks };
+        const { item, tracks } = await deezer.getAlbum(p.id);
+        return { item, related: [], tracks };
       }
-      const track = await spotify.getTrack(p.id);
-      return { item: await spotify.withArtistGenres(track), related: [] };
+      return { item: await deezer.getTrack(p.id), related: [] };
     }
     case "gbooks":
       return { item: await books.getVolume(p.id), related: [] };
@@ -158,14 +167,12 @@ export async function getItem(ref: string): Promise<ItemDetail> {
 /* Candidate generation                                                */
 /* ------------------------------------------------------------------ */
 
-/** Tag Spotify results returned by a genre-filtered search with that genre (Spotify matched them to it). */
-const tagGenre = (items: ContentItem[], genre: string) =>
-  items.map((i) => (i.genres.length ? i : { ...i, genres: [genre] }));
+/** Music styles for a set of themes (used to find Deezer playlists). */
+const stylesFor = (themes: Theme[], max = 3) => [...new Set(themes.flatMap((t) => THEME_TO_MUSIC[t] ?? []))].slice(0, max);
 
-async function musicByThemes(themes: Theme[], type: spotify.SpotifySearchType = "track", errors?: string[]) {
-  const genresQ = [...new Set(themes.flatMap((t) => THEME_TO_SPOTIFY[t] ?? []))].slice(0, 3);
+async function musicByThemes(themes: Theme[], type: "track" | "artist" = "track", errors?: string[]) {
   const pages = await Promise.all(
-    genresQ.map((g) => safe(async () => tagGenre((await spotify.search(`genre:"${g}"`, type, 1)).items, g), [], errors)),
+    stylesFor(themes).map((g) => safe(() => (type === "artist" ? deezer.artistsForStyle(g) : deezer.tracksForStyle(g)), [], errors)),
   );
   return pages.flat();
 }
@@ -174,9 +181,11 @@ async function screenByThemes(media: tmdb.TmdbMedia, themes: Theme[], extra: Par
   const map = media === "movie" ? THEME_TO_TMDB_MOVIE : THEME_TO_TMDB_TV;
   const ids = [...new Set(themes.flatMap((t) => map[t] ?? []))];
   if (!ids.length) return [];
+  // The AND query only adds value with TMDB's large catalog; open sources get one query.
+  const both = ids.length > 1 && screen.usingTmdb();
   const [orRes, andRes] = await Promise.all([
-    safe(() => tmdb.discover(media, { genre: ids.slice(0, 4).join("|"), minVotes: 150, ...extra }), emptyPage, errors),
-    ids.length > 1 ? safe(() => tmdb.discover(media, { genre: ids.slice(0, 2).join(","), minVotes: 80, ...extra }), emptyPage, errors) : emptyPage,
+    safe(() => screen.discover(media, { genre: ids.slice(0, 4).join("|"), minVotes: 150, ...extra }), emptyPage, errors),
+    both ? safe(() => screen.discover(media, { genre: ids.slice(0, 2).join(","), minVotes: 80, ...extra }), emptyPage, errors) : emptyPage,
   ]);
   return [...andRes.items, ...orRes.items];
 }
@@ -188,19 +197,17 @@ async function booksByThemes(themes: Theme[], language?: string, errors?: string
   return pages.flatMap((p, i) => p.items.map((b) => (b.genres.length ? b : { ...b, genres: [subjects[i]] })));
 }
 
-/** Enrich the best TMDB candidates with keywords + creators (details call, cached 6h). */
+/** Enrich the best TMDB candidates with keywords + creators (details call, cached 6h). Open sources already carry them. */
 async function enrichScreen(items: ContentItem[], max = 8) {
   const head = items.slice(0, max);
-  const enriched = await Promise.all(
-    head.map((i) => safe(() => tmdb.enrich(i.kind === "tv" ? "tv" : "movie", i.providerId), i)),
-  );
+  const enriched = await Promise.all(head.map((i) => safe(() => screen.enrich(i), i)));
   return [...enriched, ...items.slice(max)];
 }
 
 async function sameCategoryCandidates(detail: ItemDetail, errors: string[]): Promise<ContentItem[]> {
   const { item } = detail;
   const themes = dominantThemes(item);
-  if (item.provider === "tmdb") {
+  if (item.category === "movies" || item.category === "series") {
     const media = item.kind === "tv" ? "tv" : "movie";
     const byThemes = await screenByThemes(media, themes, {}, errors);
     // provider recs first, then theme-based discovery, enrich the head for keyword/creator matching
@@ -215,16 +222,20 @@ async function sameCategoryCandidates(detail: ItemDetail, errors: string[]): Pro
     ]);
     return [...byAuthor.items, ...bySubject.items, ...byThemes];
   }
-  // music
-  const type: spotify.SpotifySearchType = item.kind === "artist" ? "artist" : item.kind === "album" ? "album" : "track";
-  const artist = item.kind === "artist" ? item.title : item.creators[0];
-  const genreQueries = item.genres.slice(0, 3);
-  const [byGenre, byArtist, byThemes] = await Promise.all([
-    Promise.all(genreQueries.map((g) => safe(async () => tagGenre((await spotify.search(`genre:"${g}"`, type === "album" ? "track" : type, 1)).items, g), [], errors))),
-    artist && type !== "artist" ? safe(async () => (await spotify.search(`artist:"${artist}"`, type, 1)).items.map((i) => ({ ...i, genres: item.genres })), [], errors) : Promise.resolve([] as ContentItem[]),
-    musicByThemes(themes, type === "album" ? "track" : type, errors),
+  // music (Deezer)
+  const artistId = item.meta?.artistId as string | undefined;
+  const styles = [...new Set([...item.genres.slice(0, 2), ...stylesFor(themes, 2)])];
+  if (item.kind === "artist") {
+    const fromStyles = await Promise.all(styles.map((g) => safe(() => deezer.artistsForStyle(g), [], errors)));
+    // Deezer's related artists first: they are the strongest signal.
+    return [...detail.related, ...fromStyles.flat()];
+  }
+  const [top, albums, fromStyles] = await Promise.all([
+    artistId && item.kind === "track" ? safe(async () => (await deezer.artistTop(artistId)).map((t) => ({ ...t, genres: item.genres })), [], errors) : Promise.resolve([] as ContentItem[]),
+    artistId && item.kind === "album" ? safe(() => deezer.artistAlbums(artistId), [], errors) : Promise.resolve([] as ContentItem[]),
+    Promise.all(styles.map((g) => safe(() => deezer.tracksForStyle(g), [], errors))),
   ]);
-  return [...byGenre.flat(), ...byArtist, ...byThemes];
+  return [...top, ...albums, ...fromStyles.flat()];
 }
 
 /* ------------------------------------------------------------------ */
@@ -295,9 +306,9 @@ export async function moodFeed(moodId: MoodId, o: RecOptions & { page?: number }
   const errors: string[] = [];
   const page = o.page ?? 1;
   const [movies, series, music, bookItems] = await Promise.all([
-    safe(() => tmdb.discover("movie", { genre: m.movieGenres, minVotes: 200, page }), emptyPage, errors),
-    safe(() => tmdb.discover("tv", { genre: m.tvGenres, minVotes: 100, page }), emptyPage, errors),
-    Promise.all(m.music.map((g) => safe(async () => tagGenre((await spotify.search(`genre:"${g}"`, "track", page)).items, g), [], errors))).then((x) => x.flat()),
+    safe(() => screen.discover("movie", { genre: m.movieGenres, minVotes: 200, page }), emptyPage, errors),
+    safe(() => screen.discover("tv", { genre: m.tvGenres, minVotes: 100, page }), emptyPage, errors),
+    Promise.all(m.music.map((g) => safe(() => deezer.tracksForStyle(g, 20, page), [], errors))).then((x) => x.flat()),
     Promise.all(m.bookSubjects.map((s) => safe(() => books.searchBooks(s, { field: "subject", page }), emptyPage, errors))).then((x) =>
       x.flatMap((p, i) => p.items.map((b) => (b.genres.length ? b : { ...b, genres: [m.bookSubjects[i]] }))),
     ),
@@ -376,8 +387,8 @@ export async function forYou(profile: TasteProfile | null, exclude: string[] = [
   const themes = profile ? topThemes(profile, 3) : [];
   if (!themes.length) {
     const [movies, series] = await Promise.all([
-      safe(() => tmdb.list("movie", "trending"), emptyPage, errors),
-      safe(() => tmdb.list("tv", "trending"), emptyPage, errors),
+      safe(() => screen.list("movie", "trending"), emptyPage, errors),
+      safe(() => screen.list("tv", "trending"), emptyPage, errors),
     ]);
     return { themes, items: [...movies.items.slice(0, 6), ...series.items.slice(0, 6)], recommendations: [] as Recommendation[], errors };
   }
@@ -401,14 +412,20 @@ function interleave<T>(lists: T[][]) {
   return out;
 }
 
-/* Featured content for the public landing page (real TMDB / Google Books data). */
+/* Featured content for the public landing page (real catalog data, never placeholders). */
+/** Resolve within `ms` or give the fallback; the work keeps running and still fills the cache. */
+function within<T>(p: Promise<T>, ms: number, fallback: T): Promise<T> {
+  return Promise.race([p, new Promise<T>((resolve) => setTimeout(() => resolve(fallback), ms))]);
+}
+
 export async function featured() {
   const errors: string[] = [];
+  // The landing never waits long on a cold open-data query (the hero has a typographic fallback).
   const [movies, series, bookRes, music] = await Promise.all([
-    safe(() => tmdb.list("movie", "trending"), emptyPage, errors),
-    safe(() => tmdb.list("tv", "top_rated"), emptyPage, errors),
-    safe(() => books.searchBooks("literary fiction", { field: "subject", language: "es", orderBy: "newest" }), emptyPage, errors),
-    safe(() => spotify.search("tag:new", "album", 1), emptyPage, errors),
+    within(safe(() => screen.list("movie", "trending"), emptyPage, errors), 6000, emptyPage),
+    within(safe(() => screen.list("tv", "top_rated"), emptyPage, errors), 6000, emptyPage),
+    within(safe(() => books.searchBooks("literary fiction", { field: "subject", language: "es", orderBy: "newest" }), emptyPage, errors), 6000, emptyPage),
+    within(safe(() => deezer.chart(0, "album", 1), emptyPage, errors), 6000, emptyPage),
   ]);
-  return { movies: movies.items, series: series.items, books: bookRes.items.filter((b) => b.image), music: music.items, errors };
+  return { movies: movies.items.filter((m) => m.image), series: series.items.filter((m) => m.image), books: bookRes.items.filter((b) => b.image), music: music.items, errors };
 }
