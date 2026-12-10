@@ -1,0 +1,37 @@
+{
+  "books": {
+    "title": "Libros",
+    "lead": "Google Books y Open Library: busca por título, autor, ISBN, temática, editorial o idioma."
+  },
+  "movies": {
+    "title": "Películas",
+    "lead": "Busca por título, actor o director; explora por género, año, idioma y valoración."
+  },
+  "music": {
+    "title": "Música",
+    "lead": "Canciones, artistas y álbumes del catálogo de Deezer. Escucha 30 segundos aquí y la canción completa en Deezer o YouTube."
+  },
+  "series": {
+    "title": "Series",
+    "lead": "Series de todo el mundo: populares, mejor valoradas, por género, año o por sus creadores y reparto."
+  },
+  "collection": {
+    "title": "Tu biblioteca personal.",
+    "lead": "Todo lo que guardaste —canciones, películas, series, libros e imágenes—, lo que tienes pendiente y las colecciones que vas construyendo."
+  },
+  "profile": {
+    "title": "Así suena, se ve y se lee tu gusto.",
+    "lead": "Tu perfil se construye con lo que guardas y valoras («Me encanta» pesa más que «Me gusta»; «No es para mí» resta). Se recalcula cada vez que interactúas."
+  },
+  "daily": {
+    "description": "Una canción, una película, una serie y un libro para hoy."
+  },
+  "radar": {
+    "description": "Tendencias, joyas ocultas, novedades y selecciones editoriales."
+  },
+  "surprise": {
+    "description": "Una ruleta de descubrimientos que respeta tus gustos."
+  },
+  "collectionOne": "Colección",
+  "welcome": "Bienvenida"
+}

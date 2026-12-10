@@ -9,8 +9,11 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import { useApi } from "@/hooks/use-api";
 import { ItemActions } from "./item-actions";
 import { cn } from "@/lib/utils";
-import { KIND_LABEL, LINK_LABEL, youtubeUrl } from "@/lib/links";
-import { CATEGORY_LABEL, itemHref, type ContentItem } from "@/types/content";
+import { youtubeUrl } from "@/lib/links";
+import { itemHref, type ContentItem } from "@/types/content";
+import { useT } from "@/i18n/client";
+
+const PROVIDER_NAME: Record<ContentItem["provider"], string> = { tmdb: "TMDB", deezer: "Deezer", tvmaze: "TVmaze", wikidata: "Wikipedia", gbooks: "Google Books", openlibrary: "Open Library" };
 import { EASE_OUT } from "@/components/motion/variants";
 
 interface Detail {
@@ -48,13 +51,14 @@ function QuickViewBody({ seed, onClose, onOpen }: { seed: ContentItem; onClose: 
   const item = data?.item ?? seed;
   const related = (data?.related?.length ? data.related : (data?.albums ?? [])).filter((r) => r.ref !== item.ref).slice(0, 8);
   const music = item.category === "music";
+  const t = useT();
   const facts = [
-    item.year && ["Año", String(item.year)],
-    item.genres.length > 0 && ["Género", item.genres.slice(0, 3).join(", ")],
-    item.subtitle && [item.category === "books" ? "Autor" : music ? "Artista" : "Dirección / creación", item.subtitle],
-    item.meta?.runtime && ["Duración", `${item.meta.runtime} min`],
-    item.meta?.seasons && ["Temporadas", String(item.meta.seasons)],
-    item.meta?.pages && ["Páginas", String(item.meta.pages)],
+    item.year && [t("finder.year"), String(item.year)],
+    item.genres.length > 0 && [t("radarx.f.genre"), item.genres.slice(0, 3).join(", ")],
+    item.subtitle && [item.category === "books" ? t("finder.author") : music ? t("cards.artist") : t("cards.direction"), item.subtitle],
+    item.meta?.runtime && [t("detail.facts.duration"), `${item.meta.runtime} min`],
+    item.meta?.seasons && [t("detail.facts.seasons"), String(item.meta.seasons)],
+    item.meta?.pages && [t("detail.facts.pages"), String(item.meta.pages)],
   ].filter(Boolean) as [string, string][];
 
   return (
@@ -90,11 +94,11 @@ function QuickViewBody({ seed, onClose, onOpen }: { seed: ContentItem; onClose: 
 
       {/* info */}
       <div className="relative flex flex-col gap-6 p-6 md:p-10">
-        <button type="button" onClick={onClose} aria-label="Cerrar" className="absolute right-4 top-4 flex size-10 items-center justify-center rounded-full border border-line text-soft transition hover:border-violet hover:text-fg">
+        <button type="button" onClick={onClose} aria-label={t("common.actions.close")} className="absolute right-4 top-4 flex size-10 items-center justify-center rounded-full border border-line text-soft transition hover:border-violet hover:text-fg">
           <X className="size-4" />
         </button>
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1, ease: EASE_OUT }} className="pr-12">
-          <p className="eyebrow !text-lavender">{CATEGORY_LABEL[item.category]} · {KIND_LABEL[item.kind]}</p>
+          <p className="eyebrow !text-lavender">{t(`common.categories.${item.category}`)} · {t(`kinds.${item.kind}`)}</p>
           <DialogTitle className="mt-3 font-heading text-3xl font-extrabold leading-[1.05] tracking-[-0.03em] text-fg md:text-4xl">{item.title}</DialogTitle>
           {item.subtitle && <p className="mt-2 text-base text-soft">{item.subtitle}</p>}
           {item.rating ? (
@@ -112,7 +116,7 @@ function QuickViewBody({ seed, onClose, onOpen }: { seed: ContentItem; onClose: 
               <span className="block h-3 w-2/3 animate-pulse rounded bg-line" />
             </span>
           ) : (
-            <span className="line-clamp-6 block">{item.description || "Sin descripción disponible en la fuente."}</span>
+            <span className="line-clamp-6 block">{item.description || t("cards.noDescription")}</span>
           )}
         </DialogDescription>
 
@@ -131,22 +135,22 @@ function QuickViewBody({ seed, onClose, onOpen }: { seed: ContentItem; onClose: 
 
         <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
           <Link href={itemHref(item)} onClick={onClose} className="inline-flex items-center gap-1.5 font-medium text-fg hover:text-lavender">
-            <Maximize2 className="size-4" /> Ver ficha completa
+            <Maximize2 className="size-4" /> {t("cards.fullPage")}
           </Link>
           {item.externalUrl && (
             <a href={item.externalUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-soft hover:text-fg">
-              {LINK_LABEL[item.provider]} <ArrowUpRight className="size-4" />
+              {t(item.provider === "deezer" ? "detail.listenOn" : item.provider === "wikidata" ? "detail.readOn" : "detail.viewOn", { name: PROVIDER_NAME[item.provider] })} <ArrowUpRight className="size-4" />
             </a>
           )}
           <a href={youtubeUrl(item)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-soft hover:text-fg">
-            <Play className="size-4" /> {music ? "Escuchar en YouTube" : item.category === "books" ? "Buscar en YouTube" : "Tráiler en YouTube"}
+            <Play className="size-4" /> {music ? t("detail.listenOn", { name: "YouTube" }) : item.category === "books" ? t("detail.searchYouTube") : t("cards.trailer")}
           </a>
         </div>
 
         <AnimatePresence>
           {related.length > 0 && (
             <motion.section initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-auto">
-              <p className="eyebrow mb-3">Relacionados</p>
+              <p className="eyebrow mb-3">{t("cards.related")}</p>
               <div className="scrollbar-none -mx-1 flex gap-3 overflow-x-auto px-1 pb-1">
                 {related.map((r, i) => (
                   <motion.button

@@ -1,8 +1,8 @@
 import { Suspense } from "react";
-import type { Metadata } from "next";
 import { LoginForm } from "./login-form";
+import { pageMeta } from "@/i18n/server";
 
-export const metadata: Metadata = { title: "Iniciar sesión" };
+export const generateMetadata = () => pageMeta("auth.login.title");
 
 export default function Page() {
   return (

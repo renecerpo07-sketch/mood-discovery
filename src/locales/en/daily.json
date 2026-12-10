@@ -1,0 +1,20 @@
+{
+  "title": "Your Daily Mood",
+  "todayFeels": "Today feels",
+  "intro": "Today MOOD picked the “{mood}” mood: {line} Four pieces to keep you company.",
+  "introNamed": "{name}, today MOOD picked the “{mood}” mood: {line} Four pieces to keep you company.",
+  "introPlain": "Today, four pieces chosen to keep you company.",
+  "introPlainNamed": "{name}, today, four pieces chosen to keep you company.",
+  "change": "Change today's mood",
+  "reset": "Today's pick",
+  "view": "View {title}",
+  "empty": "Nothing new here for this mood today. Try another one.",
+  "slot": {
+    "music": "A song to listen to",
+    "movies": "A film for tonight",
+    "series": "A series to start",
+    "books": "A book to read"
+  },
+  "phraseLabel": "Today's phrase",
+  "visual": "Visual reference"
+}

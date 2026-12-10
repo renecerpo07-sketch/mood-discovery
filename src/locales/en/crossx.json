@@ -1,0 +1,15 @@
+{
+  "title": "One work, four paths.",
+  "lead": "Pick something you like and MOOD connects it with songs, films, series and books that share its atmosphere and themes. Connections come from real metadata: genres, themes, era and language.",
+  "music": "Songs with a similar atmosphere",
+  "artists": "Artists that fit",
+  "movies": "Films with the same pulse",
+  "series": "Series with kindred storytelling",
+  "books": "Books with related themes",
+  "start": "Starting point",
+  "pick": "Pick a work to start",
+  "pickText": "It can be a film, a series, a song or a book.",
+  "threads": "Detected threads",
+  "fewMeta": "This title has little thematic metadata; we use your profile to build bridges.",
+  "none": "We found no reliable connections in this catalogue."
+}

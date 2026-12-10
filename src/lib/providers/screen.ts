@@ -61,5 +61,5 @@ export async function enrich(item: ContentItem): Promise<ContentItem> {
 export async function genres(media: Media): Promise<{ id: number; name: string }[]> {
   const s = source(media);
   if (s === "tmdb") return tmdb.getGenres(media);
-  return s === "wikidata" ? wikidata.MOVIE_GENRES : tvmaze.TV_GENRES;
+  return s === "wikidata" ? wikidata.movieGenres() : tvmaze.tvGenres();
 }

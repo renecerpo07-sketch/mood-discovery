@@ -1,0 +1,54 @@
+{
+  "noun": {
+    "movie": "この映画",
+    "tv": "このドラマ",
+    "book": "この本",
+    "track": "この曲",
+    "album": "このアルバム",
+    "artist": "このアーティスト"
+  },
+  "role": {
+    "movie": "監督",
+    "tv": "クリエイター",
+    "book": "著者",
+    "track": "アーティスト",
+    "album": "アーティスト",
+    "artist": "アーティスト"
+  },
+  "reason": {
+    "creator": "同じ{role}：{names}",
+    "genres": "共通ジャンル：{list}",
+    "themes": "{list}の雰囲気",
+    "keywords": "共通テーマ：{list}",
+    "cast": "出演：{names}",
+    "era": "同じ時代（{decade}年代）",
+    "language": "同じ原語",
+    "profile": "あなたの好みに合う：{list}"
+  },
+  "part": {
+    "themes": "{list}の要素を持つ",
+    "genres": "{list}というジャンルを共有する",
+    "creator": "{role}が同じ（{name}）",
+    "keywords": "{list}といったテーマを扱う",
+    "era": "同じ時代の作品"
+  },
+  "explain": {
+    "because": "{noun}をおすすめします。「{seed}」と同じく{parts}からです。",
+    "mood": "{noun}をおすすめします。{parts}ので、{seed}にぴったりです。",
+    "cross": "{noun}をおすすめします。{category}の作品ですが、「{seed}」と同じく{parts}からです。",
+    "detour": "あえての寄り道：{noun}は「{seed}」とは離れていますが、意外な形であなたの好みとつながります。",
+    "detourMood": "あえての寄り道：{noun}はいつもと違いますが、新しい道を開くかもしれません。",
+    "close": "「{seed}」に近いので{noun}をおすすめします。"
+  },
+  "match": {
+    "shared": "{list}が共通しています",
+    "little": "共通点はほとんどありません",
+    "preferred": "「{title}」の方があなたの好みに合っています。",
+    "level": {
+      "very-close": "ソウルメイト",
+      "similar": "相性抜群",
+      "related": "遠い親戚",
+      "unexpected": "まったく別の世界"
+    }
+  }
+}

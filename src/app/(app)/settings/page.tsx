@@ -1,13 +1,14 @@
-import type { Metadata } from "next";
 import { PageHeader } from "@/components/layout/primitives";
 import { SettingsForm } from "./settings-form";
+import { getT, pageMeta } from "@/i18n/server";
 
-export const metadata: Metadata = { title: "Ajustes" };
+export const generateMetadata = () => pageMeta("nav.settings");
 
-export default function Page() {
+export default async function Page() {
+  const t = await getT();
   return (
     <>
-      <PageHeader eyebrow="Ajustes" title="Tu cuenta y tus preferencias." />
+      <PageHeader eyebrow={t("nav.settings")} title={t("settings.title")} />
       <SettingsForm />
     </>
   );

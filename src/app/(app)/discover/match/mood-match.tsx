@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { motion } from "motion/react";
 import { GitCompareArrows } from "lucide-react";
+import { useT } from "@/i18n/client";
 import { ItemPicker } from "@/components/search/item-picker";
 import { Cover, EmptyState, ErrorState } from "@/components/layout/primitives";
 import { TierBadge } from "@/components/cards/content-card";
@@ -27,6 +28,7 @@ function Tags({ items, tone = "light" }: { items: string[]; tone?: "dark" | "lig
 
 export function MoodMatch() {
   const router = useRouter();
+  const t = useT();
   const params = useSearchParams();
   const a = params.get("a");
   const b = params.get("b");
@@ -48,12 +50,12 @@ export function MoodMatch() {
   return (
     <div className="space-y-10">
       <div className="grid items-start gap-6 md:grid-cols-[1fr_auto_1fr]">
-        <ItemPicker label="Obra A" value={a ? valueA : null} onChange={(i) => set("a", i)} />
+        <ItemPicker label={t("matchx.workA")} value={a ? valueA : null} onChange={(i) => set("a", i)} />
         <div className="hidden pt-10 md:block"><GitCompareArrows className="size-5 text-subtle" /></div>
-        <ItemPicker label="Obra B" value={b ? valueB : null} onChange={(i) => set("b", i)} />
+        <ItemPicker label={t("matchx.workB")} value={b ? valueB : null} onChange={(i) => set("b", i)} />
       </div>
 
-      {!(a && b) && <EmptyState icon={GitCompareArrows} title="Elige dos obras" text="Por ejemplo, una película y el libro que la inspiró, o dos discos que no sabes cuál escuchar." />}
+      {!(a && b) && <EmptyState icon={GitCompareArrows} title={t("matchx.pickTwo")} text={t("matchx.pickTwoText")} />}
       {error && <ErrorState message={error.message} onRetry={retry} />}
       {loading && <div className="h-72 animate-pulse rounded-3xl bg-line/50" />}
 
@@ -66,15 +68,15 @@ export function MoodMatch() {
                 <div>
                   <p className="font-heading text-lg font-bold leading-tight text-fg">{it.title}</p>
                   <p className="text-xs text-subtle">{[it.subtitle, it.year].filter(Boolean).join(" · ")}</p>
-                  {r.preferred === (i === 0 ? "a" : "b") && <span className="mt-2 inline-block rounded-full bg-fg px-2.5 py-0.5 text-[11px] text-canvas">Más afín a ti</span>}
+                  {r.preferred === (i === 0 ? "a" : "b") && <span className="mt-2 inline-block rounded-full bg-fg px-2.5 py-0.5 text-[11px] text-canvas">{t("matchx.closer")}</span>}
                 </div>
               </Link>
             ))}
             <div className="flex flex-col items-center md:order-2">
               <div className="relative flex size-36 items-center justify-center">
                 <svg viewBox="0 0 100 100" className="absolute inset-0 -rotate-90">
-                  <circle cx="50" cy="50" r="44" fill="none" stroke="#30303D" strokeWidth="6" />
-                  <motion.circle cx="50" cy="50" r="44" fill="none" stroke="#F8F7FC" strokeWidth="6" strokeLinecap="round" strokeDasharray={276.5} initial={{ strokeDashoffset: 276.5 }} animate={{ strokeDashoffset: 276.5 * (1 - r.score) }} transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }} />
+                  <circle cx="50" cy="50" r="44" fill="none" stroke="var(--mood-line)" strokeWidth="6" />
+                  <motion.circle cx="50" cy="50" r="44" fill="none" stroke="var(--tone)" strokeWidth="6" strokeLinecap="round" strokeDasharray={276.5} initial={{ strokeDashoffset: 276.5 }} animate={{ strokeDashoffset: 276.5 * (1 - r.score) }} transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }} />
                 </svg>
                 <span className="font-heading text-4xl font-extrabold tabular-nums text-fg">{Math.round(r.score * 100)}<span className="text-lg">%</span></span>
               </div>
@@ -85,20 +87,20 @@ export function MoodMatch() {
           <div className="border-t border-line bg-canvas/60 px-6 py-5 text-center text-[15px] text-soft md:px-10">{r.summary}</div>
           <div className="grid gap-8 border-t border-line p-6 md:grid-cols-3 md:p-10">
             <div className="space-y-5">
-              <div><p className="eyebrow mb-2">Temáticas compartidas</p><Tags items={r.sharedThemes} tone="dark" /></div>
-              <div><p className="eyebrow mb-2">Géneros en común</p><Tags items={r.sharedGenres} /></div>
+              <div><p className="eyebrow mb-2">{t("matchx.sharedThemes")}</p><Tags items={r.sharedThemes} tone="dark" /></div>
+              <div><p className="eyebrow mb-2">{t("matchx.sharedGenres")}</p><Tags items={r.sharedGenres} /></div>
             </div>
             <div className="space-y-5">
-              <div><p className="eyebrow mb-2">Solo en «{data.a.title}»</p><Tags items={r.onlyA} /></div>
-              <div><p className="eyebrow mb-2">Solo en «{data.b.title}»</p><Tags items={r.onlyB} /></div>
+              <div><p className="eyebrow mb-2">{t("matchx.onlyIn", { title: data.a.title })}</p><Tags items={r.onlyA} /></div>
+              <div><p className="eyebrow mb-2">{t("matchx.onlyIn", { title: data.b.title })}</p><Tags items={r.onlyB} /></div>
             </div>
             <div className="space-y-5">
-              <div><p className="eyebrow mb-2">Creadores compartidos</p><Tags items={r.sharedCreators} /></div>
-              <div><p className="eyebrow mb-2">Palabras clave comunes</p><Tags items={r.sharedKeywords} /></div>
-              <div><p className="eyebrow mb-2">Distancia temporal</p><p className="text-sm text-fg">{r.yearGap === null ? "—" : r.yearGap === 0 ? "Mismo año" : `${r.yearGap} años`}</p></div>
+              <div><p className="eyebrow mb-2">{t("matchx.sharedCreators")}</p><Tags items={r.sharedCreators} /></div>
+              <div><p className="eyebrow mb-2">{t("matchx.sharedKeywords")}</p><Tags items={r.sharedKeywords} /></div>
+              <div><p className="eyebrow mb-2">{t("matchx.gap")}</p><p className="text-sm text-fg">{r.yearGap === null ? "—" : r.yearGap === 0 ? t("matchx.sameYear") : t("matchx.years", { count: r.yearGap })}</p></div>
             </div>
           </div>
-          {!data.personalized && <p className="border-t border-line px-6 py-4 text-xs text-subtle md:px-10">Inicia sesión y valora contenido para saber cuál de las dos encaja más contigo.</p>}
+          {!data.personalized && <p className="border-t border-line px-6 py-4 text-xs text-subtle md:px-10">{t("matchx.signIn")}</p>}
         </motion.section>
       )}
     </div>

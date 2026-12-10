@@ -1,0 +1,87 @@
+{
+  "theme": {
+    "label": "Tema",
+    "light": "Claro",
+    "dark": "Oscuro",
+    "system": "Sistema"
+  },
+  "language": {
+    "label": "Idioma"
+  },
+  "search": {
+    "placeholder": "Buscar artistas, películas, libros, moods…",
+    "label": "Buscar"
+  },
+  "actions": {
+    "save": "Guardar",
+    "saved": "Guardado",
+    "remove": "Quitar",
+    "open": "Abrir",
+    "retry": "Reintentar",
+    "loadMore": "Cargar más",
+    "another": "Otro",
+    "close": "Cerrar",
+    "cancel": "Cancelar",
+    "seeAll": "Ver todo",
+    "surprise": "Sorpréndeme",
+    "signIn": "Entrar",
+    "signUp": "Crear cuenta",
+    "signOut": "Cerrar sesión",
+    "addToCollection": "Añadir a colección",
+    "delete": "Eliminar"
+  },
+  "state": {
+    "loading": "Cargando…",
+    "empty": "Nada por aquí todavía.",
+    "noResults": "Sin resultados para «{q}»."
+  },
+  "errors": {
+    "network": "Error de red. Revisa tu conexión.",
+    "request_failed": "No se pudo completar la solicitud.",
+    "internal": "Algo salió mal. Inténtalo de nuevo.",
+    "not_configured": "Este servicio no está configurado en este despliegue.",
+    "rate_limited": "Demasiadas solicitudes. Espera un momento.",
+    "not_found": "No encontrado.",
+    "timeout": "El proveedor tardó demasiado en responder.",
+    "upstream": "El proveedor externo no respondió correctamente.",
+    "invalid": "Parámetros no válidos."
+  },
+  "categories": {
+    "music": "Música",
+    "movies": "Películas",
+    "series": "Series",
+    "books": "Libros",
+    "all": "Todo"
+  },
+  "toast": {
+    "saved": "Guardado en tu colección",
+    "removed": "Quitado de tu colección",
+    "signInToSave": "Inicia sesión para guardar",
+    "accountsOff": "Las cuentas no están configuradas en este despliegue",
+    "error": "No se pudo guardar. Inténtalo de nuevo."
+  },
+  "count": {
+    "items": {
+      "one": "{count} elemento",
+      "few": "{count} elementos",
+      "many": "{count} elementos",
+      "other": "{count} elementos"
+    },
+    "results": {
+      "one": "{count} resultado",
+      "few": "{count} resultados",
+      "many": "{count} resultados",
+      "other": "{count} resultados"
+    }
+  },
+  "a11y": {
+    "openMenu": "Abrir menú",
+    "menu": "Menú",
+    "expand": "Expandir menú",
+    "collapse": "Contraer menú",
+    "home": "MOOD, inicio",
+    "account": "Menú de la cuenta",
+    "mainNav": "Principal",
+    "mobileNav": "Navegación móvil"
+  }
+}

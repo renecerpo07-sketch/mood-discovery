@@ -1,0 +1,62 @@
+{
+  "happy": {
+    "name": "Feliz",
+    "line": "Luz, ritmo y ganas de sonreír."
+  },
+  "nostalgic": {
+    "name": "Nostálgico",
+    "line": "Volver a lugares que solo existen en la memoria."
+  },
+  "melancholic": {
+    "name": "Melancólico",
+    "line": "Para los días grises que piden algo honesto."
+  },
+  "romantic": {
+    "name": "Romántico",
+    "line": "Historias y canciones con el corazón a la vista."
+  },
+  "relaxed": {
+    "name": "Calma",
+    "line": "Bajar el volumen del mundo."
+  },
+  "anxious": {
+    "name": "Ansioso",
+    "line": "Cosas suaves y conocidas para volver a respirar."
+  },
+  "motivated": {
+    "name": "Motivado",
+    "line": "Energía para ir a por todo."
+  },
+  "lonely": {
+    "name": "Solo",
+    "line": "Compañía para las noches tranquilas y las calles vacías."
+  },
+  "dreamy": {
+    "name": "Soñador",
+    "line": "Imágenes suaves, mundos imposibles y música que flota."
+  },
+  "mysterious": {
+    "name": "Misterioso",
+    "line": "Preguntas sin respuesta y sombras largas."
+  },
+  "creative": {
+    "name": "Creativo",
+    "line": "Chispas para hacer algo con tus manos y tu cabeza."
+  },
+  "reflective": {
+    "name": "Reflexivo",
+    "line": "Ideas que se quedan contigo después del final."
+  },
+  "energetic": {
+    "name": "Con energía",
+    "line": "Volumen alto, pulso rápido y nada de pausa."
+  },
+  "hopeful": {
+    "name": "Esperanzado",
+    "line": "Historias que miran hacia mañana."
+  },
+  "adventurous": {
+    "name": "Aventurero",
+    "line": "Mapas abiertos y horizontes lejanos."
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "happy": {
+    "name": "Happy",
+    "line": "Light, rhythm and a reason to smile."
+  },
+  "nostalgic": {
+    "name": "Nostalgic",
+    "line": "Returning to places that only exist in memory."
+  },
+  "melancholic": {
+    "name": "Melancholic",
+    "line": "For grey days that ask for something honest."
+  },
+  "romantic": {
+    "name": "Romantic",
+    "line": "Stories and songs with the heart on show."
+  },
+  "relaxed": {
+    "name": "Calm",
+    "line": "Turning the world's volume down."
+  },
+  "anxious": {
+    "name": "Anxious",
+    "line": "Gentle, familiar things to help you breathe again."
+  },
+  "motivated": {
+    "name": "Motivated",
+    "line": "Energy to go after everything."
+  },
+  "lonely": {
+    "name": "Lonely",
+    "line": "Company for quiet nights and empty streets."
+  },
+  "dreamy": {
+    "name": "Dreamy",
+    "line": "Soft images, impossible worlds and floating music."
+  },
+  "mysterious": {
+    "name": "Mysterious",
+    "line": "Unanswered questions and long shadows."
+  },
+  "creative": {
+    "name": "Creative",
+    "line": "Sparks to make something with your hands and mind."
+  },
+  "reflective": {
+    "name": "Reflective",
+    "line": "Ideas that stay with you after the end."
+  },
+  "energetic": {
+    "name": "Energetic",
+    "line": "Loud volume, fast pulse and no pause."
+  },
+  "hopeful": {
+    "name": "Hopeful",
+    "line": "Stories that look toward tomorrow."
+  },
+  "adventurous": {
+    "name": "Adventurous",
+    "line": "Open maps and distant horizons."
+  }
+}

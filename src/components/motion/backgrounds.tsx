@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
 /** Slow-moving aurora made of blurred gradient blobs. Pure CSS; stops with reduced motion. */
-export function Aurora({ className, colors = ["#a78bfa", "#f0abfc", "#818cf8"], intensity = 0.55 }: { className?: string; colors?: [string, string, string] | string[]; intensity?: number }) {
+export function Aurora({ className, colors = ["var(--tone)", "var(--tone-2)", "color-mix(in srgb, var(--tone) 50%, var(--tone-2))"], intensity = 0.55 }: { className?: string; colors?: [string, string, string] | string[]; intensity?: number }) {
   return (
     <div aria-hidden className={cn("pointer-events-none absolute inset-0 overflow-hidden", className)}>
       <div
@@ -40,7 +40,7 @@ export function Particles({ count = 36, className }: { count?: number; className
           animation: `mood-particle ${14 + rand(i + 3) * 18}s linear ${-rand(i + 4) * 30}s infinite`,
           "--dx": `${(rand(i + 5) - 0.5) * 120}px`,
           "--o": 0.25 + rand(i + 6) * 0.55,
-          background: i % 3 === 0 ? "#f0abfc" : i % 3 === 1 ? "#c4b5fd" : "#f8f7fc",
+          background: i % 3 === 0 ? "var(--tone-2)" : i % 3 === 1 ? "var(--tone)" : "var(--mood-fg)",
         } as React.CSSProperties;
         return <span key={i} className="absolute rounded-full" style={style} />;
       })}

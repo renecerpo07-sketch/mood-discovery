@@ -1,14 +1,15 @@
 import { Suspense } from "react";
-import type { Metadata } from "next";
 import { PageHeader, GridSkeleton } from "@/components/layout/primitives";
+import { getT, pageMeta } from "@/i18n/server";
 import { CatalogFinder } from "@/components/search/catalog-finder";
 
-export const metadata: Metadata = { title: "Book Finder" };
+export const generateMetadata = () => pageMeta("nav.books", "pages.books.lead");
 
-export default function Page() {
+export default async function Page() {
+  const t = await getT();
   return (
     <>
-      <PageHeader eyebrow="Book Finder" title="Libros" lead="Google Books y Open Library: busca por título, autor, ISBN, temática, editorial o idioma." />
+      <PageHeader eyebrow={t("nav.books")} title={t("pages.books.title")} lead={t("pages.books.lead")} />
       <Suspense fallback={<GridSkeleton />}>
         <CatalogFinder category="books" />
       </Suspense>

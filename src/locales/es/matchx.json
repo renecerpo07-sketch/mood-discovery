@@ -1,0 +1,26 @@
+{
+  "workA": "Obra A",
+  "workB": "Obra B",
+  "pickTwo": "Elige dos obras",
+  "pickTwoText": "Por ejemplo, una película y el libro que la inspiró, o dos discos que no sabes cuál escuchar.",
+  "closer": "Más afín a ti",
+  "sharedThemes": "Temáticas compartidas",
+  "sharedGenres": "Géneros en común",
+  "onlyIn": "Solo en «{title}»",
+  "sharedCreators": "Creadores compartidos",
+  "sharedKeywords": "Palabras clave comunes",
+  "gap": "Distancia temporal",
+  "sameYear": "Mismo año",
+  "years": {
+    "one": "{count} año",
+    "few": "{count} años",
+    "many": "{count} años",
+    "other": "{count} años"
+  },
+  "signIn": "Inicia sesión y valora contenido para saber cuál de las dos encaja más contigo.",
+  "title": "Tu combinación perfecta",
+  "lead": "Elige cómo te sientes, qué quieres, cuánta energía tienes y qué experiencia buscas. MOOD lo cruza con catálogos reales.",
+  "comparator": "Comparador",
+  "compareTitle": "¿Cuánto se parecen?",
+  "compareLead": "Compara dos obras —del mismo tipo o de mundos distintos— y descubre qué comparten y cuál encaja mejor contigo."
+}

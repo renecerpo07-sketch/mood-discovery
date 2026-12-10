@@ -1,0 +1,40 @@
+{
+  "groups": {
+    "you": "あなた",
+    "catalogs": "カタログ",
+    "explore": "探索",
+    "personal": "パーソナル"
+  },
+  "home": "ホーム",
+  "discover": "ディスカバー",
+  "music": "音楽",
+  "movies": "映画",
+  "series": "ドラマ",
+  "books": "本",
+  "mood": "ムードエクスプローラー",
+  "daily": "今日のムード",
+  "radar": "ディスカバリーレーダー",
+  "inspiration": "ビジュアルインスピレーション",
+  "playlists": "ムードプレイリスト",
+  "cinema": "シネマルーム",
+  "bookshelf": "本棚",
+  "match": "ムードマッチ",
+  "cross": "クロスディスカバリー",
+  "surprise": "ランダム発見",
+  "collection": "マイコレクション",
+  "profile": "ムードプロフィール",
+  "settings": "設定",
+  "brand": "ブランド",
+  "short": {
+    "moods": "ムード",
+    "collection": "コレクション"
+  },
+  "tagline": "Discover what moves you.",
+  "guest": {
+    "pitch": "お気に入り、コレクション、画像、ムード履歴を保存できます。",
+    "disabled": "アカウント無効：このデプロイでは Supabase が未設定です。"
+  },
+  "footer": {
+    "credits": "音楽は Deezer（公式 30 秒プレビュー）と YouTube リンク。映画・ドラマは設定時 TMDB（本製品は TMDB API を使用していますが、TMDB による承認・認定は受けていません）、未設定時は映画を Wikidata と Wikipedia（CC BY-SA）、ドラマを TVmaze（CC BY-SA）から取得。本は Google Books と Open Library。写真は Pexels または Openverse から、作者とライセンスを表示しています。"
+  }
+}

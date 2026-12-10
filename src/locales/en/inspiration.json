@@ -1,0 +1,108 @@
+{
+  "title": "Images that feel like you",
+  "lead": "Real photography from Pexels and Openverse by mood, colour, aesthetic and subject. Every image links to its author and source.",
+  "searchLabel": "Search images",
+  "searchPlaceholder": "Rain in the city, golden light, old library…",
+  "curated": "Curated collections",
+  "filters": "Filters",
+  "byMood": "Mood",
+  "aesthetic": "Aesthetic",
+  "color": "Colour",
+  "videos": "Videos",
+  "results": "Results",
+  "sourcePexels": "Photos from Pexels",
+  "sourceOpenverse": "Creative Commons photos via Openverse",
+  "cosmos": "Explore on Cosmos",
+  "emptyTitle": "No images for this combination",
+  "emptyText": "Remove a filter or try other words.",
+  "save": "Save image",
+  "unsave": "Remove from saved",
+  "original": "View original at the source",
+  "photoBy": "Photo by {name}",
+  "videoBy": "Video by {name}",
+  "unknownAuthor": "Unknown author",
+  "notePexels": "Photos provided by Pexels. MOOD never uses these images as covers, posters or artist portraits.",
+  "noteOpenverse": "Creative Commons images via Openverse; respect each author's licence. To use Pexels, set PEXELS_API_KEY on the server.",
+  "orientation": {
+    "landscape": "Landscape",
+    "portrait": "Portrait",
+    "square": "Square"
+  },
+  "saved": "Saved images",
+  "homeTitle": "Visual inspiration",
+  "moodPhotos": "Mood photography",
+  "aesthetics": {
+    "film": "Film photography",
+    "minimal": "Minimalist",
+    "moody": "Moody tones",
+    "pastel": "Pastel",
+    "neon": "Neon",
+    "nature": "Nature",
+    "portrait": "Portrait",
+    "architecture": "Architecture"
+  },
+  "colors": {
+    "red": "Red",
+    "orange": "Orange",
+    "yellow": "Yellow",
+    "green": "Green",
+    "turquoise": "Turquoise",
+    "blue": "Blue",
+    "violet": "Violet",
+    "pink": "Pink",
+    "brown": "Brown",
+    "black": "Black",
+    "gray": "Grey",
+    "white": "White"
+  },
+  "collections": {
+    "cinematic-nights": {
+      "name": "Cinematic Nights",
+      "line": "City lights and film-like framing."
+    },
+    "nostalgic-memories": {
+      "name": "Nostalgic Memories",
+      "line": "Film grain and afternoons long gone."
+    },
+    "minimalist-spaces": {
+      "name": "Minimalist Spaces",
+      "line": "Silence, clean lines and air."
+    },
+    "dreamy-landscapes": {
+      "name": "Dreamy Landscapes",
+      "line": "Mist, pastels and soft horizons."
+    },
+    "urban-solitude": {
+      "name": "Urban Solitude",
+      "line": "Empty streets and a single figure."
+    },
+    "romantic-atmosphere": {
+      "name": "Romantic Atmosphere",
+      "line": "Warm light, candles and closeness."
+    },
+    "vintage-aesthetics": {
+      "name": "Vintage Aesthetics",
+      "line": "Objects with a story and faded colours."
+    },
+    "warm-afternoons": {
+      "name": "Warm Afternoons",
+      "line": "Golden hour, unhurried."
+    },
+    "dark-academia": {
+      "name": "Dark Academia",
+      "line": "Old libraries, wood and candlelight."
+    },
+    "summer-nostalgia": {
+      "name": "Summer Nostalgia",
+      "line": "Salt, sun and photos that smell of holidays."
+    },
+    "rainy-days": {
+      "name": "Rainy Days",
+      "line": "Wet windows and reflected cities."
+    },
+    "abstract-photography": {
+      "name": "Abstract Photography",
+      "line": "Light, texture and nameless shapes."
+    }
+  }
+}

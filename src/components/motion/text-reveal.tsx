@@ -33,7 +33,16 @@ export function TextReveal({
 }) {
   const reduce = useReducedMotion();
   const Comp = motion[as];
-  const words = text.split(" ");
+  // Chinese/Japanese have no spaces: treat every character as a wrappable piece.
+  const cjk = /[぀-ヿ㐀-鿿豈-﫿]/.test(text) && !text.includes(" ");
+  const words = cjk ? Array.from(text) : text.split(" ");
+  const gradIdx = new Set<number>();
+  if (cjk) {
+    for (const g of gradientWords) {
+      const at = text.indexOf(g);
+      if (g && at >= 0) for (let c = 0; c < Array.from(g).length; c++) gradIdx.add(Array.from(text.slice(0, at)).length + c);
+    }
+  }
   const step = stagger ?? (by === "char" ? 0.022 : 0.07);
   const trigger = inView ? { whileInView: "show", viewport: { once: true, amount: 0.5 } } : { animate: "show" };
 
@@ -46,7 +55,7 @@ export function TextReveal({
   return (
     <Comp className={cn("text-balance", className)} initial="hidden" {...trigger} transition={{ staggerChildren: step, delayChildren: delay }} aria-label={text}>
       {words.map((w, wi) => {
-        const grad = gradientWords.includes(w);
+        const grad = cjk ? gradIdx.has(wi) : gradientWords.includes(w);
         const pieces = by === "char" ? Array.from(w) : [w];
         return (
           <span key={wi} aria-hidden className="inline-block whitespace-nowrap">
@@ -66,7 +75,7 @@ export function TextReveal({
                 </span>
               );
             })}
-            {wi < words.length - 1 && <span className="inline-block">&nbsp;</span>}
+            {!cjk && wi < words.length - 1 && <span className="inline-block">&nbsp;</span>}
           </span>
         );
       })}

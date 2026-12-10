@@ -1,0 +1,87 @@
+{
+  "theme": {
+    "label": "主题",
+    "light": "浅色",
+    "dark": "深色",
+    "system": "跟随系统"
+  },
+  "language": {
+    "label": "语言"
+  },
+  "search": {
+    "placeholder": "搜索艺人、电影、书籍、心情…",
+    "label": "搜索"
+  },
+  "actions": {
+    "save": "保存",
+    "saved": "已保存",
+    "remove": "移除",
+    "open": "打开",
+    "retry": "重试",
+    "loadMore": "加载更多",
+    "another": "换一个",
+    "close": "关闭",
+    "cancel": "取消",
+    "seeAll": "查看全部",
+    "surprise": "给我惊喜",
+    "signIn": "登录",
+    "signUp": "创建账户",
+    "signOut": "退出登录",
+    "addToCollection": "加入收藏集",
+    "delete": "删除"
+  },
+  "state": {
+    "loading": "加载中…",
+    "empty": "这里还没有内容。",
+    "noResults": "没有找到“{q}”的结果。"
+  },
+  "errors": {
+    "network": "网络错误，请检查连接。",
+    "request_failed": "请求未能完成。",
+    "internal": "出了点问题，请重试。",
+    "not_configured": "此部署未配置该服务。",
+    "rate_limited": "请求过多，请稍候。",
+    "not_found": "未找到。",
+    "timeout": "服务提供方响应超时。",
+    "upstream": "外部服务未正确响应。",
+    "invalid": "参数无效。"
+  },
+  "categories": {
+    "music": "音乐",
+    "movies": "电影",
+    "series": "剧集",
+    "books": "书籍",
+    "all": "全部"
+  },
+  "toast": {
+    "saved": "已保存到你的收藏",
+    "removed": "已从收藏中移除",
+    "signInToSave": "登录后即可保存",
+    "accountsOff": "此部署未配置账户功能",
+    "error": "保存失败，请重试。"
+  },
+  "count": {
+    "items": {
+      "one": "{count} 项",
+      "few": "{count} 项",
+      "many": "{count} 项",
+      "other": "{count} 项"
+    },
+    "results": {
+      "one": "{count} 个结果",
+      "few": "{count} 个结果",
+      "many": "{count} 个结果",
+      "other": "{count} 个结果"
+    }
+  },
+  "a11y": {
+    "openMenu": "打开菜单",
+    "menu": "菜单",
+    "expand": "展开菜单",
+    "collapse": "收起菜单",
+    "home": "MOOD 首页",
+    "account": "账户菜单",
+    "mainNav": "主导航",
+    "mobileNav": "移动导航"
+  }
+}

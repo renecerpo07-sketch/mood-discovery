@@ -10,7 +10,10 @@ const AI_KEY_STORAGE = "mood.ai.key";
  * Optional AI-written explanation. Only rendered when the user saved their own key in Ajustes
  * (the server may also have one configured). The rule-based explanation is always shown first.
  */
+import { useT } from "@/i18n/client";
+
 export function AiExplain({ seedRef, candidateRef }: { seedRef: string; candidateRef: string }) {
+  const t = useT();
   const key = useSyncExternalStore(
     (cb) => {
       window.addEventListener("storage", cb);
@@ -46,7 +49,7 @@ export function AiExplain({ seedRef, candidateRef }: { seedRef: string; candidat
   return (
     <div className="mt-1.5">
       <button type="button" onClick={run} disabled={loading} className="inline-flex items-center gap-1 text-[12px] text-soft underline-offset-4 hover:text-fg hover:underline disabled:opacity-60">
-        {loading ? <Loader2 className="size-3 animate-spin" /> : <WandSparkles className="size-3" />} Explicación ampliada con IA
+        {loading ? <Loader2 className="size-3 animate-spin" /> : <WandSparkles className="size-3" />} {t("player.ai")}
       </button>
       {error && <p className="text-[11px] text-destructive">{error}</p>}
     </div>

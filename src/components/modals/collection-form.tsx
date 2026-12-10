@@ -8,6 +8,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { collectionSchema } from "@/lib/validation/schemas";
 
+import { useT } from "@/i18n/client";
+
 export function CollectionFormDialog({
   open,
   onOpenChange,
@@ -21,6 +23,7 @@ export function CollectionFormDialog({
   title: string;
   onSubmit: (v: { name: string; description: string }) => Promise<void>;
 }) {
+  const t = useT();
   const [name, setName] = useState(initial?.name ?? "");
   const [description, setDescription] = useState(initial?.description ?? "");
   const [error, setError] = useState<string | null>(null);
@@ -40,7 +43,7 @@ export function CollectionFormDialog({
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     const parsed = collectionSchema.safeParse({ name, description });
-    if (!parsed.success) return setError(parsed.error.issues[0].message);
+    if (!parsed.success) return setError(t.has(parsed.error.issues[0].message) ? t(parsed.error.issues[0].message) : parsed.error.issues[0].message);
     setBusy(true);
     try {
       await onSubmit({ name: parsed.data.name, description: parsed.data.description ?? "" });
@@ -60,17 +63,17 @@ export function CollectionFormDialog({
             <DialogTitle className="font-heading text-lg">{title}</DialogTitle>
           </DialogHeader>
           <div className="space-y-2">
-            <Label htmlFor="col-name">Nombre</Label>
-            <Input id="col-name" value={name} onChange={(e) => setName(e.target.value)} maxLength={80} placeholder="Domingos lentos" autoFocus />
+            <Label htmlFor="col-name">{t("account.name")}</Label>
+            <Input id="col-name" value={name} onChange={(e) => setName(e.target.value)} maxLength={80} placeholder={t("modals.namePh")} autoFocus />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="col-desc">Descripción (opcional)</Label>
-            <Textarea id="col-desc" value={description} onChange={(e) => setDescription(e.target.value)} maxLength={400} rows={3} placeholder="Para qué es esta colección…" />
+            <Label htmlFor="col-desc">{t("modals.desc")}</Label>
+            <Textarea id="col-desc" value={description} onChange={(e) => setDescription(e.target.value)} maxLength={400} rows={3} placeholder={t("modals.descPh")} />
           </div>
           {error && <p className="text-xs text-destructive">{error}</p>}
           <DialogFooter>
-            <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>Cancelar</Button>
-            <Button type="submit" disabled={busy}>Guardar</Button>
+            <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>{t("common.actions.cancel")}</Button>
+            <Button type="submit" disabled={busy}>{t("common.actions.save")}</Button>
           </DialogFooter>
         </form>
       </DialogContent>
@@ -80,6 +83,7 @@ export function CollectionFormDialog({
 
 export function ConfirmDialog({ open, onOpenChange, title, text, confirm, onConfirm }: { open: boolean; onOpenChange: (o: boolean) => void; title: string; text: string; confirm: string; onConfirm: () => Promise<void> | void }) {
   const [busy, setBusy] = useState(false);
+  const t = useT();
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="bg-panel sm:max-w-sm">
@@ -88,7 +92,7 @@ export function ConfirmDialog({ open, onOpenChange, title, text, confirm, onConf
         </DialogHeader>
         <p className="text-sm text-soft">{text}</p>
         <DialogFooter>
-          <Button variant="ghost" onClick={() => onOpenChange(false)}>Cancelar</Button>
+          <Button variant="ghost" onClick={() => onOpenChange(false)}>{t("common.actions.cancel")}</Button>
           <Button
             variant="destructive"
             disabled={busy}

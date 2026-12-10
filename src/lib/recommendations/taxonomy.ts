@@ -24,6 +24,7 @@ export const THEME_LABEL: Record<Theme, string> = {
   dreamy: "atmósfera onírica", urban: "vida urbana",
 };
 
+/** Spanish theme names (kept for keyword matching; display text comes from the "themes" dictionary). */
 /** Accent-insensitive, lower-case normalization. */
 export function norm(s: string) {
   return s
@@ -171,8 +172,3 @@ export const THEME_TO_BOOK_SUBJECT: Partial<Record<Theme, string>> = {
   dark: "gothic", dreamy: "magical realism", urban: "city life",
 };
 
-export function joinThemes(themes: Theme[], max = 3) {
-  const labels = themes.slice(0, max).map((t) => THEME_LABEL[t]);
-  if (labels.length <= 1) return labels[0] ?? "";
-  return `${labels.slice(0, -1).join(", ")} y ${labels[labels.length - 1]}`;
-}

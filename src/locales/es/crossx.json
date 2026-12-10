@@ -1,0 +1,15 @@
+{
+  "title": "Una obra, cuatro caminos.",
+  "lead": "Elige algo que te guste y MOOD lo conecta con canciones, películas, series y libros que comparten su atmósfera y sus temas. Las conexiones salen de metadatos reales: géneros, temáticas, época e idioma.",
+  "music": "Canciones con una atmósfera parecida",
+  "artists": "Artistas que encajan",
+  "movies": "Películas con el mismo pulso",
+  "series": "Series con narrativas afines",
+  "books": "Libros con temáticas relacionadas",
+  "start": "Punto de partida",
+  "pick": "Elige una obra para empezar",
+  "pickText": "Puede ser una película, una serie, una canción o un libro.",
+  "threads": "Hilos detectados",
+  "fewMeta": "Este título tiene pocos metadatos temáticos; usamos tu perfil para tender puentes.",
+  "none": "No encontramos conexiones fiables en este catálogo."
+}

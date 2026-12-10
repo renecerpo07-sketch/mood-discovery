@@ -1,0 +1,20 @@
+{
+  "groups": {
+    "tracks": "曲",
+    "artists": "アーティスト",
+    "albums": "アルバム"
+  },
+  "aria": "アーティスト、曲、アルバム、映画、ドラマ、本、ジャンル、ムード、インスピレーションを検索",
+  "placeholder": "アーティスト、曲、映画、ドラマ、本、ジャンル、ムード…",
+  "clear": "検索をクリア",
+  "all": "すべて",
+  "recent": "最近の検索",
+  "clearRecent": "消去",
+  "byMood": "ムードで探す",
+  "tryGenre": "ジャンルやスタイルで試す",
+  "noResultsText": "別のカテゴリか、もっと広い言葉で試してください。",
+  "moodResult": "ムード：{name}",
+  "inspirationFor": "ビジュアル：「{q}」",
+  "seeAll": "「{q}」の全結果をフィルターと並べ替えで見る",
+  "dialogTitle": "MOOD を検索"
+}

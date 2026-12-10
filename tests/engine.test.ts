@@ -22,8 +22,8 @@ describe("taxonomy", () => {
     expect([...themesFrom(["Latin pop"])]).toContain("joy");
     expect([...themesFrom(["Melancholy"])]).toContain("melancholy");
   });
-  it("defines the ten moods", () => {
-    expect(MOODS).toHaveLength(10);
+  it("defines the fifteen moods", () => {
+    expect(MOODS).toHaveLength(15);
   });
 });
 

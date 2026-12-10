@@ -1,0 +1,18 @@
+{
+  "favAdded": "已加入收藏",
+  "favRemoved": "已从收藏移除",
+  "laterAdded": "已加入待办清单",
+  "laterRemoved": "已从待办移除",
+  "doneAdded": "已标记为完成",
+  "doneRemoved": "已取消完成标记",
+  "noAccounts": "用户账户不可用",
+  "loginHint": "创建账户或登录以保存你的宇宙。",
+  "lessLikeThis": "明白了：会减少此类推荐",
+  "profileUpdated": "你的档案已更新",
+  "rateError": "无法保存评价",
+  "created": "已创建合集“{name}”",
+  "createError": "无法创建合集",
+  "addedTo": "已添加到“{name}”",
+  "added": "已添加到合集",
+  "addError": "添加失败"
+}

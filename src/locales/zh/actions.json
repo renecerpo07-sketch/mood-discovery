@@ -1,0 +1,28 @@
+{
+  "unfavorite": "取消收藏",
+  "favorite": "加入收藏",
+  "notForMe": "不适合我",
+  "rate": "评价",
+  "inFavorites": "已收藏",
+  "favShort": "收藏",
+  "list": {
+    "music": {
+      "queue": "待听",
+      "queued": "已加入待听",
+      "markDone": "已听",
+      "done": "已听 ✓"
+    },
+    "movies": {
+      "queue": "待看",
+      "queued": "已加入待看",
+      "markDone": "已看",
+      "done": "已看 ✓"
+    },
+    "books": {
+      "queue": "待读",
+      "queued": "已加入待读",
+      "markDone": "已读",
+      "done": "已读 ✓"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "emptySource": "该来源没有返回与此心情相关的结果。",
+  "someFailed": "部分来源没有响应：",
+  "titles": {
+    "music": "聆听",
+    "movies": "今晚观看",
+    "series": "一集接一集",
+    "books": "慢慢阅读"
+  },
+  "emptyTitle": "选择你的心情",
+  "emptyText": "没有错误答案。你可以选择多个心情，并随时更改。",
+  "moods": "心情",
+  "title": "你今天感觉如何？",
+  "lead": "选择一个或多个心情，MOOD 会为你汇集相配的音乐、电影、剧集、书籍与摄影，并说明每项推荐与你感受的关联。",
+  "pickHint": "最多可组合 {max} 种心情。",
+  "youFeel": "你感到",
+  "removeMood": "移除 {mood}",
+  "visual": "查看此心情的视觉灵感",
+  "more": "换一批"
+}

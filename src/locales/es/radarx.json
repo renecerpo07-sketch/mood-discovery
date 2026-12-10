@@ -1,0 +1,57 @@
+{
+  "title": "Lo que se mueve ahora.",
+  "titleAccent": "mueve",
+  "sections": "Secciones del radar",
+  "tabs": {
+    "trending": {
+      "label": "Tendencias",
+      "lead": "Lo que más se ve, se escucha y se lee esta semana."
+    },
+    "gems": {
+      "label": "Joyas ocultas",
+      "lead": "Muy bien valoradas, lejos de lo más sonado: cine escondido, series infravaloradas, libros menos conocidos."
+    },
+    "new": {
+      "label": "Novedades",
+      "lead": "Estrenos y lanzamientos recientes, de aquí y de todo el mundo."
+    },
+    "editorial": {
+      "label": "Editorial",
+      "lead": "Colecciones con una idea detrás."
+    },
+    "for-you": {
+      "label": "Para ti",
+      "lead": "Ajustado a lo que guardas y valoras."
+    }
+  },
+  "filters": "Filtros del radar",
+  "f": {
+    "category": "Categoría",
+    "genre": "Género",
+    "mood": "Mood",
+    "decade": "Década",
+    "popularity": "Popularidad",
+    "year": "Lanzamiento"
+  },
+  "decade": "Años {decade}",
+  "pop": {
+    "popular": "Muy populares",
+    "niche": "Menos conocidos",
+    "top": "Mejor valorados"
+  },
+  "year": {
+    "this": "Este año",
+    "recent": "Últimos 3 años",
+    "classic": "Clásicos (25+ años)"
+  },
+  "clear": "Quitar filtros",
+  "none": "No hay resultados en esta sección ahora mismo.",
+  "noMatch": "Nada coincide con estos filtros",
+  "noMatchText": "Prueba a quitar alguno.",
+  "first": "N.º 1 del radar",
+  "editorial": "Colección editorial · 0{n}",
+  "preparing": "Esta colección se está preparando. Vuelve en un momento.",
+  "forYouUser": "Guarda o valora algunas cosas y esta sección se ajustará a ti.",
+  "forYouGuest": "Inicia sesión y guarda lo que te gusta para recibir sugerencias personales.",
+  "meanwhile": "Mientras tanto, esto es tendencia:"
+}

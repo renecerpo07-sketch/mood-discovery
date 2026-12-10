@@ -1,0 +1,8 @@
+{
+  "seed": {
+    "mood": "你的“{mood}”心情",
+    "taste": "你的品味",
+    "favorites": "你的收藏",
+    "combo": "你的“{combo}”组合"
+  }
+}

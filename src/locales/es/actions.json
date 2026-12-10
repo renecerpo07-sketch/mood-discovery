@@ -1,0 +1,28 @@
+{
+  "unfavorite": "Quitar de favoritos",
+  "favorite": "Añadir a favoritos",
+  "notForMe": "No es para mí",
+  "rate": "Valorar",
+  "inFavorites": "En favoritos",
+  "favShort": "Favorito",
+  "list": {
+    "music": {
+      "queue": "Por escuchar",
+      "queued": "En por escuchar",
+      "markDone": "Escuchado",
+      "done": "Escuchado ✓"
+    },
+    "movies": {
+      "queue": "Por ver",
+      "queued": "En por ver",
+      "markDone": "Visto",
+      "done": "Visto ✓"
+    },
+    "books": {
+      "queue": "Por leer",
+      "queued": "En por leer",
+      "markDone": "Leído",
+      "done": "Leído ✓"
+    }
+  }
+}

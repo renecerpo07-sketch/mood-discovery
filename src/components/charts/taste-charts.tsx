@@ -9,7 +9,12 @@ export interface Datum { label: string; value: number }
  * Single-series ranking (magnitude) → one hue, no legend; values are direct-labelled
  * and duplicated in a visually-hidden table for screen readers.
  */
-export function RankingBars({ title, data, empty = "Sin datos todavía", unit = "puntos" }: { title: string; data: Datum[]; empty?: string; unit?: string }) {
+import { useT } from "@/i18n/client";
+
+export function RankingBars({ title, data, empty, unit }: { title: string; data: Datum[]; empty?: string; unit?: string }) {
+  const t = useT();
+  empty ??= t("charts.noData");
+  unit ??= t("charts.points");
   const max = Math.max(1, ...data.map((d) => d.value));
   return (
     <figure className="rounded-2xl border border-line bg-panel p-5">
@@ -50,30 +55,31 @@ export function RankingBars({ title, data, empty = "Sin datos todavía", unit = 
 
 /** Decades distribution: one-hue column chart, recessive grid, hover tooltip. */
 export function DecadesChart({ data }: { data: Datum[] }) {
+  const t = useT();
   return (
     <figure className="rounded-2xl border border-line bg-panel p-5">
-      <figcaption className="mb-4 font-heading text-[15px] font-bold text-fg">Épocas que más te atraen</figcaption>
+      <figcaption className="mb-4 font-heading text-[15px] font-bold text-fg">{t("charts.decades")}</figcaption>
       {data.length === 0 ? (
-        <p className="text-sm text-subtle">Guarda o valora contenido para ver tus épocas.</p>
+        <p className="text-sm text-subtle">{t("charts.decadesEmpty")}</p>
       ) : (
         <>
           <div className="h-56" aria-hidden="true">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={data} margin={{ top: 8, right: 4, bottom: 0, left: -24 }} barCategoryGap={6}>
-                <CartesianGrid vertical={false} stroke="#20202A" />
-                <XAxis dataKey="label" tickLine={false} axisLine={{ stroke: "#30303D" }} tick={{ fill: "#A1A1B2", fontSize: 12 }} />
-                <YAxis tickLine={false} axisLine={false} tick={{ fill: "#7E7D90", fontSize: 11 }} allowDecimals={false} />
+                <CartesianGrid vertical={false} stroke="var(--mood-panel)" />
+                <XAxis dataKey="label" tickLine={false} axisLine={{ stroke: "var(--mood-line)" }} tick={{ fill: "var(--mood-soft)", fontSize: 12 }} />
+                <YAxis tickLine={false} axisLine={false} tick={{ fill: "var(--mood-subtle)", fontSize: 11 }} allowDecimals={false} />
                 <Tooltip
-                  cursor={{ fill: "rgba(167,139,250,0.12)" }}
-                  contentStyle={{ background: "#20202A", border: "1px solid #30303D", borderRadius: 10, fontSize: 12, color: "#F8F7FC" }}
-                  formatter={(v) => [Number(v).toFixed(1), "Afinidad"]}
+                  cursor={{ fill: "color-mix(in srgb, var(--tone) 12%, transparent)" }}
+                  contentStyle={{ background: "var(--mood-surface)", border: "1px solid var(--mood-line)", borderRadius: 10, fontSize: 12, color: "var(--mood-fg)" }}
+                  formatter={(v) => [Number(v).toFixed(1), t("charts.affinity")]}
                 />
-                <Bar dataKey="value" fill="#A78BFA" radius={[4, 4, 0, 0]} maxBarSize={36} />
+                <Bar dataKey="value" fill="var(--tone)" radius={[4, 4, 0, 0]} maxBarSize={36} />
               </BarChart>
             </ResponsiveContainer>
           </div>
           <table className="sr-only">
-            <caption>Afinidad por década</caption>
+            <caption>{t("charts.byDecade")}</caption>
             <tbody>
               {data.map((d) => (
                 <tr key={d.label}><th scope="row">{d.label}</th><td>{d.value.toFixed(1)}</td></tr>

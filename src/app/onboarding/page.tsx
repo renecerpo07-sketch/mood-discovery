@@ -1,7 +1,7 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/i18n/server";
 import { Onboarding } from "./onboarding";
 
-export const metadata: Metadata = { title: "Bienvenida" };
+export const generateMetadata = () => pageMeta("pages.welcome");
 
 export default function Page() {
   return <Onboarding />;

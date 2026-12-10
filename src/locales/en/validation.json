@@ -1,0 +1,15 @@
+{
+  "ref": "Invalid content reference",
+  "query": "Type something to search",
+  "nameRequired": "Give it a name",
+  "max80": "80 characters max",
+  "max400": "400 characters max",
+  "username": "3–24 characters: letters, numbers, dot or underscore",
+  "displayName": "Enter a name",
+  "min8": "At least 8 characters",
+  "letter": "Include at least one letter",
+  "number": "Include at least one number",
+  "mismatch": "Passwords don't match",
+  "email": "Invalid email",
+  "fullName": "Enter your full name"
+}

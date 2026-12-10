@@ -1,0 +1,15 @@
+{
+  "ref": "Referencia de contenido no válida",
+  "query": "Escribe algo para buscar",
+  "nameRequired": "Ponle un nombre",
+  "max80": "Máximo 80 caracteres",
+  "max400": "Máximo 400 caracteres",
+  "username": "3–24 caracteres: letras, números, punto o guion bajo",
+  "displayName": "Escribe un nombre",
+  "min8": "Mínimo 8 caracteres",
+  "letter": "Incluye al menos una letra",
+  "number": "Incluye al menos un número",
+  "mismatch": "Las contraseñas no coinciden",
+  "email": "Correo no válido",
+  "fullName": "Escribe tu nombre completo"
+}

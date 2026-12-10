@@ -1,0 +1,118 @@
+{
+  "music": {
+    "title": "Music for every mood",
+    "lead": "Song collections by emotion, with official 30-second previews and links to hear them in full wherever you like.",
+    "mineEyebrow": "Your music",
+    "mine": "Songs you saved",
+    "signedOut": "Sign in to see your saved songs.",
+    "emptyMine": "You haven't saved any songs yet. Tap the heart on any track.",
+    "moodEyebrow": "Mood Playlist",
+    "moodTitle": "For feeling {mood}",
+    "previewNote": "Previews last 30 seconds (Deezer). MOOD does not play full tracks.",
+    "pathsEyebrow": "Genres",
+    "paths": "Keep exploring",
+    "path": {
+      "lofi": {
+        "name": "Lo-fi to focus",
+        "line": "Soft beats and vinyl dust."
+      },
+      "jazz": {
+        "name": "Midnight jazz",
+        "line": "Saxophones, double bass and low lights."
+      },
+      "synth": {
+        "name": "Synthwave",
+        "line": "Neon, highways and eighties nostalgia."
+      },
+      "classical": {
+        "name": "Classical to think",
+        "line": "Piano, strings and silence."
+      },
+      "latin": {
+        "name": "Bossa nova",
+        "line": "Afternoon sun and Brazilian guitars."
+      },
+      "indie": {
+        "name": "Indie folk",
+        "line": "Close voices and acoustic guitars."
+      }
+    }
+  },
+  "movies": {
+    "title": "Your cinema room",
+    "lead": "Your watchlist, films picked by mood, and paths through directors and film movements.",
+    "mineEyebrow": "Watchlist",
+    "mine": "Waiting to be watched",
+    "signedOut": "Sign in to save films and series to your list.",
+    "emptyMine": "Your list is empty. Use “Watch later” on any film or series.",
+    "moodEyebrow": "Tonight's session",
+    "moodTitle": "Films for a {mood} mood",
+    "series": "And if you'd rather watch a series",
+    "pathsEyebrow": "Directors and movements",
+    "paths": "Journeys through film history",
+    "path": {
+      "noir": {
+        "name": "Film noir",
+        "line": "Shadows, crime and cities at night."
+      },
+      "nouvelle": {
+        "name": "French New Wave",
+        "line": "Jean-Luc Godard and the freedom to shoot."
+      },
+      "kurosawa": {
+        "name": "Akira Kurosawa",
+        "line": "Samurai, rain and human epics."
+      },
+      "almodovar": {
+        "name": "Pedro Almodóvar",
+        "line": "Melodrama, colour and desire."
+      },
+      "wongkarwai": {
+        "name": "Wong Kar-wai",
+        "line": "Neon, nostalgia and loves that never were."
+      },
+      "ghibli": {
+        "name": "Hayao Miyazaki",
+        "line": "Animation, wind and living worlds."
+      }
+    }
+  },
+  "books": {
+    "title": "Your bookshelf",
+    "lead": "Your reading list, books for your mood and themed shelves to keep discovering.",
+    "mineEyebrow": "Reading list",
+    "mine": "To read",
+    "signedOut": "Sign in to keep your reading list.",
+    "emptyMine": "No books waiting yet. Use “Read later” on any book.",
+    "moodEyebrow": "Reading for your mood",
+    "moodTitle": "Books for a {mood} mood",
+    "pathsEyebrow": "Shelves",
+    "paths": "Themed shelves",
+    "path": {
+      "classics": {
+        "name": "Classics",
+        "line": "Books still talking to us."
+      },
+      "poetry": {
+        "name": "Poetry",
+        "line": "Few words, a lot of weight."
+      },
+      "scifi": {
+        "name": "Science fiction",
+        "line": "Possible and impossible futures."
+      },
+      "philosophy": {
+        "name": "Philosophy",
+        "line": "Questions that never expire."
+      },
+      "latam": {
+        "name": "Latin American literature",
+        "line": "Magical realism and southern voices."
+      },
+      "japan": {
+        "name": "Japanese literature",
+        "line": "Silences, seasons and melancholy."
+      }
+    }
+  }
+}

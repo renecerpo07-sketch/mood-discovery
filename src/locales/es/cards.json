@@ -1,0 +1,19 @@
+{
+  "similarity": "Puntuación de similitud",
+  "artist": "Artista",
+  "direction": "Dirección / creación",
+  "noDescription": "Sin descripción disponible en la fuente.",
+  "fullPage": "Ver ficha completa",
+  "trailer": "Tráiler en YouTube",
+  "related": "Relacionados",
+  "noMatches": "Sin coincidencias suficientes",
+  "noMatchesText": "Los catálogos no devolvieron contenido comparable. Prueba con otro título.",
+  "engine": "Motor de similitud MOOD",
+  "tryThese": {
+    "music": "Si te gusta, prueba estas canciones y artistas",
+    "movies": "Si te gusta, prueba estas películas",
+    "series": "Si te gusta, prueba estas series",
+    "books": "Si te gusta, prueba estos libros"
+  },
+  "engineText": "Calculado comparando géneros, temáticas, palabras clave, creadores, época e idioma, ajustado a tus valoraciones. Cada resultado explica por qué aparece."
+}

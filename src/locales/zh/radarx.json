@@ -1,0 +1,57 @@
+{
+  "title": "此刻正在流行的。",
+  "titleAccent": "流行",
+  "sections": "雷达分区",
+  "tabs": {
+    "trending": {
+      "label": "热门",
+      "lead": "本周最多人观看、收听和阅读的内容。"
+    },
+    "gems": {
+      "label": "遗珠",
+      "lead": "评分很高却远离喧嚣：冷门电影、被低估的剧集、鲜为人知的书。"
+    },
+    "new": {
+      "label": "新作",
+      "lead": "来自世界各地的最新首映与发行。"
+    },
+    "editorial": {
+      "label": "编辑精选",
+      "lead": "背后有想法的合集。"
+    },
+    "for-you": {
+      "label": "为你推荐",
+      "lead": "根据你保存和评价的内容调整。"
+    }
+  },
+  "filters": "雷达筛选",
+  "f": {
+    "category": "类别",
+    "genre": "类型",
+    "mood": "心情",
+    "decade": "年代",
+    "popularity": "热度",
+    "year": "发行时间"
+  },
+  "decade": "{decade} 年代",
+  "pop": {
+    "popular": "非常热门",
+    "niche": "小众",
+    "top": "高分"
+  },
+  "year": {
+    "this": "今年",
+    "recent": "近 3 年",
+    "classic": "经典（25 年以上）"
+  },
+  "clear": "清除筛选",
+  "none": "此分区暂时没有结果。",
+  "noMatch": "没有符合筛选条件的内容",
+  "noMatchText": "试着移除一些条件。",
+  "first": "雷达第 1 名",
+  "editorial": "编辑合集 · 0{n}",
+  "preparing": "合集正在准备中，请稍后再来。",
+  "forYouUser": "保存或评价一些内容，此区域就会为你调整。",
+  "forYouGuest": "登录并保存喜欢的内容，即可获得个性化推荐。",
+  "meanwhile": "同时，看看热门内容："
+}

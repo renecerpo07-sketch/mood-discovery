@@ -5,12 +5,14 @@ import { Loader2, Search, X } from "lucide-react";
 import { Cover } from "@/components/layout/primitives";
 import { api } from "@/hooks/use-api";
 import { cn } from "@/lib/utils";
-import { CATEGORY_LABEL, type Category, type ContentItem, type Page } from "@/types/content";
+import type { Category, ContentItem, Page } from "@/types/content";
+import { useT } from "@/i18n/client";
 
 const CATS: Category[] = ["movies", "series", "music", "books"];
 
 /** Search-as-you-type picker over any of the four catalogs. */
 export function ItemPicker({ value, onChange, label, placeholder }: { value: ContentItem | null; onChange: (item: ContentItem | null) => void; label: string; placeholder?: string }) {
+  const t = useT();
   const [category, setCategory] = useState<Category>("movies");
   const [q, setQ] = useState("");
   const [results, setResults] = useState<ContentItem[]>([]);
@@ -51,7 +53,7 @@ export function ItemPicker({ value, onChange, label, placeholder }: { value: Con
       <div className="flex items-center gap-4 rounded-2xl border border-line bg-panel p-3">
         <Cover src={value.image} alt={value.title} category={value.category} className={cn("w-14 shrink-0", value.category === "music" ? "aspect-square" : "aspect-[2/3]")} rounded="rounded-lg" />
         <div className="min-w-0 flex-1">
-          <p className="eyebrow !text-[10px]">{label} · {CATEGORY_LABEL[value.category]}</p>
+          <p className="eyebrow !text-[10px]">{label} · {t(`common.categories.${value.category}`)}</p>
           <p className="line-clamp-1 font-heading font-bold text-fg">{value.title}</p>
           <p className="line-clamp-1 text-xs text-soft">{[value.subtitle, value.year].filter(Boolean).join(" · ")}</p>
         </div>
@@ -68,7 +70,7 @@ export function ItemPicker({ value, onChange, label, placeholder }: { value: Con
       <div className="mb-2 flex flex-wrap gap-1.5">
         {CATS.map((c) => (
           <button key={c} type="button" onClick={() => setCategory(c)} aria-pressed={category === c} className={cn("rounded-full px-3 py-1 text-xs transition-colors", category === c ? "bg-fg text-canvas" : "bg-line/50 text-soft hover:text-fg")}>
-            {CATEGORY_LABEL[c]}
+            {t(`common.categories.${c}`)}
           </button>
         ))}
       </div>
@@ -78,7 +80,7 @@ export function ItemPicker({ value, onChange, label, placeholder }: { value: Con
           value={q}
           onChange={(e) => setQ(e.target.value)}
           onFocus={() => visible.length > 0 && setOpen(true)}
-          placeholder={placeholder ?? `Busca en ${CATEGORY_LABEL[category].toLowerCase()}…`}
+          placeholder={placeholder ?? t("picker.searchIn", { cat: t(`common.categories.${category}`) })}
           aria-label={label}
           maxLength={200}
           className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-subtle"
@@ -110,7 +112,7 @@ export function ItemPicker({ value, onChange, label, placeholder }: { value: Con
           ))}
         </ul>
       )}
-      {open && !loading && q.trim().length >= 2 && results.length === 0 && !error && <p className="mt-2 text-xs text-subtle">Sin resultados.</p>}
+      {open && !loading && q.trim().length >= 2 && results.length === 0 && !error && <p className="mt-2 text-xs text-subtle">{t("finder.noResults")}</p>}
     </div>
   );
 }

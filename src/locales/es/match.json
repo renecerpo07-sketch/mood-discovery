@@ -1,0 +1,26 @@
+{
+  "blended": "mezclado con «{mood}»",
+  "exp": {
+    "comfort": "Reconfortante",
+    "intense": "Intensa",
+    "thoughtful": "Que me haga pensar",
+    "escape": "Evasión",
+    "inspiring": "Inspiradora"
+  },
+  "s1": "Tu ánimo",
+  "energy": "Nivel de energía",
+  "experience": "Experiencia",
+  "genres": "Géneros (de los resultados)",
+  "e1": "Muy baja",
+  "e2": "Baja",
+  "e3": "Media",
+  "e4": "Alta",
+  "e5": "Al máximo",
+  "count": {
+    "one": "{count} coincidencia para tu combinación",
+    "few": "{count} coincidencias para tu combinación",
+    "many": "{count} coincidencias para tu combinación",
+    "other": "{count} coincidencias para tu combinación"
+  },
+  "empty": "Ninguna obra encaja con todos los filtros. Quita algún género o cambia la experiencia."
+}

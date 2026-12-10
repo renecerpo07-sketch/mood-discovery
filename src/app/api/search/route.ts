@@ -1,8 +1,9 @@
+import { localized } from "@/lib/i18n-request";
 import { fail, ok, params } from "@/lib/api/respond";
 import { searchAll, searchCategory } from "@/lib/services/catalog";
 import { searchQuerySchema } from "@/lib/validation/schemas";
 
-export async function GET(req: Request) {
+async function handleGET(req: Request) {
   try {
     const p = searchQuerySchema.parse(params(req));
     if (p.category === "all") return ok(await searchAll(p.q), 300);
@@ -11,3 +12,5 @@ export async function GET(req: Request) {
     return fail(err);
   }
 }
+
+export const GET = localized(handleGET);

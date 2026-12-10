@@ -1,0 +1,46 @@
+{
+  "counts": "{favorites} 个收藏 · {collections} 个合集",
+  "edit": "编辑资料",
+  "stats": {
+    "favorites": "收藏",
+    "love": "超爱",
+    "like": "喜欢",
+    "dislike": "已排除"
+  },
+  "emptyTitle": "你的档案还是空白",
+  "emptyText": "完成引导或开始评价内容，即可在这里看到你的品味。",
+  "create": "创建我的档案",
+  "atmospheres": "氛围",
+  "moves": "打动你的事物",
+  "themes": "喜爱的主题",
+  "genres": "类型",
+  "genresTitle": "各类别中你喜欢的类型",
+  "g": {
+    "music": "音乐流派",
+    "movies": "电影类型",
+    "series": "剧集类型",
+    "books": "文学偏好"
+  },
+  "creators": "创作者",
+  "creatorsTitle": "反复出现的名字",
+  "c": {
+    "music": "艺人",
+    "movies": "导演",
+    "series": "剧集主创",
+    "books": "作者"
+  },
+  "moodsEyebrow": "心情",
+  "moodsTitle": "你最常探索的心情",
+  "moodTimes": {
+    "one": "{count} 次",
+    "few": "{count} 次",
+    "many": "{count} 次",
+    "other": "{count} 次"
+  },
+  "moodsEmpty": "你还没有探索过心情。",
+  "visualEyebrow": "美学",
+  "visualTitle": "你的视觉世界",
+  "visualEmpty": "保存图片或选择你的美学，打造你的视觉世界。",
+  "favorites": "收藏的内容",
+  "history": "发现历史"
+}

@@ -1,0 +1,20 @@
+{
+  "emptySource": "This source returned nothing for this mood.",
+  "someFailed": "Some sources did not respond:",
+  "titles": {
+    "music": "To listen to",
+    "movies": "To watch tonight",
+    "series": "To stay for a few episodes",
+    "books": "To read slowly"
+  },
+  "emptyTitle": "Choose how you feel",
+  "emptyText": "There are no wrong answers. You can pick several moods and change them anytime.",
+  "moods": "Moods",
+  "title": "How do you feel today?",
+  "lead": "Pick one or more moods and MOOD gathers music, films, series, books and photography to match. Every pick explains how it connects to what you feel.",
+  "pickHint": "You can combine up to {max} moods.",
+  "youFeel": "You feel",
+  "removeMood": "Remove {mood}",
+  "visual": "See visual inspiration for this mood",
+  "more": "More options"
+}

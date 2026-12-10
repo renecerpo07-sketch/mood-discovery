@@ -1,0 +1,20 @@
+{
+  "title": "Tu Daily Mood",
+  "todayFeels": "Hoy se siente",
+  "intro": "Hoy MOOD ha elegido el ánimo «{mood}»: {line} Cuatro piezas para acompañarte.",
+  "introNamed": "{name}, hoy MOOD ha elegido el ánimo «{mood}»: {line} Cuatro piezas para acompañarte.",
+  "introPlain": "Hoy, cuatro piezas elegidas para acompañar tu día.",
+  "introPlainNamed": "{name}, hoy, cuatro piezas elegidas para acompañar tu día.",
+  "change": "Cambiar el ánimo de hoy",
+  "reset": "El del día",
+  "view": "Ver {title}",
+  "empty": "Hoy no encontramos nada nuevo aquí para este ánimo. Prueba con otro.",
+  "slot": {
+    "music": "Una canción para escuchar",
+    "movies": "Una película para esta noche",
+    "series": "Una serie para empezar",
+    "books": "Un libro para leer"
+  },
+  "phraseLabel": "Frase del día",
+  "visual": "Referencia visual"
+}

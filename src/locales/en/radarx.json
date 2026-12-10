@@ -1,0 +1,57 @@
+{
+  "title": "What's moving right now.",
+  "titleAccent": "moving",
+  "sections": "Radar sections",
+  "tabs": {
+    "trending": {
+      "label": "Trending",
+      "lead": "What's most watched, heard and read this week."
+    },
+    "gems": {
+      "label": "Hidden gems",
+      "lead": "Highly rated, far from the hype: hidden films, underrated series, lesser-known books."
+    },
+    "new": {
+      "label": "New",
+      "lead": "Recent premieres and releases, from here and around the world."
+    },
+    "editorial": {
+      "label": "Editorial",
+      "lead": "Collections with an idea behind them."
+    },
+    "for-you": {
+      "label": "For you",
+      "lead": "Tuned to what you save and rate."
+    }
+  },
+  "filters": "Radar filters",
+  "f": {
+    "category": "Category",
+    "genre": "Genre",
+    "mood": "Mood",
+    "decade": "Decade",
+    "popularity": "Popularity",
+    "year": "Release"
+  },
+  "decade": "{decade}s",
+  "pop": {
+    "popular": "Very popular",
+    "niche": "Lesser known",
+    "top": "Top rated"
+  },
+  "year": {
+    "this": "This year",
+    "recent": "Last 3 years",
+    "classic": "Classics (25+ years)"
+  },
+  "clear": "Clear filters",
+  "none": "No results in this section right now.",
+  "noMatch": "Nothing matches these filters",
+  "noMatchText": "Try removing one.",
+  "first": "Radar No. 1",
+  "editorial": "Editorial collection · 0{n}",
+  "preparing": "This collection is being prepared. Come back in a moment.",
+  "forYouUser": "Save or rate a few things and this section will adapt to you.",
+  "forYouGuest": "Sign in and save what you like to get personal suggestions.",
+  "meanwhile": "Meanwhile, here's what's trending:"
+}

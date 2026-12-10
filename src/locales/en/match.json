@@ -1,0 +1,26 @@
+{
+  "blended": "blended with “{mood}”",
+  "exp": {
+    "comfort": "Comforting",
+    "intense": "Intense",
+    "thoughtful": "Thought-provoking",
+    "escape": "Escapism",
+    "inspiring": "Inspiring"
+  },
+  "s1": "Your mood",
+  "energy": "Energy level",
+  "experience": "Experience",
+  "genres": "Genres (from the results)",
+  "e1": "Very low",
+  "e2": "Low",
+  "e3": "Medium",
+  "e4": "High",
+  "e5": "Maximum",
+  "count": {
+    "one": "{count} match for your combination",
+    "few": "{count} matches for your combination",
+    "many": "{count} matches for your combination",
+    "other": "{count} matches for your combination"
+  },
+  "empty": "Nothing fits every filter. Remove a genre or change the experience."
+}

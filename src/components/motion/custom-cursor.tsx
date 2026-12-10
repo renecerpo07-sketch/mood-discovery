@@ -69,10 +69,10 @@ export function CustomCursor() {
   if (!enabled) return null;
 
   const ring = {
-    default: { size: 34, bg: "rgba(167,139,250,0)", border: "rgba(248,247,252,0.45)" },
-    link: { size: 48, bg: "rgba(167,139,250,0.10)", border: "rgba(196,181,253,0.9)" },
-    button: { size: 56, bg: "rgba(167,139,250,0.14)", border: "rgba(240,171,252,0.9)" },
-    card: { size: label ? 104 : 80, bg: "rgba(16,16,20,0.55)", border: "rgba(196,181,253,0.85)" },
+    default: { size: 34, bg: "rgba(0,0,0,0)", border: "color-mix(in srgb, var(--mood-fg) 45%, transparent)" },
+    link: { size: 48, bg: "color-mix(in srgb, var(--tone) 10%, transparent)", border: "var(--tone)" },
+    button: { size: 56, bg: "color-mix(in srgb, var(--tone) 14%, transparent)", border: "var(--tone-2)" },
+    card: { size: label ? 104 : 80, bg: "color-mix(in srgb, var(--mood-canvas) 60%, transparent)", border: "var(--tone)" },
     text: { size: 4, bg: "rgba(0,0,0,0)", border: "rgba(0,0,0,0)" },
     hidden: { size: 0, bg: "rgba(0,0,0,0)", border: "rgba(0,0,0,0)" },
   }[mode];

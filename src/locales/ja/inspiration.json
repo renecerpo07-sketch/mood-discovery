@@ -1,0 +1,108 @@
+{
+  "title": "あなたの気分に寄り添う写真",
+  "lead": "Pexels と Openverse の実写写真を、気分・色・美学・テーマで探せます。すべての写真に作者と出典へのリンクがあります。",
+  "searchLabel": "画像を検索",
+  "searchPlaceholder": "街に降る雨、黄金色の光、古い図書館…",
+  "curated": "厳選コレクション",
+  "filters": "フィルター",
+  "byMood": "ムード",
+  "aesthetic": "美学",
+  "color": "色",
+  "videos": "動画",
+  "results": "結果",
+  "sourcePexels": "写真提供：Pexels",
+  "sourceOpenverse": "Openverse 経由のクリエイティブ・コモンズ写真",
+  "cosmos": "Cosmos で探す",
+  "emptyTitle": "この組み合わせの画像はありません",
+  "emptyText": "フィルターを外すか、別の言葉で試してください。",
+  "save": "画像を保存",
+  "unsave": "保存から削除",
+  "original": "出典で元の写真を見る",
+  "photoBy": "撮影：{name}",
+  "videoBy": "動画：{name}",
+  "unknownAuthor": "作者不明",
+  "notePexels": "写真は Pexels 提供。MOOD はこれらの画像をジャケット、ポスター、アーティスト写真として使用しません。",
+  "noteOpenverse": "画像は Openverse 経由のクリエイティブ・コモンズ。各作者のライセンスを守ってください。Pexels を使うにはサーバーで PEXELS_API_KEY を設定します。",
+  "orientation": {
+    "landscape": "横長",
+    "portrait": "縦長",
+    "square": "正方形"
+  },
+  "saved": "保存した画像",
+  "homeTitle": "ビジュアルインスピレーション",
+  "moodPhotos": "ムードの写真",
+  "aesthetics": {
+    "film": "フィルム写真",
+    "minimal": "ミニマル",
+    "moody": "ムーディー",
+    "pastel": "パステル",
+    "neon": "ネオン",
+    "nature": "自然",
+    "portrait": "ポートレート",
+    "architecture": "建築"
+  },
+  "colors": {
+    "red": "赤",
+    "orange": "オレンジ",
+    "yellow": "黄",
+    "green": "緑",
+    "turquoise": "ターコイズ",
+    "blue": "青",
+    "violet": "紫",
+    "pink": "ピンク",
+    "brown": "茶色",
+    "black": "黒",
+    "gray": "グレー",
+    "white": "白"
+  },
+  "collections": {
+    "cinematic-nights": {
+      "name": "シネマティックな夜",
+      "line": "街の灯りと映画のような構図。"
+    },
+    "nostalgic-memories": {
+      "name": "ノスタルジックな記憶",
+      "line": "フィルムの粒子と過ぎ去った午後。"
+    },
+    "minimalist-spaces": {
+      "name": "ミニマルな空間",
+      "line": "静けさ、すっきりした線、余白。"
+    },
+    "dreamy-landscapes": {
+      "name": "夢のような風景",
+      "line": "霧、パステル、やわらかな地平線。"
+    },
+    "urban-solitude": {
+      "name": "都会の孤独",
+      "line": "人のいない通りとひとつの人影。"
+    },
+    "romantic-atmosphere": {
+      "name": "ロマンチックな雰囲気",
+      "line": "温かい光、キャンドル、ぬくもり。"
+    },
+    "vintage-aesthetics": {
+      "name": "ヴィンテージの美学",
+      "line": "物語のある物と色あせた色彩。"
+    },
+    "warm-afternoons": {
+      "name": "あたたかな午後",
+      "line": "急がない、ゴールデンアワー。"
+    },
+    "dark-academia": {
+      "name": "ダークアカデミア",
+      "line": "古い図書館、木、ろうそくの灯り。"
+    },
+    "summer-nostalgia": {
+      "name": "夏のノスタルジー",
+      "line": "潮風、太陽、休暇の匂いがする写真。"
+    },
+    "rainy-days": {
+      "name": "雨の日",
+      "line": "濡れた窓と映り込む街。"
+    },
+    "abstract-photography": {
+      "name": "抽象写真",
+      "line": "光、質感、名前のない形。"
+    }
+  }
+}

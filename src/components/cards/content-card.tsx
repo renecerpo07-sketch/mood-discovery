@@ -12,8 +12,8 @@ import { EASE_OUT } from "@/components/motion/variants";
 import { CATEGORY_ICON } from "@/components/layout/primitives";
 import { useLibrary } from "@/components/providers/library-provider";
 import { cn } from "@/lib/utils";
-import { KIND_LABEL } from "@/lib/links";
-import { CATEGORY_LABEL, itemHref, TIER_LABEL, type ContentItem, type Recommendation } from "@/types/content";
+import { itemHref, type ContentItem, type Recommendation } from "@/types/content";
+import { useT } from "@/i18n/client";
 
 export function aspectFor(item: Pick<ContentItem, "category">) {
   return item.category === "music" ? "aspect-square" : "aspect-[2/3]";
@@ -51,7 +51,7 @@ function CoverArt({ item, priority }: { item: ContentItem; priority?: boolean })
         </>
       )}
       {item.kind === "track" && (
-        <span aria-hidden className="absolute inset-y-[6%] right-0 aspect-square rounded-full bg-[radial-gradient(circle,#2a2a35_0_14%,#101014_15%_17%,#18181f_18%_100%)] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)] transition-transform duration-700 ease-out group-hover:translate-x-[22%] group-hover:rotate-[160deg]">
+        <span aria-hidden className="absolute inset-y-[6%] right-0 aspect-square rounded-full bg-[radial-gradient(circle,#2a2a35_0_14%,#111113_15%_17%,#19191d_18%_100%)] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)] transition-transform duration-700 ease-out group-hover:translate-x-[22%] group-hover:rotate-[160deg]">
           <span className="absolute inset-[38%] rounded-full bg-mood-gradient opacity-80" />
         </span>
       )}
@@ -59,7 +59,7 @@ function CoverArt({ item, priority }: { item: ContentItem; priority?: boolean })
         className={cn(
           "absolute inset-0 overflow-hidden bg-panel ring-1 ring-white/[0.06]",
           round ? "rounded-full" : "rounded-2xl",
-          round && "transition-shadow duration-500 group-hover:shadow-[0_0_0_2px_#101014,0_0_0_4px_#a78bfa]",
+          round && "transition-shadow duration-500 group-hover:shadow-[0_0_0_2px_var(--mood-canvas),0_0_0_4px_var(--tone)]",
         )}
       >
         {item.image ? (
@@ -72,7 +72,7 @@ function CoverArt({ item, priority }: { item: ContentItem; priority?: boolean })
             className="absolute inset-0 size-full scale-[1.02] object-cover transition-[transform,filter] duration-[900ms] ease-out group-hover:scale-[1.1] group-hover:saturate-[1.15]"
           />
         ) : (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-[linear-gradient(160deg,#20202a,#181820)] p-3 text-center">
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-[linear-gradient(160deg,var(--mood-panel),var(--mood-surface))] p-3 text-center">
             <Icon className="size-6 text-lavender/70" strokeWidth={1.3} />
             <span className="line-clamp-3 font-heading text-xs font-semibold text-soft">{item.title}</span>
           </div>
@@ -80,7 +80,7 @@ function CoverArt({ item, priority }: { item: ContentItem; priority?: boolean })
         {item.kind === "book" && (
           <>
             <span aria-hidden className="absolute inset-y-0 left-0 w-[7%] bg-gradient-to-r from-black/55 via-black/20 to-transparent" />
-            <span aria-hidden className="absolute inset-y-0 left-[7%] w-px bg-white/15" />
+            <span aria-hidden className="absolute inset-y-0 left-[7%] w-px bg-veil-10" />
           </>
         )}
         {!round && <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/0 to-black/0 opacity-60 transition-opacity duration-500 group-hover:opacity-90" />}
@@ -109,6 +109,7 @@ export function ContentCard({
   priority?: boolean;
 }) {
   const reduce = useReducedMotion();
+  const t = useT();
   const { favorites, watchlist, completed } = useLibrary();
   const saved = favorites.has(item.ref);
   const done = completed.has(item.ref);
@@ -130,7 +131,7 @@ export function ContentCard({
         onClick={handle}
         data-cursor="card"
         data-cursor-label={CURSOR_LABEL[item.kind]}
-        aria-label={`${item.title}${item.subtitle ? `, ${item.subtitle}` : ""} — ${KIND_LABEL[item.kind]}`}
+        aria-label={`${item.title}${item.subtitle ? `, ${item.subtitle}` : ""} — ${t(`kinds.${item.kind}`)}`}
         className={cn(
           "block rounded-2xl outline-none transition active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-violet focus-visible:ring-offset-4 focus-visible:ring-offset-canvas",
           round && "rounded-full",
@@ -153,12 +154,12 @@ export function ContentCard({
             )}
             <span className="flex gap-1">
               {done && (
-                <span className="flex size-6 items-center justify-center rounded-full bg-emerald-400/90 text-canvas" title="Completado">
+                <span className="flex size-6 items-center justify-center rounded-full bg-emerald-400/90 text-on-tone" title={t("collection.tabs.completed")}>
                   <Check className="size-3.5" />
                 </span>
               )}
               {saved && (
-                <span className="flex size-6 items-center justify-center rounded-full bg-mood-gradient text-canvas" title="En favoritos">
+                <span className="flex size-6 items-center justify-center rounded-full bg-mood-gradient text-on-tone" title={t("actions.inFavorites")}>
                   <Heart className="size-3 fill-canvas" />
                 </span>
               )}
@@ -167,9 +168,9 @@ export function ContentCard({
         </TiltCard>
         <div className={cn("mt-3.5 space-y-1 pr-9", round && "pr-0 text-center")}>
           <p className="eyebrow !text-[10px]">
-            {showCategory ? CATEGORY_LABEL[item.category] : KIND_LABEL[item.kind]}
+            {showCategory ? t(`common.categories.${item.category}`) : t(`kinds.${item.kind}`)}
             {item.year ? ` · ${item.year}` : ""}
-            {queued && <span className="text-lavender"> · {item.category === "books" ? "Por leer" : item.category === "music" ? "Por escuchar" : "Por ver"}</span>}
+            {queued && <span className="text-lavender"> · {t(`actions.list.${item.category === "series" ? "movies" : item.category}.queue`)}</span>}
           </p>
           <h3 className="line-clamp-2 font-heading text-[15px] font-bold leading-snug text-fg transition-colors group-hover:text-lavender">{item.title}</h3>
           {item.subtitle && <p className="line-clamp-1 text-[13px] text-soft">{item.subtitle}</p>}
@@ -194,18 +195,20 @@ export function CardSkeleton({ category = "movies" }: { category?: ContentItem["
 }
 
 const TIER_STYLE: Record<Recommendation["tier"], string> = {
-  "very-close": "bg-mood-gradient text-canvas",
+  "very-close": "bg-mood-gradient text-on-tone",
   similar: "bg-violet/20 text-lavender ring-1 ring-violet/40",
   related: "bg-panel text-soft ring-1 ring-line",
   unexpected: "border border-dashed border-pink/60 text-pink",
 };
 
 export function TierBadge({ tier, className }: { tier: Recommendation["tier"]; className?: string }) {
-  return <span className={cn("inline-flex h-6 items-center rounded-full px-2.5 text-[11px] font-semibold tracking-wide", TIER_STYLE[tier], className)}>{TIER_LABEL[tier]}</span>;
+  const t = useT();
+  return <span className={cn("inline-flex h-6 items-center rounded-full px-2.5 text-[11px] font-semibold tracking-wide", TIER_STYLE[tier], className)}>{t(`tiers.${tier}`)}</span>;
 }
 
 export function RecommendationCard({ rec, index = 0, onOpen, seedRef }: { rec: Recommendation; index?: number; onOpen?: (rec: Recommendation) => void; seedRef?: string }) {
   const { item } = rec;
+  const t = useT();
   const handle = useOpenHandler(item, () => onOpen?.(rec));
   return (
     <motion.article
@@ -226,10 +229,10 @@ export function RecommendationCard({ rec, index = 0, onOpen, seedRef }: { rec: R
       <div className="relative flex min-w-0 flex-1 flex-col">
         <div className="flex items-start justify-between gap-2">
           <TierBadge tier={rec.tier} />
-          <span className="text-[11px] tabular-nums text-subtle" title="Puntuación de similitud">{Math.round(rec.score * 100)}%</span>
+          <span className="text-[11px] tabular-nums text-subtle" title={t("cards.similarity")}>{Math.round(rec.score * 100)}%</span>
         </div>
         <Link href={itemHref(item)} onClick={handle} className="mt-2">
-          <p className="eyebrow !text-[10px]">{CATEGORY_LABEL[item.category]}{item.year ? ` · ${item.year}` : ""}</p>
+          <p className="eyebrow !text-[10px]">{t(`common.categories.${item.category}`)}{item.year ? ` · ${item.year}` : ""}</p>
           <h3 className="line-clamp-1 font-heading text-[15px] font-bold text-fg transition-colors group-hover:text-lavender">{item.title}</h3>
           {item.subtitle && <p className="line-clamp-1 text-[13px] text-soft">{item.subtitle}</p>}
         </Link>

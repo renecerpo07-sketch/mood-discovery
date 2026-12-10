@@ -1,6 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { LOCALE_COOKIE, isLocale, type Locale } from "@/i18n/config";
+import { useI18n, withLang } from "@/i18n/client";
+
+function currentLocale(): Locale {
+  const m = typeof document === "undefined" ? null : document.cookie.match(new RegExp(`(?:^|;\\s*)${LOCALE_COOKIE}=([a-z]{2})`));
+  return isLocale(m?.[1]) ? m[1] : "es";
+}
 
 export class ApiError extends Error {
   constructor(message: string, public status: number, public code?: string) {
@@ -8,15 +15,17 @@ export class ApiError extends Error {
   }
 }
 
+/** Calls our API with the interface language appended (localized explanations, cached per language). */
 export async function api<T>(url: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(url, init);
+  const res = await fetch(withLang(url, currentLocale()), init);
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new ApiError(data.error ?? "No se pudo completar la solicitud", res.status, data.code);
+  if (!res.ok) throw new ApiError(data.code && data.code !== "invalid" ? data.code : (data.error ?? "request_failed"), res.status, data.code);
   return data as T;
 }
 
 /** Fetch JSON from our API with loading / error state. `url = null` skips the request. */
 export function useApi<T>(url: string | null) {
+  const { locale } = useI18n();
   const [data, setData] = useState<T | null>(null);
   const [error, setError] = useState<ApiError | null>(null);
   const [loading, setLoading] = useState(Boolean(url));
@@ -32,11 +41,12 @@ export function useApi<T>(url: string | null) {
     api<T>(url, { signal: ctrl.signal })
       .then((d) => setData(d))
       .catch((e) => {
-        if ((e as Error).name !== "AbortError") setError(e instanceof ApiError ? e : new ApiError("Error de red", 0));
+        if ((e as Error).name !== "AbortError") setError(e instanceof ApiError ? e : new ApiError("network", 0));
       })
       .finally(() => !ctrl.signal.aborted && setLoading(false));
     return () => ctrl.abort();
-  }, [url, nonce]);
+    // locale: refetch localized text after a language switch
+  }, [url, nonce, locale]);
 
   const retry = useCallback(() => setNonce((n) => n + 1), []);
   return { data, error, loading: loading && Boolean(url), retry };
@@ -50,7 +60,9 @@ interface PageShape<I> {
 }
 
 /** Paginated list ("Cargar más") built on top of an URL factory. */
-export function usePaged<I extends { ref: string }>(makeUrl: ((page: number) => string) | null, key: string) {
+export function usePaged<I extends { ref: string }>(makeUrl: ((page: number) => string) | null, rawKey: string) {
+  const { locale } = useI18n();
+  const key = `${rawKey}|${locale}`;
   const [items, setItems] = useState<I[]>([]);
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(false);
@@ -81,7 +93,7 @@ export function usePaged<I extends { ref: string }>(makeUrl: ((page: number) => 
       setHasMore(data.hasMore);
       setTotal(data.totalResults);
     } catch (e) {
-      if (id === reqId.current) setError(e instanceof ApiError ? e : new ApiError("Error de red", 0));
+      if (id === reqId.current) setError(e instanceof ApiError ? e : new ApiError("network", 0));
     } finally {
       if (id === reqId.current) setLoading(false);
     }

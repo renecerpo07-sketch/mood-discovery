@@ -1,0 +1,18 @@
+{
+  "favAdded": "Guardado en favoritos",
+  "favRemoved": "Quitado de favoritos",
+  "laterAdded": "Añadido a tu lista pendiente",
+  "laterRemoved": "Quitado de pendientes",
+  "doneAdded": "Marcado como completado",
+  "doneRemoved": "Ya no está marcado como completado",
+  "noAccounts": "La cuenta de usuario no está disponible",
+  "loginHint": "Crea una cuenta o inicia sesión para guardar tu universo.",
+  "lessLikeThis": "Entendido: veremos menos cosas así",
+  "profileUpdated": "Tu perfil se ha actualizado",
+  "rateError": "No se pudo guardar la valoración",
+  "created": "Colección «{name}» creada",
+  "createError": "No se pudo crear la colección",
+  "addedTo": "Añadido a «{name}»",
+  "added": "Añadido a la colección",
+  "addError": "No se pudo añadir"
+}

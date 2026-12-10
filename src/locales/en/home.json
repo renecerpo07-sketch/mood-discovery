@@ -1,0 +1,34 @@
+{
+  "eyebrow": "Your MOOD",
+  "counts": "{saved} saved · {collections} collections · what do you feel like discovering today?",
+  "onboardTitle": "Complete your cultural profile",
+  "onboardText": "Two minutes so recommendations start to feel like you.",
+  "todayMood": "Today's mood",
+  "howFeel": "How do you feel right now? Explore by emotion",
+  "shortcuts": {
+    "daily": "A song, a film, a series and a book for today.",
+    "radar": "Trends, hidden gems and new releases.",
+    "surprise": "Random discovery: let chance choose.",
+    "inspiration": "Real photography for every mood."
+  },
+  "because": "Because you loved",
+  "becauseTitle": "Because you loved “{title}”",
+  "recentEyebrow": "Recently added",
+  "recentTitle": "Recent premieres and releases",
+  "inspirationTitle": "Visual inspiration for your moment",
+  "catalogs": "Catalogues",
+  "worlds": "Explore by world",
+  "worldsText": {
+    "music": "Songs, artists and albums",
+    "cinema": "Cinema from any era",
+    "series": "Stories in episodes",
+    "bookshelf": "By title, author or subject"
+  },
+  "noTaste": "We don't know your taste yet. Meanwhile, here's what's most watched this week. Save or rate anything and this section will change.",
+  "greet": {
+    "morning": "Good morning, {name}.",
+    "afternoon": "Good afternoon, {name}.",
+    "night": "Good evening, {name}.",
+    "hello": "Hello, {name}."
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "title": "Your account and preferences.",
+  "signIn": "Sign in to edit your profile, preferences and data.",
+  "loadError": "Could not load your settings",
+  "saved": "Preferences saved",
+  "saveError": "Could not save",
+  "appearance": {
+    "title": "Appearance",
+    "text": "Light, dark or follow your system. Saved on this device and, when signed in, in your account."
+  },
+  "language": {
+    "title": "Language",
+    "text": "Interface language. Titles and proper names are not translated."
+  },
+  "profile": {
+    "title": "Profile",
+    "text": "How others see you on MOOD: photo, name and username."
+  },
+  "account": {
+    "title": "Account",
+    "text": "Sign-in email and password."
+  },
+  "connected": {
+    "title": "Connected accounts",
+    "text": "Ways you can sign in."
+  },
+  "discovery": {
+    "title": "Discovery",
+    "text": "How the recommendation engine should behave.",
+    "contentLanguages": "Content languages",
+    "surprise": "Surprise level: {value}%",
+    "surpriseHint": "Higher = more unexpected discoveries.",
+    "hideDisliked": "Hide what I marked “Not for me”",
+    "saveHistory": "Keep my search history",
+    "onboarding": "Redo onboarding",
+    "clearHistory": "Clear search history"
+  },
+  "visual": {
+    "title": "Visual preferences",
+    "text": "Colours, photography aesthetics and inspiration categories you like.",
+    "colors": "Favourite colours",
+    "aesthetics": "Photography aesthetics",
+    "categories": "Inspiration categories"
+  },
+  "privacy": {
+    "title": "Privacy and data",
+    "text": "You decide how your data is used. Each account can only see its own.",
+    "personalize": "Personalise recommendations with my activity",
+    "personalizeHint": "If off, MOOD recommends only from what you choose in the moment.",
+    "sensitive": "MOOD never infers sensitive attributes (health, religion, orientation, politics…) from your cultural taste.",
+    "export": "Download my data (JSON)"
+  },
+  "ai": {
+    "title": "Optional AI",
+    "text": "MOOD works without AI: the engine uses rules and metadata. If you want model-written explanations, add your own Anthropic key. It is stored only in this browser.",
+    "key": "API key",
+    "saved": "Key saved in this browser",
+    "removed": "Key removed"
+  },
+  "session": {
+    "title": "Session and account",
+    "text": "Sign out on this device or delete your account and all your data."
+  },
+  "clear": {
+    "title": "Clear search history?",
+    "text": "All your saved searches will be deleted. This cannot be undone.",
+    "confirm": "Clear",
+    "done": "History cleared",
+    "error": "Could not clear"
+  }
+}

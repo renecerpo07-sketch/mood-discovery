@@ -1,0 +1,26 @@
+{
+  "workA": "Work A",
+  "workB": "Work B",
+  "pickTwo": "Pick two works",
+  "pickTwoText": "For example, a film and the book that inspired it, or two albums you can't choose between.",
+  "closer": "Closer to you",
+  "sharedThemes": "Shared themes",
+  "sharedGenres": "Shared genres",
+  "onlyIn": "Only in “{title}”",
+  "sharedCreators": "Shared creators",
+  "sharedKeywords": "Shared keywords",
+  "gap": "Time gap",
+  "sameYear": "Same year",
+  "years": {
+    "one": "{count} year",
+    "few": "{count} years",
+    "many": "{count} years",
+    "other": "{count} years"
+  },
+  "signIn": "Sign in and rate content to find out which fits you better.",
+  "title": "Your perfect combination",
+  "lead": "Pick how you feel, what you want, how much energy you have and the experience you're after. MOOD crosses it with real catalogues.",
+  "comparator": "Comparator",
+  "compareTitle": "How alike are they?",
+  "compareLead": "Compare two works — same type or different worlds — and discover what they share and which fits you better."
+}

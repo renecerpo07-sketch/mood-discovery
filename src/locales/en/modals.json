@@ -1,0 +1,14 @@
+{
+  "addTitle": "Add to a collection",
+  "noCollections": "You don't have collections yet. Create the first:",
+  "newPh": "New collection…",
+  "newName": "New collection name",
+  "namePh": "Slow Sundays",
+  "desc": "Description (optional)",
+  "descPh": "What this collection is for…",
+  "noSurprise": "No surprises this time. Try again.",
+  "unexpected": "Something you didn't expect",
+  "crossing": "Today we cross {a} with {b}. Nothing you've already saved or dismissed.",
+  "mixing": "We mix your taste with territory you haven't explored yet.",
+  "another": "Another surprise"
+}

@@ -1,6 +1,9 @@
+import { genreName } from "@/lib/recommendations/labels";
 import "server-only";
 import { fetchJson, memo } from "@/lib/api/http";
 import { makeRef, type ContentItem, type Page, type Person } from "@/types/content";
+import { requestLocale } from "@/lib/i18n-request";
+import type { Locale } from "@/i18n/config";
 
 /**
  * Wikidata + Wikipedia — open movie data (no key), used for movies whenever TMDB is not configured.
@@ -43,16 +46,16 @@ export const TMDB_MOVIE_GENRE_TO_Q: Record<string, string> = {
   "10749": "Q1054574", "878": "Q471839", "53": "Q2484376", "10752": "Q369747", "37": "Q172980",
 };
 
-export const MOVIE_GENRES: { id: number; name: string }[] = [
-  { id: 28, name: "Acción" }, { id: 12, name: "Aventura" }, { id: 16, name: "Animación" }, { id: 35, name: "Comedia" },
-  { id: 80, name: "Crimen" }, { id: 99, name: "Documental" }, { id: 18, name: "Drama" }, { id: 10751, name: "Familia" },
-  { id: 14, name: "Fantasía" }, { id: 36, name: "Historia" }, { id: 27, name: "Terror" }, { id: 10402, name: "Música" },
-  { id: 9648, name: "Misterio" }, { id: 10749, name: "Romance" }, { id: 878, name: "Ciencia ficción" }, { id: 53, name: "Suspense" },
-  { id: 10752, name: "Bélica" }, { id: 37, name: "Western" },
+const MOVIE_GENRE_KEYS: [number, string][] = [
+  [28, "action"], [12, "adventure"], [16, "animation"], [35, "comedy"], [80, "crime"], [99, "documentary"], [18, "drama"], [10751, "family"],
+  [14, "fantasy"], [36, "history"], [27, "horror"], [10402, "music"], [9648, "mystery"], [10749, "romance"], [878, "scifi"], [53, "thriller"],
+  [10752, "war"], [37, "western"],
 ];
+/** Movie genres with TMDB-compatible ids; names follow the UI language. */
+export const movieGenres = () => MOVIE_GENRE_KEYS.map(([id, k]) => ({ id, name: genreName(k) }));
 
-const GENRE_NAME_BY_Q = new Map(
-  Object.entries(TMDB_MOVIE_GENRE_TO_Q).map(([tmdbId, q]) => [q, MOVIE_GENRES.find((g) => String(g.id) === tmdbId)!.name]),
+const GENRE_KEY_BY_Q = new Map(
+  Object.entries(TMDB_MOVIE_GENRE_TO_Q).map(([tmdbId, q]) => [q, MOVIE_GENRE_KEYS.find(([id]) => String(id) === tmdbId)![1]]),
 );
 
 export const LANG_TO_Q: Record<string, string> = { es: "Q1321", en: "Q1860", fr: "Q150", it: "Q652", de: "Q188", pt: "Q5146", ja: "Q5287", ko: "Q9176" };
@@ -74,8 +77,17 @@ const qids = (e: Entity, p: string, max = 99) =>
     .map((c) => (c.mainsnak.datavalue?.value as { id?: string } | undefined)?.id)
     .filter((x): x is string => Boolean(x))
     .slice(0, max);
-// Wikidata keeps many labels only once under "mul" (multilingual): second choice after Spanish.
-const label = (e?: Entity) => e?.labels?.es?.value ?? e?.labels?.mul?.value ?? e?.labels?.en?.value ?? null;
+// Label languages per interface language. Wikidata keeps many labels only once under "mul" (multilingual).
+const WD_LANGS: Record<Locale, string[]> = { es: ["es"], en: ["en"], zh: ["zh-hans", "zh-cn", "zh"], ja: ["ja"], ru: ["ru"] };
+const WIKI: Record<Locale, string> = { es: "eswiki", en: "enwiki", zh: "zhwiki", ja: "jawiki", ru: "ruwiki" };
+const labelLangs = () => [...new Set([...WD_LANGS[requestLocale()], "mul", "es", "en"])];
+const label = (e?: Entity) => {
+  for (const l of labelLangs()) {
+    const v = e?.labels?.[l]?.value;
+    if (v) return v;
+  }
+  return null;
+};
 
 /** Make Wikidata genre labels read naturally: "película de comedia" → "Comedia", "drama film" → "Drama". */
 export function cleanGenre(s: string) {
@@ -90,7 +102,7 @@ async function entities(ids: string[], props: string, extra: Record<string, stri
   const out = new Map<string, Entity>();
   for (let i = 0; i < ids.length; i += 50) {
     const chunk = ids.slice(i, i + 50);
-    const data = await mwApi<{ entities: Record<string, Entity> }>("www.wikidata.org", { action: "wbgetentities", ids: chunk.join("|"), props, languages: "es|mul|en", ...extra });
+    const data = await mwApi<{ entities: Record<string, Entity> }>("www.wikidata.org", { action: "wbgetentities", ids: chunk.join("|"), props, languages: labelLangs().join("|"), ...extra });
     for (const [k, v] of Object.entries(data.entities ?? {})) if (!v.missing) out.set(k, v);
   }
   return out;
@@ -137,7 +149,7 @@ function firstDate(e: Entity) {
 /** Turn Wikidata film entities into ContentItems (one extra call for labels, one for posters). */
 async function hydrate(ids: string[], detail = false): Promise<ContentItem[]> {
   if (!ids.length) return [];
-  const films = await entities(ids, "labels|descriptions|claims|sitelinks", { sitefilter: "eswiki|enwiki" });
+  const films = await entities(ids, "labels|descriptions|claims|sitelinks", { sitefilter: [...new Set([WIKI[requestLocale()], "eswiki", "enwiki"])].join("|") });
   const refIds = new Set<string>();
   for (const e of films.values()) {
     [...qids(e, "P136", 6), ...qids(e, "P57", 3), ...qids(e, "P364", 1), ...qids(e, "P921", 6), ...qids(e, "P840", 3)].forEach((q) => refIds.add(q));
@@ -160,7 +172,7 @@ async function hydrate(ids: string[], detail = false): Promise<ContentItem[]> {
       const directors = qids(e, "P57", 3).map(L).filter((x): x is string => Boolean(x));
       const writers = qids(e, "P58", 3).map(L).filter((x): x is string => Boolean(x));
       const genres = qids(e, "P136", 6)
-        .map((q) => GENRE_NAME_BY_Q.get(q) ?? (L(q) ? cleanGenre(L(q)!) : null))
+        .map((q) => (GENRE_KEY_BY_Q.has(q) ? genreName(GENRE_KEY_BY_Q.get(q)!) : null) ?? (L(q) ? cleanGenre(L(q)!) : null))
         .filter((x): x is string => Boolean(x));
       const keywords = [...qids(e, "P921", 6), ...qids(e, "P840", 3)].map(L).filter((x): x is string => Boolean(x));
       const cast: Person[] = qids(e, "P161", detail ? 14 : 4)
@@ -202,15 +214,18 @@ async function hydrate(ids: string[], detail = false): Promise<ContentItem[]> {
           imdb: (e.claims?.P345?.[0]?.mainsnak.datavalue?.value as string | undefined) ?? null,
           eswiki: es ?? null,
           enwiki: en ?? null,
+          localwiki: e.sitelinks?.[WIKI[requestLocale()]]?.title ?? null,
         },
       };
       return item;
     });
 }
 
-/** Wikipedia intro as synopsis (Spanish first). */
-async function synopsis(es?: string | null, en?: string | null) {
-  for (const [host, title] of [["es.wikipedia.org", es], ["en.wikipedia.org", en]] as const) {
+/** Wikipedia intro as synopsis: the interface language first, then English, then Spanish. */
+async function synopsis(es?: string | null, en?: string | null, local?: string | null) {
+  const loc = requestLocale();
+  const order: [string, string | null | undefined][] = [[`${loc}.wikipedia.org`, loc === "es" ? es : loc === "en" ? en : local], ["en.wikipedia.org", en], ["es.wikipedia.org", es]];
+  for (const [host, title] of order) {
     if (!title) continue;
     try {
       const data = await mwApi<{ query?: { pages?: { extract?: string }[] } }>(host, { action: "query", prop: "extracts", exintro: 1, explaintext: 1, exsentences: 8, redirects: 1, titles: title }, 86400);
@@ -297,10 +312,10 @@ export async function personWorks(name: string): Promise<ContentItem[]> {
 }
 
 export async function details(id: string) {
-  return memo(`wikidata:detail:${id}`, 21600, async () => {
+  return memo(`wikidata:detail:${id}:${requestLocale()}`, 21600, async () => {
     const [item] = await hydrate([id], true);
     if (!item) return null;
-    const text = await synopsis(item.meta?.eswiki as string | null, item.meta?.enwiki as string | null);
+    const text = await synopsis(item.meta?.eswiki as string | null, item.meta?.enwiki as string | null, item.meta?.localwiki as string | null);
     // Same director → the most natural "related" list Wikidata can give.
     const director = await (async () => {
       const film = await entities([id], "claims");

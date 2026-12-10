@@ -1,0 +1,34 @@
+{
+  "eyebrow": "あなたの MOOD",
+  "counts": "保存 {saved} · コレクション {collections} · 今日は何を発見しますか？",
+  "onboardTitle": "カルチャープロフィールを完成させる",
+  "onboardText": "2分で、おすすめがあなたらしくなります。",
+  "todayMood": "今日のムード",
+  "howFeel": "今の気分は？感情で探す",
+  "shortcuts": {
+    "daily": "今日の1曲、映画、ドラマ、本。",
+    "radar": "トレンド、隠れた名作、新作。",
+    "surprise": "ランダム発見：偶然にまかせて。",
+    "inspiration": "あらゆるムードのための本物の写真。"
+  },
+  "because": "お気に入りから",
+  "becauseTitle": "「{title}」が好きなあなたへ",
+  "recentEyebrow": "新着",
+  "recentTitle": "最近の公開・リリース",
+  "inspirationTitle": "今のあなたへのビジュアル",
+  "catalogs": "カタログ",
+  "worlds": "世界ごとに探す",
+  "worldsText": {
+    "music": "曲、アーティスト、アルバム",
+    "cinema": "あらゆる時代の映画",
+    "series": "エピソードで紡ぐ物語",
+    "bookshelf": "タイトル・著者・テーマで"
+  },
+  "noTaste": "まだ好みがわかりません。今週人気のものをどうぞ。保存や評価をするとこの欄が変わります。",
+  "greet": {
+    "morning": "おはようございます、{name}さん。",
+    "afternoon": "こんにちは、{name}さん。",
+    "night": "こんばんは、{name}さん。",
+    "hello": "こんにちは、{name}さん。"
+  }
+}

@@ -38,7 +38,7 @@ export function GlowButton({
     "group/glow relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full font-heading font-bold tracking-[-0.01em] outline-none transition-[box-shadow,transform] duration-300 focus-visible:ring-2 focus-visible:ring-lavender focus-visible:ring-offset-2 focus-visible:ring-offset-canvas disabled:pointer-events-none disabled:opacity-50",
     size === "lg" ? "h-14 px-8 text-[15px]" : "h-11 px-6 text-sm",
     variant === "gradient"
-      ? "text-canvas shadow-[0_10px_40px_-10px_rgba(167,139,250,0.7)] hover:shadow-[0_16px_60px_-10px_rgba(240,171,252,0.8)]"
+      ? "text-on-tone shadow-[0_10px_40px_-12px_color-mix(in_srgb,var(--tone)_70%,transparent)] hover:shadow-[0_16px_60px_-12px_color-mix(in_srgb,var(--tone-2)_75%,transparent)]"
       : "glass text-fg hover:border-lavender/40",
     className,
   );
@@ -47,7 +47,7 @@ export function GlowButton({
       {variant === "gradient" && (
         <span
           aria-hidden
-          className="absolute inset-0 bg-[linear-gradient(110deg,#a78bfa,#f0abfc,#c4b5fd,#a78bfa)] bg-[length:250%_100%] transition-[background-position] duration-700 group-hover/glow:bg-[position:100%_0]"
+          className="absolute inset-0 bg-[linear-gradient(110deg,var(--tone),color-mix(in_srgb,var(--tone)_55%,var(--tone-2)),var(--tone-2),var(--tone))] bg-[length:250%_100%] transition-[background-position] duration-700 group-hover/glow:bg-[position:100%_0]"
         />
       )}
       <span className="relative z-10 inline-flex items-center gap-2">{children}</span>

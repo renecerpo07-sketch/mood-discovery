@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 import { ArrowUpRight, GitCompareArrows, Orbit, Star } from "lucide-react";
 import { getItem, type ItemDetail } from "@/lib/services/catalog";
 import { ProviderError } from "@/lib/api/http";
-import { parseRef, CATEGORY_LABEL, itemHref, type Category, type ContentItem } from "@/types/content";
+import { parseRef, itemHref, type Category, type ContentItem } from "@/types/content";
 import { Cover, ErrorState, SectionHeader } from "./primitives";
 import { ItemActions } from "@/components/cards/item-actions";
 import { SimilarSection } from "@/components/carousels/similar-section";
@@ -13,26 +13,29 @@ import { Rail } from "@/components/carousels/rail";
 import { Button } from "@/components/ui/button";
 import { PreviewPlayer } from "@/components/cards/preview-player";
 import { youtubeSearchUrl } from "@/lib/providers/deezer";
+import { getLocale, getT } from "@/i18n/server";
+import { LOCALE_TAG } from "@/i18n/config";
 
-const LINK_LABEL: Record<ContentItem["provider"], string> = {
-  tmdb: "Ver en TMDB",
-  deezer: "Escuchar en Deezer",
-  tvmaze: "Ver en TVmaze",
-  wikidata: "Leer en Wikipedia",
-  gbooks: "Ver en Google Books",
-  openlibrary: "Ver en Open Library",
+const PROVIDER_NAME: Record<ContentItem["provider"], string> = {
+  tmdb: "TMDB",
+  deezer: "Deezer",
+  tvmaze: "TVmaze",
+  wikidata: "Wikipedia",
+  gbooks: "Google Books",
+  openlibrary: "Open Library",
 };
 
-const LANG = new Intl.DisplayNames(["es"], { type: "language" });
-function langName(code?: string | null) {
+function langName(code: string | null | undefined, tag: string) {
   if (!code) return null;
   try {
-    const n = LANG.of(code.slice(0, 2));
+    const n = new Intl.DisplayNames([tag], { type: "language" }).of(code.slice(0, 2));
     return n ? n.charAt(0).toUpperCase() + n.slice(1) : code;
   } catch {
     return code;
   }
 }
+
+const FACT_KEY: Record<string, string> = {"Estreno":"premiere","Publicación":"published","Lanzamiento":"release","Duración":"duration","Temporadas":"seasons","Episodios":"episodes","Estado":"status","Álbum":"album","Pistas":"tracks","Sello":"label","BPM":"bpm","Cadena":"network","País":"country","Editorial":"publisher","Páginas":"pages","ISBN":"isbn","Guion":"writers","Idioma original":"originalLanguage","Idiomas":"languages"};
 
 function fmtDuration(min?: number | null) {
   if (!min) return null;
@@ -45,9 +48,9 @@ function msToMin(ms: number) {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 }
 
-const STATUS_ES: Record<string, string> = {
-  "Returning Series": "En emisión", Ended: "Finalizada", Canceled: "Cancelada", "In Production": "En producción", Planned: "Planificada", Pilot: "Piloto",
-  Released: "Estrenada", "Post Production": "Postproducción",
+const STATUS_KEY: Record<string, string> = {
+  "Returning Series": "returning", Ended: "ended", Canceled: "canceled", "In Production": "inProduction", Planned: "planned", Pilot: "pilot",
+  Released: "released", "Post Production": "postProduction",
 };
 
 async function load(refParam: string): Promise<ItemDetail | { error: string }> {
@@ -57,18 +60,18 @@ async function load(refParam: string): Promise<ItemDetail | { error: string }> {
     return await getItem(ref);
   } catch (err) {
     if (err instanceof ProviderError && err.code === "not_found") notFound();
-    return { error: err instanceof ProviderError ? err.message : "No pudimos cargar este contenido." };
+    return { error: err instanceof ProviderError ? err.code : "internal" };
   }
 }
 
 export async function detailMetadata(refParam: string): Promise<Metadata> {
   const ref = decodeURIComponent(refParam);
-  if (!parseRef(ref)) return { title: "No encontrado" };
+  if (!parseRef(ref)) return { title: (await getT())("common.errors.not_found") };
   try {
     const { item } = await getItem(ref);
     return {
       title: item.title,
-      description: item.description?.slice(0, 160) ?? `${CATEGORY_LABEL[item.category]} en MOOD`,
+      description: item.description?.slice(0, 160) ?? `${(await getT())(`common.categories.${item.category}`)} · MOOD`,
       openGraph: item.image ? { images: [{ url: item.image }] } : undefined,
     };
   } catch {
@@ -80,6 +83,8 @@ export async function DetailView({ refParam, category }: { refParam: string; cat
   const data = await load(refParam);
   if ("error" in data) return <ErrorState message={data.error} />;
   const { item, tracks, albums } = data;
+  const t = await getT();
+  const tag = LOCALE_TAG[await getLocale()];
   // Keep URLs canonical: an item always lives under its own category.
   if (item.category !== category) redirect(itemHref(item));
 
@@ -88,10 +93,10 @@ export async function DetailView({ refParam, category }: { refParam: string; cat
     ["Estreno", item.category === "movies" || item.category === "series" ? item.releaseDate : null],
     ["Publicación", item.category === "books" ? item.releaseDate : null],
     ["Lanzamiento", item.category === "music" && item.kind !== "artist" ? item.releaseDate : null],
-    ["Duración", item.category === "movies" ? fmtDuration(m.runtime as number) : item.category === "series" ? (m.runtime ? `${m.runtime} min por episodio` : null) : item.kind === "track" && m.durationMs ? msToMin(m.durationMs as number) : null],
+    ["Duración", item.category === "movies" ? fmtDuration(m.runtime as number) : item.category === "series" ? (m.runtime ? t("detail.perEpisode", { min: m.runtime as number }) : null) : item.kind === "track" && m.durationMs ? msToMin(m.durationMs as number) : null],
     ["Temporadas", m.seasons],
     ["Episodios", m.episodes],
-    ["Estado", m.status ? STATUS_ES[m.status as string] ?? m.status : null],
+    ["Estado", m.status ? (STATUS_KEY[m.status as string] ? t(`detail.statusValue.${STATUS_KEY[m.status as string]}`) : (m.status as string)) : null],
     ["Álbum", m.album],
     ["Pistas", m.totalTracks],
     ["Sello", m.label],
@@ -102,10 +107,10 @@ export async function DetailView({ refParam, category }: { refParam: string; cat
     ["Páginas", m.pages],
     ["ISBN", (m.isbn13 ?? m.isbn10) as string],
     ["Guion", m.writers],
-    ["Idioma original", langName(item.language)],
+    ["Idioma original", langName(item.language, tag)],
     ["Idiomas", m.languages],
   ];
-  const visibleFacts = facts.filter(([, v]) => v !== null && v !== undefined && v !== "");
+  const visibleFacts = facts.filter(([, v]) => v !== null && v !== undefined && v !== "").map(([k, v]) => [t(`detail.facts.${FACT_KEY[k] ?? k}`), v] as const);
 
   return (
     <article>
@@ -127,7 +132,7 @@ export async function DetailView({ refParam, category }: { refParam: string; cat
         />
         <div className="md:pt-24">
           <p className="eyebrow">
-            {CATEGORY_LABEL[item.category]}
+            {t(`common.categories.${item.category}`)}
             {item.year ? ` · ${item.year}` : ""}
           </p>
           <h1 className="mt-3 text-balance font-heading text-4xl font-extrabold tracking-[-0.04em] text-fg md:text-6xl">{item.title}</h1>
@@ -144,7 +149,7 @@ export async function DetailView({ refParam, category }: { refParam: string; cat
             {item.rating ? (
               <span className="inline-flex h-7 items-center gap-1 rounded-full bg-fg px-3 text-xs font-semibold text-canvas">
                 <Star className="size-3 fill-canvas" /> {item.rating.toFixed(1)}
-                {item.ratingCount ? <span className="font-normal text-line">· {item.ratingCount.toLocaleString("es")}</span> : null}
+                {item.ratingCount ? <span className="font-normal text-line">· {item.ratingCount.toLocaleString(tag)}</span> : null}
               </span>
             ) : null}
             {item.genres.slice(0, 6).map((g) => (
@@ -163,17 +168,17 @@ export async function DetailView({ refParam, category }: { refParam: string; cat
           <div className="mt-6 flex flex-wrap gap-2">
             {item.externalUrl && (
               <Button nativeButton={false} variant="link" className="h-auto px-0 text-fg" render={<a href={item.externalUrl} target="_blank" rel="noreferrer" />}>
-                {LINK_LABEL[item.provider]} <ArrowUpRight />
+                {t(item.provider === "deezer" ? "detail.listenOn" : item.provider === "wikidata" ? "detail.readOn" : "detail.viewOn", { name: PROVIDER_NAME[item.provider] })} <ArrowUpRight />
               </Button>
             )}
             {item.category === "music" && (
               <Button nativeButton={false} variant="link" className="ml-4 h-auto px-0 text-fg" render={<a href={youtubeSearchUrl(item)} target="_blank" rel="noreferrer" />}>
-                {item.kind === "artist" ? "Buscar en YouTube" : "Escuchar en YouTube"} <ArrowUpRight />
+                {item.kind === "artist" ? t("detail.searchYouTube") : t("detail.listenOn", { name: "YouTube" })} <ArrowUpRight />
               </Button>
             )}
             {typeof m.previewLink === "string" && (
               <Button nativeButton={false} variant="link" className="ml-4 h-auto px-0 text-fg" render={<a href={m.previewLink} target="_blank" rel="noreferrer" />}>
-                Vista previa <ArrowUpRight />
+                {t("detail.preview")} <ArrowUpRight />
               </Button>
             )}
             {typeof m.openLibraryUrl === "string" && (
@@ -189,14 +194,14 @@ export async function DetailView({ refParam, category }: { refParam: string; cat
         <div className="space-y-12">
           {item.description && (
             <section>
-              <SectionHeader eyebrow="Sinopsis" title={item.category === "books" ? "Sobre el libro" : "La historia"} />
+              <SectionHeader eyebrow={t("detail.synopsis")} title={item.category === "books" ? t("detail.aboutBook") : t("detail.story")} />
               <p className="max-w-3xl whitespace-pre-line text-[15px] leading-[1.8] text-soft">{item.description}</p>
             </section>
           )}
 
           {item.cast && item.cast.length > 0 && (
             <section>
-              <SectionHeader eyebrow="Reparto" title="Quién aparece" />
+              <SectionHeader eyebrow={t("detail.cast")} title={t("detail.castTitle")} />
               <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
                 {item.cast.slice(0, 12).map((p) => (
                   <li key={p.name + p.role} className="flex items-center gap-3">
@@ -215,7 +220,7 @@ export async function DetailView({ refParam, category }: { refParam: string; cat
 
           {tracks && tracks.length > 0 && (
             <section>
-              <SectionHeader eyebrow="Álbum" title="Lista de canciones" />
+              <SectionHeader eyebrow={t("detail.facts.album")} title={t("detail.tracklist")} />
               <ol className="divide-y divide-line rounded-2xl border border-line bg-panel">
                 {tracks.map((t) => (
                   <li key={t.id}>
@@ -230,7 +235,7 @@ export async function DetailView({ refParam, category }: { refParam: string; cat
             </section>
           )}
 
-          {albums && albums.length > 0 && <Rail eyebrow="Discografía" title="Álbumes y singles" items={albums} />}
+          {albums && albums.length > 0 && <Rail eyebrow={t("detail.discography")} title={t("detail.albumsSingles")} items={albums} />}
 
           <SimilarSection item={item} />
         </div>
@@ -247,18 +252,18 @@ export async function DetailView({ refParam, category }: { refParam: string; cat
             </dl>
           )}
           <div className="space-y-3 rounded-2xl bg-fg p-6 text-canvas">
-            <p className="eyebrow !text-line">Ir más allá</p>
-            <p className="font-heading text-lg font-bold leading-snug">Conecta «{item.title}» con el resto de tu cultura.</p>
+            <p className="eyebrow !text-line">{t("detail.further")}</p>
+            <p className="font-heading text-lg font-bold leading-snug">{t("detail.connect", { title: item.title })}</p>
             <Button nativeButton={false} render={<Link href={`/discover/cross?ref=${encodeURIComponent(item.ref)}`} />} className="h-10 w-full rounded-full bg-canvas text-fg hover:bg-line">
-              <Orbit /> Cross Discovery
+              <Orbit /> {t("nav.cross")}
             </Button>
             <Button nativeButton={false} render={<Link href={`/discover/match?a=${encodeURIComponent(item.ref)}`} />} variant="outline" className="h-10 w-full rounded-full border-soft bg-transparent text-canvas hover:bg-soft hover:text-canvas">
-              <GitCompareArrows /> Comparar en Mood Match
+              <GitCompareArrows /> {t("detail.compare")}
             </Button>
           </div>
           {item.keywords.length > 0 && (
             <div>
-              <p className="eyebrow mb-3">Palabras clave</p>
+              <p className="eyebrow mb-3">{t("detail.keywords")}</p>
               <div className="flex flex-wrap gap-1.5">
                 {item.keywords.slice(0, 16).map((k) => (
                   <span key={k} className="rounded-full bg-line/50 px-2.5 py-1 text-xs text-soft">{k}</span>

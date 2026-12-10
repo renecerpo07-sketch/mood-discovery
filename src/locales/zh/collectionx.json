@@ -1,0 +1,9 @@
+{
+  "signIn": "登录后查看此合集",
+  "notFound": "未找到合集",
+  "removed": "已从合集中移除《{title}》",
+  "empty": "合集为空",
+  "emptyText": "打开任意详情页并点击“合集”即可添加到这里。",
+  "moveBefore": "前移",
+  "moveAfter": "后移"
+}

@@ -6,6 +6,7 @@ import * as wikidata from "@/lib/providers/wikidata";
 import * as deezer from "@/lib/providers/deezer";
 import * as books from "@/lib/providers/books";
 import { memo, ProviderError } from "@/lib/api/http";
+import { requestLocale, serverT } from "@/lib/i18n-request";
 import { dominantThemes, rank } from "@/lib/recommendations/engine";
 import { THEME_TO_BOOK_SUBJECT, THEME_TO_MUSIC, THEME_TO_TMDB_MOVIE, THEME_TO_TMDB_TV, type Theme } from "@/lib/recommendations/taxonomy";
 import { MOOD_BY_ID, MOODS, type MoodId } from "@/lib/recommendations/moods";
@@ -251,7 +252,7 @@ export interface RecOptions {
 export async function similarTo(ref: string, o: RecOptions = {}) {
   const errors: string[] = [];
   const detail = await getItem(ref);
-  const candidates = await memo(`cands:${ref}`, 1800, () => sameCategoryCandidates(detail, errors));
+  const candidates = await memo(`cands:${ref}:${requestLocale()}`, 1800, () => sameCategoryCandidates(detail, errors));
   const recs = rank(detail.item, candidates, { profile: o.profile, exclude: new Set(o.exclude), limit: o.limit ?? 20, serendipity: 0.15 });
   return { seed: detail.item, recommendations: recs, errors };
 }
@@ -294,7 +295,7 @@ function moodSeed(moodId: MoodId): ContentItem {
     kind: "movie",
     category: "movies",
     providerId: moodId,
-    title: `tu estado de ánimo «${m.label.toLowerCase()}»`,
+    title: serverT()("catalog.seed.mood", { mood: serverT()(`moods.${m.id}.name`) }),
     genres: [],
     keywords: m.themes,
     creators: [],
@@ -319,6 +320,27 @@ export async function moodFeed(moodId: MoodId, o: RecOptions & { page?: number }
   return { mood: m, movies: r(movies.items), series: r(series.items), music: r(music), books: r(bookItems), errors };
 }
 
+/** Several moods at once (max 3): each feed is fetched, then everything is re-ranked against the blend. */
+export async function moodBlend(ids: MoodId[], o: RecOptions & { page?: number } = {}) {
+  const unique = [...new Set(ids)].slice(0, 3);
+  if (unique.length === 1) return { ...(await moodFeed(unique[0], o)), moods: [MOOD_BY_ID[unique[0]]] };
+  const feeds = await Promise.all(unique.map((id) => moodFeed(id, o)));
+  const t = serverT();
+  const seed: ContentItem = {
+    ...moodSeed(unique[0]),
+    ref: "mood:blend",
+    title: t("catalog.seed.combo", { combo: unique.map((id) => t(`moods.${id}.name`)).join(" + ") }),
+    keywords: [...new Set(unique.flatMap((id) => MOOD_BY_ID[id].themes))],
+  };
+  const exclude = new Set(o.exclude);
+  const pool = (k: "movies" | "series" | "music" | "books") => {
+    const seen = new Set<string>();
+    return feeds.flatMap((f) => f[k].map((r) => r.item)).filter((i) => (seen.has(i.ref) ? false : (seen.add(i.ref), true)));
+  };
+  const r = (k: "movies" | "series" | "music" | "books") => rank(seed, pool(k), { profile: o.profile, exclude, limit: 12, serendipity: 0 });
+  return { mood: MOOD_BY_ID[unique[0]], moods: unique.map((id) => MOOD_BY_ID[id]), movies: r("movies"), series: r("series"), music: r("music"), books: r("books"), errors: [...new Set(feeds.flatMap((f) => f.errors))] };
+}
+
 /* ------------------------------------------------------------------ */
 /* Surprise Me                                                         */
 /* ------------------------------------------------------------------ */
@@ -329,7 +351,7 @@ const ALL_THEMES: Theme[] = ["mystery", "romance", "adventure", "fantasy", "scif
  * Picks one adjacent theme the user has NOT explored much, combines it with a favorite theme,
  * and returns one item per category, never repeating saved or dismissed content.
  */
-export async function surprise(o: RecOptions & { seed?: number; serendipity?: number } = {}) {
+export async function surprise(o: RecOptions & { seed?: number; serendipity?: number; category?: Category } = {}) {
   const errors: string[] = [];
   const rnd = mulberry32(o.seed ?? Date.now());
   const fav = o.profile ? topThemes(o.profile, 3) : [];
@@ -340,17 +362,25 @@ export async function surprise(o: RecOptions & { seed?: number; serendipity?: nu
   const page = 1 + Math.floor(rnd() * 3);
   const exclude = new Set(o.exclude);
 
+  const want = (c: Category) => !o.category || o.category === c;
+  const none = Promise.resolve([] as ContentItem[]);
   const [movies, series, music, bookItems] = await Promise.all([
-    screenByThemes("movie", [wildcard], { page, sort: "vote_average.desc", minVotes: 300 }, errors),
-    screenByThemes("tv", [wildcard], { page, sort: "vote_average.desc", minVotes: 150 }, errors),
-    musicByThemes(themes, "track", errors),
-    booksByThemes(themes, undefined, errors),
+    want("movies") ? screenByThemes("movie", [wildcard], { page, sort: "vote_average.desc", minVotes: 300 }, errors) : none,
+    want("series") ? screenByThemes("tv", [wildcard], { page, sort: "vote_average.desc", minVotes: 150 }, errors) : none,
+    want("music") ? musicByThemes(themes, "track", errors) : none,
+    want("books") ? booksByThemes(themes, undefined, errors) : none,
   ]);
-  const seed: ContentItem = { ref: "mood:surprise", provider: "tmdb", kind: "movie", category: "movies", providerId: "surprise", title: "tus gustos", genres: [], keywords: themes, creators: [] };
+  const seed: ContentItem = { ref: "mood:surprise", provider: "tmdb", kind: "movie", category: "movies", providerId: "surprise", title: serverT()("catalog.seed.taste"), genres: [], keywords: themes, creators: [] };
   const pick = (items: ContentItem[]) => {
     const pool = rank(seed, shuffle(items, rnd), { profile: o.profile, exclude, limit: 6, serendipity: Math.max(0.2, (o.serendipity ?? 0.15) * 2) });
     return pool[Math.floor(rnd() * Math.min(pool.length, 3))] ?? null;
   };
+  if (o.category) {
+    // One category: deal four different cards from it.
+    const items = { movies, series, music, books: bookItems }[o.category];
+    const pool = rank(seed, shuffle(items, rnd), { profile: o.profile, exclude, limit: 12, serendipity: Math.max(0.2, (o.serendipity ?? 0.15) * 2) });
+    return { themes, picks: shuffle(pool, rnd).slice(0, 4), errors };
+  }
   return {
     themes,
     picks: [pick(movies), pick(series), pick(music), pick(bookItems)].filter(Boolean) as Recommendation[],
@@ -398,7 +428,7 @@ export async function forYou(profile: TasteProfile | null, exclude: string[] = [
     musicByThemes(themes, "track", errors),
     booksByThemes(themes, undefined, errors),
   ]);
-  const seed: ContentItem = { ref: "mood:profile", provider: "tmdb", kind: "movie", category: "movies", providerId: "profile", title: "tus favoritos", genres: [], keywords: themes, creators: [] };
+  const seed: ContentItem = { ref: "mood:profile", provider: "tmdb", kind: "movie", category: "movies", providerId: "profile", title: serverT()("catalog.seed.favorites"), genres: [], keywords: themes, creators: [] };
   const ex = new Set(exclude);
   const r = (c: ContentItem[]) => rank(seed, c, { profile, exclude: ex, limit: 6, serendipity });
   const recs = interleave([r(movies), r(series), r(music), r(bookItems)]);
@@ -463,11 +493,11 @@ export async function daily(dateKey: string, o: RecOptions & { mood?: MoodId } =
 
 export type RadarSection = "trending" | "gems" | "new" | "editorial";
 
-/** Editorial selections: hand-written collections, each powered by a mood's live feed. */
+/** Editorial selections: hand-written collections (texts in the "radar.editorial" dictionary), each powered by a mood's live feed. */
 export const EDITORIAL = [
-  { id: "neon-nights", title: "Noches de neón", line: "Misterio, ciudades de madrugada y sintetizadores.", mood: "mysterious" as MoodId },
-  { id: "slow-sunday", title: "Domingo lento", line: "Para bajar el volumen del mundo.", mood: "relaxed" as MoodId },
-  { id: "no-map", title: "Viaje sin mapa", line: "Horizontes lejanos y mundos por explorar.", mood: "adventurous" as MoodId },
+  { id: "neon-nights", mood: "mysterious" as MoodId },
+  { id: "slow-sunday", mood: "relaxed" as MoodId },
+  { id: "no-map", mood: "adventurous" as MoodId },
 ];
 
 export async function radar(section: RadarSection, o: RecOptions = {}) {
@@ -523,13 +553,14 @@ export async function radar(section: RadarSection, o: RecOptions = {}) {
 /* Mood Match builder: mood + category + energy + desired experience   */
 /* ------------------------------------------------------------------ */
 
+/** Desired experiences (names in the "match.exp" dictionary). */
 export const EXPERIENCES = {
-  comfort: { label: "Reconfortante", themes: ["calm", "joy", "nostalgia"] },
-  intense: { label: "Intensa", themes: ["mystery", "adventure", "scifi"] },
-  thoughtful: { label: "Que me haga pensar", themes: ["philosophy", "history", "melancholy"] },
-  escape: { label: "Evasión", themes: ["fantasy", "dreamy", "travel"] },
-  inspiring: { label: "Inspiradora", themes: ["inspiration", "coming-of-age", "joy"] },
-} as const satisfies Record<string, { label: string; themes: Theme[] }>;
+  comfort: { themes: ["calm", "joy", "nostalgia"] },
+  intense: { themes: ["mystery", "adventure", "scifi"] },
+  thoughtful: { themes: ["philosophy", "history", "melancholy"] },
+  escape: { themes: ["fantasy", "dreamy", "travel"] },
+  inspiring: { themes: ["inspiration", "coming-of-age", "joy"] },
+} as const satisfies Record<string, { themes: Theme[] }>;
 export type Experience = keyof typeof EXPERIENCES;
 
 /**
@@ -549,7 +580,7 @@ export async function moodMatch(o: RecOptions & { mood: MoodId; category?: Categ
   const exp = o.experience ? EXPERIENCES[o.experience] : null;
   const seed: ContentItem = {
     ref: "mood:match", provider: "tmdb", kind: "movie", category: o.category ?? "movies", providerId: "match",
-    title: `tu combinación «${m.label.toLowerCase()}${exp ? ` · ${exp.label.toLowerCase()}` : ""}»`,
+    title: serverT()("catalog.seed.combo", { combo: serverT()(`moods.${m.id}.name`) + (o.experience ? ` · ${serverT()(`match.exp.${o.experience}`)}` : "") }),
     genres: [], keywords: [...m.themes, ...(exp?.themes ?? [])], creators: [],
   };
   return {

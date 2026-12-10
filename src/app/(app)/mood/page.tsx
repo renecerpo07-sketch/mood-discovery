@@ -1,14 +1,15 @@
 import { Suspense } from "react";
-import type { Metadata } from "next";
 import { PageHeader, GridSkeleton } from "@/components/layout/primitives";
+import { getT, pageMeta } from "@/i18n/server";
 import { MoodExplorer } from "./mood-explorer";
 
-export const metadata: Metadata = { title: "Mood Explorer" };
+export const generateMetadata = () => pageMeta("nav.mood", "moodx.lead");
 
-export default function Page() {
+export default async function Page() {
+  const t = await getT();
   return (
     <>
-      <PageHeader eyebrow="Mood Explorer" title="¿Cómo te sientes hoy?" lead="Elige un estado de ánimo y MOOD reúne música, películas, series y libros que lo acompañan. Cada elección explica su conexión con lo que sientes." />
+      <PageHeader eyebrow={t("nav.mood")} title={t("moodx.title")} lead={t("moodx.lead")} />
       <Suspense fallback={<GridSkeleton />}>
         <MoodExplorer />
       </Suspense>

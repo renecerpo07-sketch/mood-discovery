@@ -1,0 +1,46 @@
+{
+  "counts": "{favorites} favourites · {collections} collections",
+  "edit": "Edit profile",
+  "stats": {
+    "favorites": "Favourites",
+    "love": "Love it",
+    "like": "Like",
+    "dislike": "Dismissed"
+  },
+  "emptyTitle": "Your profile is blank",
+  "emptyText": "Complete onboarding or start rating content to see your taste here.",
+  "create": "Create my profile",
+  "atmospheres": "Atmospheres",
+  "moves": "What moves you",
+  "themes": "Favourite themes",
+  "genres": "Genres",
+  "genresTitle": "Your genres by category",
+  "g": {
+    "music": "Music genres",
+    "movies": "Film genres",
+    "series": "Series genres",
+    "books": "Literary preferences"
+  },
+  "creators": "Creators",
+  "creatorsTitle": "Names that keep coming back",
+  "c": {
+    "music": "Artists",
+    "movies": "Directors",
+    "series": "Series creators",
+    "books": "Authors"
+  },
+  "moodsEyebrow": "Moods",
+  "moodsTitle": "Your most explored moods",
+  "moodTimes": {
+    "one": "{count} time",
+    "few": "{count} times",
+    "many": "{count} times",
+    "other": "{count} times"
+  },
+  "moodsEmpty": "You haven't explored any moods yet.",
+  "visualEyebrow": "Aesthetic",
+  "visualTitle": "Your visual world",
+  "visualEmpty": "Save images or pick your aesthetics to build your visual world.",
+  "favorites": "Favourite content",
+  "history": "Discovery history"
+}

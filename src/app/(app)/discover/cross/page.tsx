@@ -1,17 +1,18 @@
 import { Suspense } from "react";
-import type { Metadata } from "next";
 import { PageHeader, GridSkeleton } from "@/components/layout/primitives";
+import { getT, pageMeta } from "@/i18n/server";
 import { CrossDiscovery } from "./cross-discovery";
 
-export const metadata: Metadata = { title: "Cross Discovery" };
+export const generateMetadata = () => pageMeta("nav.cross");
 
-export default function Page() {
+export default async function Page() {
+  const t = await getT();
   return (
     <>
       <PageHeader
-        eyebrow="Cross Discovery"
-        title="Una obra, cuatro caminos."
-        lead="Elige algo que te guste y MOOD lo conecta con canciones, películas, series y libros que comparten su atmósfera y sus temas. Las conexiones salen de metadatos reales: géneros, temáticas, época e idioma."
+        eyebrow={t("nav.cross")}
+        title={t("crossx.title")}
+        lead={t("crossx.lead")}
       />
       <Suspense fallback={<GridSkeleton />}>
         <CrossDiscovery />

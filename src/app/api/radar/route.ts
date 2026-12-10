@@ -1,3 +1,4 @@
+import { localized } from "@/lib/i18n-request";
 import { z } from "zod";
 import { fail, ok, params } from "@/lib/api/respond";
 import { radar } from "@/lib/services/catalog";
@@ -6,7 +7,7 @@ import { getTasteContext } from "@/lib/database/taste";
 const schema = z.object({ section: z.enum(["trending", "gems", "new", "editorial"]) });
 
 /** Discovery Radar sections, loaded independently so each one renders as soon as it is ready. */
-export async function GET(req: Request) {
+async function handleGET(req: Request) {
   try {
     const { section } = schema.parse(params(req));
     const taste = await getTasteContext();
@@ -15,3 +16,5 @@ export async function GET(req: Request) {
     return fail(err);
   }
 }
+
+export const GET = localized(handleGET);

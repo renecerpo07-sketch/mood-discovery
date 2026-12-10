@@ -1,0 +1,18 @@
+{
+  "favAdded": "お気に入りに保存しました",
+  "favRemoved": "お気に入りから外しました",
+  "laterAdded": "あとでリストに追加しました",
+  "laterRemoved": "あとでリストから外しました",
+  "doneAdded": "完了にしました",
+  "doneRemoved": "完了マークを外しました",
+  "noAccounts": "ユーザーアカウントは利用できません",
+  "loginHint": "アカウントを作成またはログインして保存しましょう。",
+  "lessLikeThis": "了解：似たものを減らします",
+  "profileUpdated": "プロフィールを更新しました",
+  "rateError": "評価を保存できませんでした",
+  "created": "コレクション「{name}」を作成しました",
+  "createError": "コレクションを作成できませんでした",
+  "addedTo": "「{name}」に追加しました",
+  "added": "コレクションに追加しました",
+  "addError": "追加できませんでした"
+}

@@ -1,0 +1,28 @@
+{
+  "unfavorite": "お気に入りから外す",
+  "favorite": "お気に入りに追加",
+  "notForMe": "好みじゃない",
+  "rate": "評価",
+  "inFavorites": "お気に入り済み",
+  "favShort": "お気に入り",
+  "list": {
+    "music": {
+      "queue": "あとで聴く",
+      "queued": "あとで聴くに追加済み",
+      "markDone": "聴いた",
+      "done": "聴いた ✓"
+    },
+    "movies": {
+      "queue": "あとで観る",
+      "queued": "あとで観るに追加済み",
+      "markDone": "観た",
+      "done": "観た ✓"
+    },
+    "books": {
+      "queue": "あとで読む",
+      "queued": "あとで読むに追加済み",
+      "markDone": "読んだ",
+      "done": "読んだ ✓"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "addTitle": "Añadir a una colección",
+  "noCollections": "Aún no tienes colecciones. Crea la primera:",
+  "newPh": "Nueva colección…",
+  "newName": "Nombre de la nueva colección",
+  "namePh": "Domingos lentos",
+  "desc": "Descripción (opcional)",
+  "descPh": "Para qué es esta colección…",
+  "noSurprise": "No encontramos sorpresas esta vez. Prueba de nuevo.",
+  "unexpected": "Algo que no esperabas",
+  "crossing": "Hoy cruzamos {a} con {b}. Nada de lo que ya guardaste o descartaste.",
+  "mixing": "Mezclamos tus gustos con territorios que aún no has explorado.",
+  "another": "Otra sorpresa"
+}

@@ -3,7 +3,8 @@
  * favorites, ratings, onboarding answers and mood choices.
  */
 import type { Category, ContentItem, RatingValue } from "@/types/content";
-import { norm, themesFrom, THEME_LABEL, type Theme } from "./taxonomy";
+import { norm, themesFrom, type Theme } from "./taxonomy";
+import { themeName } from "./labels";
 import type { Features } from "./engine";
 
 export interface TasteProfile {
@@ -98,7 +99,7 @@ export function affinity(item: ContentItem, p: TasteProfile, f?: Features): { sc
   themes.forEach((th) => {
     const v = (p.themes[th] ?? 0) / tMax;
     t += v;
-    if (v > 0.4) hits.push(THEME_LABEL[th]);
+    if (v > 0.4) hits.push(themeName(th));
   });
   t = themes.size ? t / Math.max(2, themes.size) : 0;
 

@@ -1,0 +1,37 @@
+{
+  "books": {
+    "title": "Books",
+    "lead": "Google Books and Open Library: search by title, author, ISBN, subject, publisher or language."
+  },
+  "movies": {
+    "title": "Movies",
+    "lead": "Search by title, actor or director; explore by genre, year, language and rating."
+  },
+  "music": {
+    "title": "Music",
+    "lead": "Songs, artists and albums from the Deezer catalogue. Hear 30 seconds here and the full song on Deezer or YouTube."
+  },
+  "series": {
+    "title": "TV Series",
+    "lead": "Series from around the world: popular, top rated, by genre, year, creators or cast."
+  },
+  "collection": {
+    "title": "Your personal library.",
+    "lead": "Everything you saved — songs, films, series, books and images — what's waiting and the collections you're building."
+  },
+  "profile": {
+    "title": "How your taste sounds, looks and reads.",
+    "lead": "Your profile is built from what you save and rate (“Love it” counts more than “Like”; “Not for me” subtracts). It updates every time you interact."
+  },
+  "daily": {
+    "description": "A song, a film, a series and a book for today."
+  },
+  "radar": {
+    "description": "Trends, hidden gems, new releases and editorial picks."
+  },
+  "surprise": {
+    "description": "A discovery roulette that respects your taste."
+  },
+  "collectionOne": "Collection",
+  "welcome": "Welcome"
+}

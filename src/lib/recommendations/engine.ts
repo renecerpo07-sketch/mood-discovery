@@ -6,8 +6,10 @@
  * creators, cast, era and language, optionally biased by the user's taste
  * profile. Every recommendation carries human-readable reasons.
  */
-import { CATEGORY_LABEL, type ContentItem, type Recommendation, type Tier } from "@/types/content";
-import { joinThemes, norm, themesFrom, THEME_LABEL, type Theme } from "./taxonomy";
+import type { ContentItem, Recommendation, Tier } from "@/types/content";
+import { norm, themesFrom, type Theme } from "./taxonomy";
+import { joinThemes, listJoin, themeName } from "./labels";
+import { serverT } from "@/lib/i18n-request";
 import { affinity, type TasteProfile } from "./profile";
 
 export interface Features {
@@ -136,49 +138,43 @@ export function tierFor(score: number): Tier {
   return "unexpected";
 }
 
-const NOUN: Record<ContentItem["kind"], string> = {
-  movie: "esta película", tv: "esta serie", book: "este libro", track: "esta canción", album: "este álbum", artist: "este artista",
-};
-
-const CREATOR_ROLE: Record<ContentItem["kind"], string> = {
-  movie: "director", tv: "creador", book: "autor", track: "artista", album: "artista", artist: "artista",
-};
-
 export function reasonsFor(b: Breakdown, seed: ContentItem, cand: ContentItem, profileHit?: string[]): string[] {
+  const t = serverT();
   const r: string[] = [];
-  if (b.sharedCreators.length) r.push(`Mismo ${CREATOR_ROLE[cand.kind]}: ${b.sharedCreators.slice(0, 2).join(", ")}`);
-  if (b.sharedGenres.length && !b.crossCategory) r.push(`Géneros en común: ${b.sharedGenres.slice(0, 3).join(", ")}`);
-  if (b.sharedThemes.length) r.push(`Atmósfera de ${joinThemes(b.sharedThemes)}`);
-  if (b.sharedKeywords.length) r.push(`Temas compartidos: ${b.sharedKeywords.slice(0, 3).join(", ")}`);
-  if (b.sharedCast.length) r.push(`Con ${b.sharedCast.join(", ")}`);
-  if (b.sameEra && cand.year) r.push(`De la misma época (años ${String(Math.floor(cand.year / 10) * 10).slice(-2)})`);
-  if (b.sameLanguage && cand.language && seed.language !== "en") r.push("En el mismo idioma original");
-  if (profileHit?.length) r.push(`Encaja con tu perfil: ${profileHit.slice(0, 2).join(", ")}`);
+  const role = t(`engine.role.${cand.kind}`);
+  if (b.sharedCreators.length) r.push(t("engine.reason.creator", { role, names: listJoin(b.sharedCreators.slice(0, 2), t.locale) }));
+  if (b.sharedGenres.length && !b.crossCategory) r.push(t("engine.reason.genres", { list: b.sharedGenres.slice(0, 3).join(", ") }));
+  if (b.sharedThemes.length) r.push(t("engine.reason.themes", { list: joinThemes(b.sharedThemes) }));
+  if (b.sharedKeywords.length) r.push(t("engine.reason.keywords", { list: b.sharedKeywords.slice(0, 3).join(", ") }));
+  if (b.sharedCast.length) r.push(t("engine.reason.cast", { names: listJoin(b.sharedCast, t.locale) }));
+  if (b.sameEra && cand.year) r.push(t("engine.reason.era", { decade: Math.floor(cand.year / 10) * 10 }));
+  if (b.sameLanguage && cand.language && seed.language !== "en") r.push(t("engine.reason.language"));
+  if (profileHit?.length) r.push(t("engine.reason.profile", { list: profileHit.slice(0, 2).join(", ") }));
   return r;
 }
 
 export function explain(b: Breakdown, seed: ContentItem, cand: ContentItem, tier: Tier): string {
-  const noun = NOUN[cand.kind];
+  const t = serverT();
+  const noun = t(`engine.noun.${cand.kind}`);
+  const role = t(`engine.role.${cand.kind}`);
   const parts: string[] = [];
-  if (b.sharedThemes.length) parts.push(`comparte elementos de ${joinThemes(b.sharedThemes)}`);
-  else if (b.sharedGenres.length) parts.push(`comparte los géneros ${b.sharedGenres.slice(0, 2).join(" y ").toLowerCase()}`);
-  if (b.sharedCreators.length) parts.push(`tiene el mismo ${CREATOR_ROLE[cand.kind]} (${b.sharedCreators[0]})`);
-  if (b.sharedKeywords.length && !b.sharedThemes.length) parts.push(`aborda temas como ${b.sharedKeywords.slice(0, 2).join(" y ")}`);
-  if (b.sameEra && parts.length < 2) parts.push("pertenece a la misma época");
+  if (b.sharedThemes.length) parts.push(t("engine.part.themes", { list: joinThemes(b.sharedThemes) }));
+  else if (b.sharedGenres.length) parts.push(t("engine.part.genres", { list: listJoin(b.sharedGenres.slice(0, 2).map((g) => g.toLowerCase()), t.locale) }));
+  if (b.sharedCreators.length) parts.push(t("engine.part.creator", { role, name: b.sharedCreators[0] }));
+  if (b.sharedKeywords.length && !b.sharedThemes.length) parts.push(t("engine.part.keywords", { list: listJoin(b.sharedKeywords.slice(0, 2), t.locale) }));
+  if (b.sameEra && parts.length < 2) parts.push(t("engine.part.era"));
+  const joined = listJoin(parts, t.locale);
+  const seedTitle = seed.title;
   if (isVirtual(seed)) {
-    return parts.length
-      ? `Te recomendamos ${noun} porque ${parts.join(" y ")}, en sintonía con ${seed.title}.`
-      : `Un desvío deliberado: ${noun} se sale de lo habitual, pero puede abrirte un camino nuevo.`;
+    return parts.length ? t("engine.explain.mood", { noun, parts: joined, seed: seedTitle }) : t("engine.explain.detourMood", { noun });
   }
   if (b.crossCategory && parts.length) {
-    return `Te recomendamos ${noun} porque, aunque es de ${CATEGORY_LABEL[cand.category].toLowerCase()}, ${parts.join(" y ")} con «${seed.title}».`;
+    return t("engine.explain.cross", { noun, category: t(`common.categories.${cand.category}`).toLowerCase(), parts: joined, seed: seedTitle });
   }
   if (!parts.length) {
-    return tier === "unexpected"
-      ? `Un desvío deliberado: ${noun} se aleja de «${seed.title}», pero conecta con tus gustos de forma inesperada.`
-      : `Te recomendamos ${noun} por su cercanía con «${seed.title}».`;
+    return tier === "unexpected" ? t("engine.explain.detour", { noun, seed: seedTitle }) : t("engine.explain.close", { noun, seed: seedTitle });
   }
-  return `Te recomendamos ${noun} porque ${parts.join(" y ")} con «${seed.title}».`;
+  return t("engine.explain.because", { noun, parts: joined, seed: seedTitle });
 }
 
 export interface RankOptions {
@@ -250,25 +246,20 @@ export function compare(a: ContentItem, b: ContentItem, profile?: TasteProfile |
   const ba = similarity(b, a, fb, fa);
   const score = Math.round(((ab.score + ba.score) / 2) * 1000) / 1000;
   const tier = tierFor(score);
-  const themeLabels = (s: Set<Theme>) => [...s].map((t) => THEME_LABEL[t]);
+  const tr = serverT();
+  const themeLabels = (s: Set<Theme>) => [...s].map((t) => themeName(t));
   const onlyA = themeLabels(fa.themes).filter((t) => !themeLabels(fb.themes).includes(t));
   const onlyB = themeLabels(fb.themes).filter((t) => !themeLabels(fa.themes).includes(t));
   const affA = profile ? affinity(a, profile, fa).score : 0;
   const affB = profile ? affinity(b, profile, fb).score : 0;
   const preferred = profile && Math.abs(affA - affB) > 0.02 ? (affA > affB ? "a" : "b") : null;
-  const levels: Record<Tier, string> = {
-    "very-close": "Almas gemelas",
-    similar: "Muy compatibles",
-    related: "Parientes lejanos",
-    unexpected: "Mundos distintos",
-  };
-  const shared = ab.sharedThemes.length ? `Comparten ${joinThemes(ab.sharedThemes)}` : "Apenas comparten rasgos";
-  const pref = preferred ? ` «${preferred === "a" ? a.title : b.title}» encaja mejor con tu perfil.` : "";
+  const shared = ab.sharedThemes.length ? tr("engine.match.shared", { list: joinThemes(ab.sharedThemes) }) : tr("engine.match.little");
+  const pref = preferred ? " " + tr("engine.match.preferred", { title: preferred === "a" ? a.title : b.title }) : "";
   return {
     score,
     tier,
-    levelLabel: levels[tier],
-    sharedThemes: ab.sharedThemes.map((t) => THEME_LABEL[t]),
+    levelLabel: tr(`engine.match.level.${tier}`),
+    sharedThemes: ab.sharedThemes.map((t) => themeName(t)),
     sharedGenres: ab.sharedGenres,
     sharedKeywords: ab.sharedKeywords,
     sharedCreators: ab.sharedCreators,

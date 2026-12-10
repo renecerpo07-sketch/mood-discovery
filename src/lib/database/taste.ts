@@ -24,7 +24,8 @@ export async function getTasteContext(): Promise<TasteContext> {
     sb.from("ratings").select("*").limit(1000),
     sb.from("user_preferences").select("categories, genres, themes, languages").maybeSingle(),
     sb.from("mood_preferences").select("mood, is_favorite, times_selected"),
-    sb.from("user_discovery_settings").select("serendipity, hide_disliked").maybeSingle(),
+    // "*" so this keeps working before the personalize column exists
+    sb.from("user_discovery_settings").select("*").maybeSingle(),
   ]);
   const favorites = (fav.data ?? []) as FavoriteRow[];
   const ratings = (rat.data ?? []) as RatingRow[];
@@ -44,9 +45,11 @@ export async function getTasteContext(): Promise<TasteContext> {
     categories: p?.categories ?? [],
   });
   const hide = (settings.data as { hide_disliked?: boolean } | null)?.hide_disliked ?? true;
+  const personalize = (settings.data as { personalize?: boolean } | null)?.personalize ?? true;
   return {
     signedIn: true,
-    profile,
+    // Personalisation off: recommendations ignore the stored taste profile.
+    profile: personalize ? profile : null,
     saved: favorites.map((f) => f.item_ref),
     disliked: hide ? ratings.filter((r) => r.value === "dislike").map((r) => r.item_ref) : [],
     serendipity: Number((settings.data as { serendipity?: number } | null)?.serendipity ?? 0.15),

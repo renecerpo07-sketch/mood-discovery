@@ -13,19 +13,20 @@ import { ConfirmDialog } from "@/components/modals/collection-form";
 import { useLibrary } from "@/components/providers/library-provider";
 import { getBrowserSupabase } from "@/lib/supabase/client";
 import * as repo from "@/lib/database/repo";
+import { useI18n } from "@/i18n/client";
+import { AppearanceSection, PrivacySection, VisualSection } from "./preference-sections";
 
 export const AI_KEY_STORAGE = "mood.ai.key";
 
-const LANGS = [
-  { v: "es", l: "Español" }, { v: "en", l: "Inglés" }, { v: "fr", l: "Francés" }, { v: "it", l: "Italiano" },
-  { v: "pt", l: "Portugués" }, { v: "de", l: "Alemán" }, { v: "ja", l: "Japonés" }, { v: "ko", l: "Coreano" },
-];
+const LANGS = ["es", "en", "fr", "it", "pt", "de", "ja", "ko", "zh", "ru"];
 
 export function SettingsForm() {
   const { ready, user } = useLibrary();
+  const { t, locale } = useI18n();
+  const langName = (code: string) => new Intl.DisplayNames([locale === "zh" ? "zh-CN" : locale], { type: "language" }).of(code) ?? code;
   const sb = getBrowserSupabase();
   const [profile, setProfile] = useState<repo.ProfileRow | null>(null);
-  const [settings, setSettings] = useState<repo.DiscoverySettingsRow>({ content_languages: ["es"], region: "ES", serendipity: 0.15, hide_disliked: true, save_search_history: true });
+  const [settings, setSettings] = useState<repo.DiscoverySettingsRow>({ content_languages: ["es"], region: "ES", serendipity: 0.15, hide_disliked: true, save_search_history: true, personalize: true });
   const [aiKey, setAiKey] = useState(() => (typeof window === "undefined" ? "" : localStorage.getItem(AI_KEY_STORAGE) ?? ""));
   const [loaded, setLoaded] = useState(false);
   const [confirmClear, setConfirmClear] = useState(false);
@@ -37,55 +38,64 @@ export function SettingsForm() {
         setProfile(p);
         if (s) setSettings({ ...s, serendipity: Number(s.serendipity) });
       })
-      .catch((e) => toast.error("No se pudieron cargar tus ajustes", { description: e.message }))
+      .catch((e) => toast.error(t("settings.loadError"), { description: e.message }))
       .finally(() => setLoaded(true));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sb, user]);
 
   if (!ready || (user && !loaded)) return <GridSkeleton count={3} />;
-  if (!user || !sb) return <p className="text-sm text-soft">Inicia sesión para editar tus ajustes.</p>;
+  if (!user || !sb)
+    return (
+      <div className="max-w-4xl">
+        <AppearanceSection />
+        <p className="pt-8 text-sm text-soft">{t("settings.signIn")}</p>
+      </div>
+    );
 
   async function saveSettings(patch: Partial<repo.DiscoverySettingsRow>) {
     const next = { ...settings, ...patch };
     setSettings(next);
     try {
       await repo.saveDiscoverySettings(sb!, patch);
-      toast.success("Preferencias guardadas");
+      toast.success(t("settings.saved"));
     } catch (err) {
-      toast.error("No se pudo guardar", { description: (err as Error).message });
+      toast.error(t("settings.saveError"), { description: (err as Error).message });
     }
   }
 
   return (
     <div className="max-w-4xl">
-      <Section title="Perfil" text="Así te ven en MOOD: foto, nombre y nombre de usuario.">
+      <AppearanceSection />
+
+      <Section title={t("settings.profile.title")} text={t("settings.profile.text")}>
         <ProfileEditor sb={sb} user={user} profile={profile} onSaved={() => repo.getProfile(sb).then(setProfile).catch(() => {})} />
       </Section>
 
-      <Section title="Cuenta" text="Correo de acceso y contraseña.">
+      <Section title={t("settings.account.title")} text={t("settings.account.text")}>
         <EmailChange sb={sb} user={user} />
         <PasswordChange sb={sb} user={user} />
       </Section>
 
-      <Section title="Cuentas conectadas" text="Métodos con los que puedes iniciar sesión.">
+      <Section title={t("settings.connected.title")} text={t("settings.connected.text")}>
         <ConnectedAccounts sb={sb} user={user} />
       </Section>
 
-      <Section title="Descubrimiento" text="Cómo debe comportarse el motor de recomendaciones.">
+      <Section title={t("settings.discovery.title")} text={t("settings.discovery.text")}>
         <div>
-          <p className="mb-2 text-sm font-medium text-fg">Idiomas de contenido</p>
+          <p className="mb-2 text-sm font-medium text-fg">{t("settings.discovery.contentLanguages")}</p>
           <div className="flex flex-wrap gap-2">
             {LANGS.map((l) => {
-              const on = settings.content_languages.includes(l.v);
+              const on = settings.content_languages.includes(l);
               return (
-                <Chip key={l.v} active={on} onClick={() => saveSettings({ content_languages: on ? settings.content_languages.filter((x) => x !== l.v) : [...settings.content_languages, l.v] })}>
-                  {l.l}
+                <Chip key={l} active={on} onClick={() => saveSettings({ content_languages: on ? settings.content_languages.filter((x) => x !== l) : [...settings.content_languages, l] })}>
+                  {langName(l)}
                 </Chip>
               );
             })}
           </div>
         </div>
         <div>
-          <Label htmlFor="serendipity" className="mb-2 block">Nivel de sorpresa: {Math.round(settings.serendipity * 200)}%</Label>
+          <Label htmlFor="serendipity" className="mb-2 block">{t("settings.discovery.surprise", { value: Math.round(settings.serendipity * 200) })}</Label>
           <input
             id="serendipity"
             type="range"
@@ -98,42 +108,46 @@ export function SettingsForm() {
             onKeyUp={() => saveSettings({ serendipity: settings.serendipity })}
             className="w-full max-w-sm accent-violet"
           />
-          <p className="mt-1 text-xs text-subtle">Más alto = más «descubrimientos inesperados» en Surprise Me.</p>
+          <p className="mt-1 text-xs text-subtle">{t("settings.discovery.surpriseHint")}</p>
         </div>
         <label className="flex items-center gap-3 text-sm text-fg">
           <input type="checkbox" className="size-4 accent-violet" checked={settings.hide_disliked} onChange={(e) => saveSettings({ hide_disliked: e.target.checked })} />
-          Ocultar lo que marqué como «No es para mí»
+          {t("settings.discovery.hideDisliked")}
         </label>
         <label className="flex items-center gap-3 text-sm text-fg">
           <input type="checkbox" className="size-4 accent-violet" checked={settings.save_search_history} onChange={(e) => saveSettings({ save_search_history: e.target.checked })} />
-          Guardar mi historial de búsquedas
+          {t("settings.discovery.saveHistory")}
         </label>
         <div className="flex flex-wrap gap-2 pt-2">
           <Button variant="outline" className="rounded-full bg-panel" nativeButton={false} render={<Link href="/onboarding" />}>
-            <RotateCcw /> Repetir onboarding
+            <RotateCcw /> {t("settings.discovery.onboarding")}
           </Button>
           <Button variant="outline" className="rounded-full bg-panel" onClick={() => setConfirmClear(true)}>
-            <Trash2 /> Borrar historial de búsquedas
+            <Trash2 /> {t("settings.discovery.clearHistory")}
           </Button>
         </div>
       </Section>
 
-      <Section title="IA opcional" text="MOOD funciona sin IA: el motor usa reglas y metadatos. Si quieres explicaciones redactadas por un modelo, añade tu propia clave de Anthropic. Se guarda solo en este navegador.">
+      <VisualSection sb={sb} />
+
+      <PrivacySection sb={sb} user={user} personalize={settings.personalize ?? true} onPersonalize={(v) => saveSettings({ personalize: v })} />
+
+      <Section title={t("settings.ai.title")} text={t("settings.ai.text")}>
         <div className="flex max-w-md gap-2">
-          <Input type="password" autoComplete="off" value={aiKey} onChange={(e) => setAiKey(e.target.value)} placeholder="sk-ant-…" aria-label="Clave de API" />
+          <Input type="password" autoComplete="off" value={aiKey} onChange={(e) => setAiKey(e.target.value)} placeholder="sk-ant-…" aria-label={t("settings.ai.key")} />
           <Button
             onClick={() => {
               if (aiKey.trim()) localStorage.setItem(AI_KEY_STORAGE, aiKey.trim());
               else localStorage.removeItem(AI_KEY_STORAGE);
-              toast.success(aiKey.trim() ? "Clave guardada en este navegador" : "Clave eliminada");
+              toast.success(aiKey.trim() ? t("settings.ai.saved") : t("settings.ai.removed"));
             }}
           >
-            Guardar
+            {t("common.actions.save")}
           </Button>
         </div>
       </Section>
 
-      <Section title="Sesión y cuenta" text="Cerrar sesión en este dispositivo o eliminar tu cuenta y todos tus datos.">
+      <Section title={t("settings.session.title")} text={t("settings.session.text")}>
         <div className="flex flex-wrap gap-3">
           <SignOutButton />
           <DeleteAccount sb={sb} />
@@ -143,15 +157,15 @@ export function SettingsForm() {
       <ConfirmDialog
         open={confirmClear}
         onOpenChange={setConfirmClear}
-        title="¿Borrar historial de búsquedas?"
-        text="Se eliminarán todas tus búsquedas guardadas. No se puede deshacer."
-        confirm="Borrar"
+        title={t("settings.clear.title")}
+        text={t("settings.clear.text")}
+        confirm={t("settings.clear.confirm")}
         onConfirm={async () => {
           try {
             await repo.clearSearches(sb);
-            toast("Historial borrado");
+            toast(t("settings.clear.done"));
           } catch (e) {
-            toast.error("No se pudo borrar", { description: (e as Error).message });
+            toast.error(t("settings.clear.error"), { description: (e as Error).message });
           }
         }}
       />

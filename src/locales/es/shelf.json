@@ -1,0 +1,118 @@
+{
+  "music": {
+    "title": "Música para cada estado de ánimo",
+    "lead": "Colecciones de canciones según la emoción, con vistas previas oficiales de 30 segundos y enlaces para escucharlas completas donde prefieras.",
+    "mineEyebrow": "Tu música",
+    "mine": "Canciones que guardaste",
+    "signedOut": "Inicia sesión para ver tus canciones guardadas.",
+    "emptyMine": "Aún no has guardado canciones. Toca el corazón en cualquier tema.",
+    "moodEyebrow": "Mood Playlist",
+    "moodTitle": "Para sentirte {mood}",
+    "previewNote": "Las vistas previas duran 30 segundos (Deezer). MOOD no reproduce canciones completas.",
+    "pathsEyebrow": "Géneros",
+    "paths": "Sigue explorando",
+    "path": {
+      "lofi": {
+        "name": "Lo-fi para concentrarse",
+        "line": "Ritmos suaves y polvo de vinilo."
+      },
+      "jazz": {
+        "name": "Jazz de medianoche",
+        "line": "Saxos, contrabajos y luces bajas."
+      },
+      "synth": {
+        "name": "Synthwave",
+        "line": "Neón, carreteras y nostalgia ochentera."
+      },
+      "classical": {
+        "name": "Clásica para pensar",
+        "line": "Piano, cuerdas y silencio."
+      },
+      "latin": {
+        "name": "Bossa nova",
+        "line": "Sol de tarde y guitarras de Brasil."
+      },
+      "indie": {
+        "name": "Indie folk",
+        "line": "Voces cercanas y guitarras acústicas."
+      }
+    }
+  },
+  "movies": {
+    "title": "Tu sala de cine",
+    "lead": "Tu lista para ver, películas elegidas por estado de ánimo y caminos por directores y movimientos del cine.",
+    "mineEyebrow": "Watchlist",
+    "mine": "Pendientes de ver",
+    "signedOut": "Inicia sesión para guardar películas y series en tu lista.",
+    "emptyMine": "Tu lista está vacía. Usa «Ver más tarde» en cualquier película o serie.",
+    "moodEyebrow": "Sesión de esta noche",
+    "moodTitle": "Cine para un ánimo {mood}",
+    "series": "Y si prefieres una serie",
+    "pathsEyebrow": "Directores y movimientos",
+    "paths": "Recorridos por la historia del cine",
+    "path": {
+      "noir": {
+        "name": "Cine negro",
+        "line": "Sombras, crimen y ciudades de noche."
+      },
+      "nouvelle": {
+        "name": "Nouvelle vague",
+        "line": "Jean-Luc Godard y la libertad de rodar."
+      },
+      "kurosawa": {
+        "name": "Akira Kurosawa",
+        "line": "Samuráis, lluvia y épica humana."
+      },
+      "almodovar": {
+        "name": "Pedro Almodóvar",
+        "line": "Melodrama, color y deseo."
+      },
+      "wongkarwai": {
+        "name": "Wong Kar-wai",
+        "line": "Neón, nostalgia y amores que no fueron."
+      },
+      "ghibli": {
+        "name": "Hayao Miyazaki",
+        "line": "Animación, viento y mundos que respiran."
+      }
+    }
+  },
+  "books": {
+    "title": "Tu estantería",
+    "lead": "Tu lista de lectura, libros para tu estado de ánimo y estanterías temáticas para seguir descubriendo.",
+    "mineEyebrow": "Lista de lectura",
+    "mine": "Por leer",
+    "signedOut": "Inicia sesión para guardar tu lista de lectura.",
+    "emptyMine": "Aún no hay libros pendientes. Usa «Leer más tarde» en cualquier libro.",
+    "moodEyebrow": "Lectura según tu ánimo",
+    "moodTitle": "Libros para un ánimo {mood}",
+    "pathsEyebrow": "Estanterías",
+    "paths": "Estanterías temáticas",
+    "path": {
+      "classics": {
+        "name": "Clásicos",
+        "line": "Los libros que siguen conversando con nosotros."
+      },
+      "poetry": {
+        "name": "Poesía",
+        "line": "Pocas palabras, mucho peso."
+      },
+      "scifi": {
+        "name": "Ciencia ficción",
+        "line": "Futuros posibles e imposibles."
+      },
+      "philosophy": {
+        "name": "Filosofía",
+        "line": "Preguntas que no caducan."
+      },
+      "latam": {
+        "name": "Literatura latinoamericana",
+        "line": "Realismo mágico y voces del sur."
+      },
+      "japan": {
+        "name": "Literatura japonesa",
+        "line": "Silencios, estaciones y melancolía."
+      }
+    }
+  }
+}

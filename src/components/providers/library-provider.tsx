@@ -5,6 +5,7 @@ import type { User } from "@supabase/supabase-js";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { getBrowserSupabase } from "@/lib/supabase/client";
+import { useT } from "@/i18n/client";
 import * as repo from "@/lib/database/repo";
 import type { ContentItem, RatingValue } from "@/types/content";
 
@@ -28,17 +29,16 @@ interface LibraryState {
 
 const Ctx = createContext<LibraryState | null>(null);
 
-const LOGIN_HINT = "Crea una cuenta o inicia sesión para guardar tu universo.";
-
 const LIST_COPY: Record<repo.ListKind, { added: string; removed: string }> = {
-  favorite: { added: "Guardado en favoritos", removed: "Quitado de favoritos" },
-  watchlist: { added: "Añadido a tu lista pendiente", removed: "Quitado de pendientes" },
-  completed: { added: "Marcado como completado", removed: "Ya no está marcado como completado" },
+  favorite: { added: "library.favAdded", removed: "library.favRemoved" },
+  watchlist: { added: "library.laterAdded", removed: "library.laterRemoved" },
+  completed: { added: "library.doneAdded", removed: "library.doneRemoved" },
 };
 
 export function LibraryProvider({ children }: { children: ReactNode }) {
   const sb = getBrowserSupabase();
   const router = useRouter();
+  const t = useT();
   const [user, setUser] = useState<User | null>(null);
   const [ready, setReady] = useState(!sb);
   const [favorites, setFavorites] = useState(new Map<string, repo.FavoriteRow>());
@@ -105,15 +105,15 @@ export function LibraryProvider({ children }: { children: ReactNode }) {
 
   const requireAuth = useCallback(() => {
     if (!sb) {
-      toast.error("La cuenta de usuario no está disponible", { description: "Supabase no está configurado en este despliegue." });
+      toast.error(t("library.noAccounts"), { description: t("common.toast.accountsOff") });
       return false;
     }
     if (!user) {
-      toast(LOGIN_HINT, { action: { label: "Entrar", onClick: () => router.push(`/login?next=${encodeURIComponent(window.location.pathname)}`) } });
+      toast(t("library.loginHint"), { action: { label: t("common.actions.signIn"), onClick: () => router.push(`/login?next=${encodeURIComponent(window.location.pathname)}`) } });
       return false;
     }
     return true;
-  }, [sb, user, router]);
+  }, [sb, user, router, t]);
 
   const toggleFavorite = useCallback(
     async (item: ContentItem, list: repo.ListKind = "favorite") => {
@@ -131,18 +131,18 @@ export function LibraryProvider({ children }: { children: ReactNode }) {
       try {
         if (had) {
           await repo.removeFavorite(sb, item.ref, list);
-          toast(LIST_COPY[list].removed);
+          toast(t(LIST_COPY[list].removed));
         } else {
           const row = await repo.addFavorite(sb, item, list);
           set((m) => new Map(m).set(item.ref, row));
-          toast.success(LIST_COPY[list].added);
+          toast.success(t(LIST_COPY[list].added));
         }
       } catch (err) {
         set(map); // rollback
         toast.error("No se pudo guardar", { description: (err as Error).message });
       }
     },
-    [sb, favorites, watchlist, completed, requireAuth],
+    [sb, favorites, watchlist, completed, requireAuth, t],
   );
 
   const setRating = useCallback(
@@ -160,14 +160,14 @@ export function LibraryProvider({ children }: { children: ReactNode }) {
         } else {
           const row = await repo.rate(sb, item, value);
           setRatings((m) => new Map(m).set(item.ref, row));
-          toast.success(value === "dislike" ? "Entendido: veremos menos cosas así" : "Tu perfil se ha actualizado");
+          toast.success(value === "dislike" ? t("library.lessLikeThis") : t("library.profileUpdated"));
         }
       } catch (err) {
         setRatings(prev);
-        toast.error("No se pudo guardar la valoración", { description: (err as Error).message });
+        toast.error(t("library.rateError"), { description: (err as Error).message });
       }
     },
-    [sb, ratings, requireAuth],
+    [sb, ratings, requireAuth, t],
   );
 
   const refreshCollections = useCallback(async () => {
@@ -181,14 +181,14 @@ export function LibraryProvider({ children }: { children: ReactNode }) {
       try {
         const col = await repo.createCollection(sb, name, description);
         await refreshCollections();
-        toast.success(`Colección «${col.name}» creada`);
+        toast.success(t("library.created", { name: col.name }));
         return col;
       } catch (err) {
-        toast.error("No se pudo crear la colección", { description: (err as Error).message });
+        toast.error(t("library.createError"), { description: (err as Error).message });
         return null;
       }
     },
-    [sb, requireAuth, refreshCollections],
+    [sb, requireAuth, refreshCollections, t],
   );
 
   const addToCollection = useCallback(
@@ -198,12 +198,12 @@ export function LibraryProvider({ children }: { children: ReactNode }) {
         await repo.addToCollection(sb, collectionId, item);
         await refreshCollections();
         const name = collections.find((c) => c.id === collectionId)?.name;
-        toast.success(name ? `Añadido a «${name}»` : "Añadido a la colección");
+        toast.success(name ? t("library.addedTo", { name }) : t("library.added"));
       } catch (err) {
-        toast.error("No se pudo añadir", { description: (err as Error).message });
+        toast.error(t("library.addError"), { description: (err as Error).message });
       }
     },
-    [sb, requireAuth, refreshCollections, collections],
+    [sb, requireAuth, refreshCollections, collections, t],
   );
 
   const value = useMemo<LibraryState>(

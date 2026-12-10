@@ -242,7 +242,7 @@ export async function listRecommendationHistory(sb: SupabaseClient, limit = 30) 
 /* ---------- profile, preferences, moods, settings ---------- */
 export interface ProfileRow { id: string; display_name: string | null; username: string | null; avatar_url: string | null; bio: string | null; onboarding_completed: boolean }
 export interface PreferencesRow { categories: Category[]; genres: string[]; themes: string[]; languages: string[] }
-export interface DiscoverySettingsRow { content_languages: string[]; region: string; serendipity: number; hide_disliked: boolean; save_search_history: boolean }
+export interface DiscoverySettingsRow { content_languages: string[]; region: string; serendipity: number; hide_disliked: boolean; save_search_history: boolean; personalize?: boolean }
 
 export async function getProfile(sb: SupabaseClient) {
   const id = await uid(sb);
@@ -336,4 +336,69 @@ export async function deleteMyAccount(sb: SupabaseClient) {
   if (files?.length) await sb.storage.from("avatars").remove(files.map((f) => `${id}/${f.name}`));
   const { error } = await sb.rpc("delete_my_account");
   if (error) throw new Error(error.message);
+}
+
+/* ---------- Visual inspiration ---------- */
+
+export interface SavedImageRow {
+  id: string;
+  provider: "pexels" | "openverse";
+  external_id: string;
+  image_url: string;
+  thumb_url: string | null;
+  page_url: string | null;
+  alt: string | null;
+  photographer: string | null;
+  photographer_url: string | null;
+  license: string | null;
+  aesthetic: string | null;
+  avg_color: string | null;
+  width: number | null;
+  height: number | null;
+  collection_id: string | null;
+  created_at: string;
+}
+
+export type NewSavedImage = Omit<SavedImageRow, "id" | "created_at" | "collection_id"> & { collection_id?: string | null };
+
+export async function listSavedImages(sb: SupabaseClient) {
+  const { data, error } = await sb.from("saved_images").select("*").order("created_at", { ascending: false }).limit(500);
+  if (error) throw error;
+  return data as SavedImageRow[];
+}
+
+export async function saveImage(sb: SupabaseClient, img: NewSavedImage) {
+  const { data: u } = await sb.auth.getUser();
+  if (!u.user) throw new Error("not_signed_in");
+  const { data, error } = await sb
+    .from("saved_images")
+    .upsert({ ...img, user_id: u.user.id }, { onConflict: "user_id,provider,external_id" })
+    .select("*")
+    .single();
+  if (error) throw error;
+  return data as SavedImageRow;
+}
+
+export async function removeSavedImage(sb: SupabaseClient, id: string) {
+  const { error } = await sb.from("saved_images").delete().eq("id", id);
+  if (error) throw error;
+}
+
+export async function fileSavedImage(sb: SupabaseClient, id: string, collectionId: string | null) {
+  const { error } = await sb.from("saved_images").update({ collection_id: collectionId }).eq("id", id);
+  if (error) throw error;
+}
+
+export interface VisualPrefs { colors?: string[]; aesthetics?: string[]; categories?: string[] }
+
+export async function getVisualPrefs(sb: SupabaseClient): Promise<VisualPrefs> {
+  const { data } = await sb.from("user_preferences").select("visual").maybeSingle();
+  return ((data as { visual?: VisualPrefs } | null)?.visual ?? {}) as VisualPrefs;
+}
+
+export async function saveVisualPrefs(sb: SupabaseClient, visual: VisualPrefs) {
+  const { data: u } = await sb.auth.getUser();
+  if (!u.user) throw new Error("not_signed_in");
+  const { error } = await sb.from("user_preferences").upsert({ user_id: u.user.id, visual }, { onConflict: "user_id" });
+  if (error) throw error;
 }

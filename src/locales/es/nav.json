@@ -1,0 +1,40 @@
+{
+  "groups": {
+    "you": "Tú",
+    "catalogs": "Catálogos",
+    "explore": "Explorar",
+    "personal": "Personal"
+  },
+  "home": "Inicio",
+  "discover": "Descubrir",
+  "music": "Música",
+  "movies": "Películas",
+  "series": "Series",
+  "books": "Libros",
+  "mood": "Mood Explorer",
+  "daily": "Daily Mood",
+  "radar": "Discovery Radar",
+  "inspiration": "Inspiración visual",
+  "playlists": "Mood Playlists",
+  "cinema": "Sala de cine",
+  "bookshelf": "Estantería",
+  "match": "Mood Match",
+  "cross": "Cross Discovery",
+  "surprise": "Descubrimiento aleatorio",
+  "collection": "Mi colección",
+  "profile": "Perfil de mood",
+  "settings": "Ajustes",
+  "brand": "Marca",
+  "short": {
+    "moods": "Moods",
+    "collection": "Colección"
+  },
+  "tagline": "Discover what moves you.",
+  "guest": {
+    "pitch": "Guarda favoritos, colecciones, imágenes y tu historial de moods.",
+    "disabled": "Cuentas desactivadas: Supabase no está configurado en este despliegue."
+  },
+  "footer": {
+    "credits": "Música de Deezer (vistas previas oficiales de 30 s) con enlaces a YouTube. Películas y series de TMDB cuando está configurado (este producto usa la API de TMDB pero no está avalado ni certificado por TMDB); si no, películas de Wikidata y Wikipedia (CC BY-SA) y series de TVmaze (CC BY-SA). Libros de Google Books y Open Library. Fotografía de Pexels u Openverse, con su autor y licencia."
+  }
+}

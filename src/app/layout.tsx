@@ -6,38 +6,57 @@ import { LibraryProvider } from "@/components/providers/library-provider";
 import { CustomCursor } from "@/components/motion/custom-cursor";
 import { QuickViewProvider } from "@/components/cards/quick-view";
 import { CommandSearchProvider } from "@/components/search/command-search";
+import { headers } from "next/headers";
+import { I18nProvider } from "@/i18n/client";
+import { getLocale, getT } from "@/i18n/server";
+import { getDict } from "@/i18n/dictionaries";
+import { LOCALE_TAG } from "@/i18n/config";
+import { MoodThemeProvider, PreferencesSync, SectionAccent } from "@/components/providers/preferences";
 import "./globals.css";
 
-const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"], display: "swap" });
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
-const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin"], display: "swap" });
+// Latin + Cyrillic glyphs; Chinese and Japanese fall back to native CJK system fonts (see globals.css).
+const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin", "cyrillic"], display: "swap" });
+const inter = Inter({ variable: "--font-inter", subsets: ["latin", "cyrillic"], display: "swap" });
+const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin", "cyrillic-ext"], display: "swap" });
 
-export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
-  title: { default: "MOOD — Discover what moves you", template: "%s · MOOD" },
-  description: "Descubre música, películas, series y libros a partir de tus gustos y de cómo te sientes.",
-  openGraph: {
-    title: "MOOD — Discover what moves you",
-    description: "Music, stories, movies and books that connect with your mood.",
-    type: "website",
-  },
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT();
+  return {
+    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+    title: { default: "MOOD — Discover what moves you", template: "%s · MOOD" },
+    description: t("meta.description"),
+    openGraph: { title: "MOOD — Discover what moves you", description: t("meta.og"), type: "website" },
+  };
+}
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fafafa" },
+    { media: "(prefers-color-scheme: dark)", color: "#111113" },
+  ],
 };
 
-export const viewport: Viewport = { themeColor: "#101014", colorScheme: "dark" };
-
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const locale = await getLocale();
+  const section = (await headers()).get("x-mood-section") ?? "home";
   return (
-    <html lang="es" className={`${manrope.variable} ${inter.variable} ${jakarta.variable} dark h-full antialiased`}>
+    <html lang={LOCALE_TAG[locale]} data-section={section} suppressHydrationWarning className={`${manrope.variable} ${inter.variable} ${jakarta.variable} h-full antialiased`}>
       <body className="min-h-full bg-canvas text-fg">
-        <TooltipProvider>
-          <LibraryProvider>
-            <QuickViewProvider>
-              <CommandSearchProvider>{children}</CommandSearchProvider>
-            </QuickViewProvider>
-          </LibraryProvider>
-        </TooltipProvider>
-        <Toaster position="bottom-center" />
-        <CustomCursor />
+        <I18nProvider locale={locale} dict={getDict(locale)}>
+          <MoodThemeProvider>
+            <TooltipProvider>
+              <LibraryProvider>
+                <PreferencesSync />
+                <SectionAccent />
+                <QuickViewProvider>
+                  <CommandSearchProvider>{children}</CommandSearchProvider>
+                </QuickViewProvider>
+              </LibraryProvider>
+            </TooltipProvider>
+            <Toaster position="bottom-center" />
+            <CustomCursor />
+          </MoodThemeProvider>
+        </I18nProvider>
       </body>
     </html>
   );

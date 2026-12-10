@@ -1,0 +1,118 @@
+{
+  "music": {
+    "title": "适合每种心情的音乐",
+    "lead": "按情绪整理的歌曲合集，提供官方 30 秒试听，并可前往你喜欢的平台完整收听。",
+    "mineEyebrow": "你的音乐",
+    "mine": "你收藏的歌曲",
+    "signedOut": "登录后查看你收藏的歌曲。",
+    "emptyMine": "你还没有收藏歌曲。点击任意歌曲上的爱心即可。",
+    "moodEyebrow": "心情歌单",
+    "moodTitle": "献给“{mood}”的你",
+    "previewNote": "试听为 30 秒（Deezer）。MOOD 不播放完整歌曲。",
+    "pathsEyebrow": "流派",
+    "paths": "继续探索",
+    "path": {
+      "lofi": {
+        "name": "专注 Lo-fi",
+        "line": "柔和节拍与黑胶的沙沙声。"
+      },
+      "jazz": {
+        "name": "午夜爵士",
+        "line": "萨克斯、低音提琴与昏暗灯光。"
+      },
+      "synth": {
+        "name": "合成器浪潮",
+        "line": "霓虹、公路与八十年代的怀旧。"
+      },
+      "classical": {
+        "name": "沉思古典",
+        "line": "钢琴、弦乐与静默。"
+      },
+      "latin": {
+        "name": "波萨诺瓦",
+        "line": "午后阳光与巴西吉他。"
+      },
+      "indie": {
+        "name": "独立民谣",
+        "line": "亲近的嗓音与原声吉他。"
+      }
+    }
+  },
+  "movies": {
+    "title": "你的放映厅",
+    "lead": "你的待看清单、按心情挑选的电影，以及沿着导演与电影流派的探索路径。",
+    "mineEyebrow": "待看清单",
+    "mine": "待观看",
+    "signedOut": "登录后可将电影和剧集加入清单。",
+    "emptyMine": "清单是空的。在任意电影或剧集上点击“稍后观看”。",
+    "moodEyebrow": "今晚的放映",
+    "moodTitle": "适合“{mood}”心情的电影",
+    "series": "如果你更想看剧",
+    "pathsEyebrow": "导演与流派",
+    "paths": "电影史之旅",
+    "path": {
+      "noir": {
+        "name": "黑色电影",
+        "line": "阴影、罪案与夜晚的城市。"
+      },
+      "nouvelle": {
+        "name": "法国新浪潮",
+        "line": "让-吕克·戈达尔与拍摄的自由。"
+      },
+      "kurosawa": {
+        "name": "黑泽明",
+        "line": "武士、雨与人性史诗。"
+      },
+      "almodovar": {
+        "name": "佩德罗·阿莫多瓦",
+        "line": "情节剧、色彩与欲望。"
+      },
+      "wongkarwai": {
+        "name": "王家卫",
+        "line": "霓虹、怀旧与错过的爱。"
+      },
+      "ghibli": {
+        "name": "宫崎骏",
+        "line": "动画、风与有呼吸的世界。"
+      }
+    }
+  },
+  "books": {
+    "title": "你的书架",
+    "lead": "你的阅读清单、契合心情的书，以及可继续探索的主题书架。",
+    "mineEyebrow": "阅读清单",
+    "mine": "待读",
+    "signedOut": "登录后保存你的阅读清单。",
+    "emptyMine": "还没有待读的书。在任意书籍上点击“稍后阅读”。",
+    "moodEyebrow": "按心情阅读",
+    "moodTitle": "适合“{mood}”心情的书",
+    "pathsEyebrow": "书架",
+    "paths": "主题书架",
+    "path": {
+      "classics": {
+        "name": "经典",
+        "line": "至今仍与我们对话的书。"
+      },
+      "poetry": {
+        "name": "诗歌",
+        "line": "字少而意重。"
+      },
+      "scifi": {
+        "name": "科幻",
+        "line": "可能与不可能的未来。"
+      },
+      "philosophy": {
+        "name": "哲学",
+        "line": "永不过时的问题。"
+      },
+      "latam": {
+        "name": "拉美文学",
+        "line": "魔幻现实主义与南方之声。"
+      },
+      "japan": {
+        "name": "日本文学",
+        "line": "静默、四季与忧郁。"
+      }
+    }
+  }
+}

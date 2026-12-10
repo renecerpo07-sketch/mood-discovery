@@ -1,0 +1,9 @@
+{
+  "signIn": "Inicia sesión para ver esta colección",
+  "notFound": "Colección no encontrada",
+  "removed": "«{title}» quitado de la colección",
+  "empty": "Colección vacía",
+  "emptyText": "Abre cualquier ficha y pulsa «Colección» para añadirla aquí.",
+  "moveBefore": "Mover antes",
+  "moveAfter": "Mover después"
+}

@@ -1,0 +1,44 @@
+{
+  "title": "Brand identity",
+  "description": "MOOD's symbol, logo, palette and typography.",
+  "use": {
+    "canvas": "Main background. MOOD's night.",
+    "surface": "Secondary backgrounds, bars and modals.",
+    "panel": "Cards and raised surfaces.",
+    "line": "Borders and dividers.",
+    "violet": "Primary colour and main action.",
+    "pink": "Secondary accent, end of gradients.",
+    "lavender": "Soft violet for active states and labels.",
+    "text": "Main text and symbol strokes.",
+    "muted": "Secondary text and idle icons."
+  },
+  "file": {
+    "markDark": "Symbol · on dark",
+    "markLight": "Symbol · on light",
+    "icon": "App icon",
+    "iconLight": "App icon · light"
+  },
+  "back": "Back",
+  "hero": "Intersection.",
+  "heroText": "Two circles of the same size: what you feel and what you discover. Where they meet is MOOD. The intersection is the brand's only filled shape and always carries the violet → pink gradient.",
+  "markTitle": "MOOD symbol",
+  "logo": "Logo",
+  "logoText": "Manrope ExtraBold with −4% tracking. The double O is the symbol itself: the ring weight matches the type stroke.",
+  "palette": "Palette",
+  "headings": "Headings",
+  "headingsText": "ExtraBold 800 for headings and logo; Bold 700 for sections.",
+  "body": "Body",
+  "bodyText": "Regular 400 and Medium 500 for reading, interface and data.",
+  "usage": "Usage",
+  "rules": "Rules",
+  "r": {
+    "space": "<b>Space:</b> leave at least twice the ring weight around the symbol.",
+    "size": "<b>Minimum size:</b> 16 px for the symbol, 72 px wide for the logo.",
+    "bg": "<b>Backgrounds:</b> light rings on Canvas/Surface/Panel; dark rings on light backgrounds.",
+    "accent": "<b>Accent:</b> only the intersection carries the violet → pink gradient.",
+    "colors": "<b>Don't</b> use colours outside the palette or gradients on the rings.",
+    "shape": "<b>Don't</b> separate, rotate or change the proportion of the rings."
+  },
+  "files": "Files",
+  "downloads": "Downloads"
+}

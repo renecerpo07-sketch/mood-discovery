@@ -1,0 +1,8 @@
+{
+  "seed": {
+    "mood": "tu estado de ánimo «{mood}»",
+    "taste": "tus gustos",
+    "favorites": "tus favoritos",
+    "combo": "tu combinación «{combo}»"
+  }
+}

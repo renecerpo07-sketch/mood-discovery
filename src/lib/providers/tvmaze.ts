@@ -1,3 +1,4 @@
+import { genreName } from "@/lib/recommendations/labels";
 import "server-only";
 import { fetchJson, memo } from "@/lib/api/http";
 import { makeRef, type ContentItem, type Page, type Person } from "@/types/content";
@@ -56,13 +57,8 @@ export const TMDB_TV_GENRE_TO_TVMAZE: Record<string, string[]> = {
   "10768": ["War", "History"], "37": ["Western"], "10749": ["Romance"], "27": ["Horror"], "53": ["Thriller"],
 };
 
-/** Spanish labels for TVmaze genres (display only; the taxonomy reads both languages). */
-const GENRE_ES: Record<string, string> = {
-  Action: "Acción", Adventure: "Aventura", Anime: "Anime", Children: "Infantil", Comedy: "Comedia", Crime: "Crimen", Drama: "Drama",
-  Espionage: "Espionaje", Family: "Familia", Fantasy: "Fantasía", Food: "Cocina", History: "Historia", Horror: "Terror", Legal: "Legal",
-  Medical: "Médica", Music: "Música", Mystery: "Misterio", Nature: "Naturaleza", Romance: "Romance", "Science-Fiction": "Ciencia ficción",
-  Sports: "Deporte", Supernatural: "Sobrenatural", Thriller: "Suspense", Travel: "Viajes", War: "Bélica", Western: "Western", DIY: "Bricolaje", Adult: "Adultos",
-};
+/** TVmaze genre -> genre key (display name comes from the UI dictionary; keywords keep the English original). */
+const GENRE_KEY: Record<string, string> = {"Action":"action","Adventure":"adventure","Anime":"anime","Children":"children","Comedy":"comedy","Crime":"crime","Drama":"drama","Espionage":"espionage","Family":"family","Fantasy":"fantasy","Food":"food","History":"history","Horror":"horror","Legal":"legal","Medical":"medical","Music":"music","Mystery":"mystery","Nature":"nature","Romance":"romance","Science-Fiction":"scifi","Sports":"sports","Supernatural":"supernatural","Thriller":"thriller","Travel":"travel","War":"war","Western":"western","DIY":"diy","Adult":"adult"};
 
 const stripHtml = (s?: string | null) => (s ? s.replace(/<[^>]+>/g, "").replace(/\s+\n/g, "\n").trim() : null);
 const https = (u?: string | null) => (u ? u.replace(/^http:/, "https:") : null);
@@ -84,7 +80,7 @@ export function normalizeShow(s: RawShow): ContentItem {
     image: https(s.image?.original ?? s.image?.medium),
     year: s.premiered ? Number(s.premiered.slice(0, 4)) : null,
     releaseDate: s.premiered ?? null,
-    genres: s.genres.map((g) => GENRE_ES[g] ?? g),
+    genres: s.genres.map((g) => (GENRE_KEY[g] ? genreName(GENRE_KEY[g]) : g)),
     keywords: [s.type, ...(s.genres ?? [])].filter((x): x is string => Boolean(x) && x !== "Scripted"),
     creators,
     cast,
@@ -200,10 +196,9 @@ export async function personWorks(name: string): Promise<ContentItem[]> {
     .map(normalizeShow);
 }
 
-/** Spanish genre list exposed with TMDB-compatible ids (so moods, taxonomy and filters stay the same). */
-export const TV_GENRES: { id: number; name: string }[] = [
-  { id: 10759, name: "Acción y aventura" }, { id: 16, name: "Animación" }, { id: 35, name: "Comedia" }, { id: 80, name: "Crimen" },
-  { id: 99, name: "Documental" }, { id: 18, name: "Drama" }, { id: 10751, name: "Familia" }, { id: 10762, name: "Infantil" },
-  { id: 9648, name: "Misterio" }, { id: 10749, name: "Romance" }, { id: 10765, name: "Ciencia ficción y fantasía" },
-  { id: 27, name: "Terror" }, { id: 53, name: "Suspense" }, { id: 10768, name: "Bélica" }, { id: 37, name: "Western" },
+/** Genre list exposed with TMDB-compatible ids (so moods, taxonomy and filters stay the same); names follow the UI language. */
+const TV_GENRE_KEYS: [number, string][] = [
+  [10759, "actionAdventure"], [16, "animation"], [35, "comedy"], [80, "crime"], [99, "documentary"], [18, "drama"], [10751, "family"], [10762, "children"],
+  [9648, "mystery"], [10749, "romance"], [10765, "scifiFantasy"], [27, "horror"], [53, "thriller"], [10768, "war"], [37, "western"],
 ];
+export const tvGenres = () => TV_GENRE_KEYS.map(([id, k]) => ({ id, name: genreName(k) }));

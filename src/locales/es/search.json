@@ -1,0 +1,20 @@
+{
+  "groups": {
+    "tracks": "Canciones",
+    "artists": "Artistas",
+    "albums": "Álbumes"
+  },
+  "aria": "Buscar artistas, canciones, álbumes, películas, series, libros, géneros, moods o inspiración",
+  "placeholder": "Artistas, canciones, películas, series, libros, géneros, moods…",
+  "clear": "Borrar búsqueda",
+  "all": "Todo",
+  "recent": "Búsquedas recientes",
+  "clearRecent": "Borrar",
+  "byMood": "Explora por estado de ánimo",
+  "tryGenre": "Prueba con un género o un estilo",
+  "noResultsText": "Prueba otra categoría o una palabra más general.",
+  "moodResult": "Mood: {name}",
+  "inspirationFor": "Inspiración visual: «{q}»",
+  "seeAll": "Ver todos los resultados de «{q}» con filtros y orden",
+  "dialogTitle": "Buscar en MOOD"
+}

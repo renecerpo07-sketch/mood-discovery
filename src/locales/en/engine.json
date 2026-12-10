@@ -1,0 +1,54 @@
+{
+  "noun": {
+    "movie": "this film",
+    "tv": "this series",
+    "book": "this book",
+    "track": "this song",
+    "album": "this album",
+    "artist": "this artist"
+  },
+  "role": {
+    "movie": "director",
+    "tv": "creator",
+    "book": "author",
+    "track": "artist",
+    "album": "artist",
+    "artist": "artist"
+  },
+  "reason": {
+    "creator": "Same {role}: {names}",
+    "genres": "Shared genres: {list}",
+    "themes": "Atmosphere of {list}",
+    "keywords": "Shared themes: {list}",
+    "cast": "With {names}",
+    "era": "From the same era ({decade}s)",
+    "language": "In the same original language",
+    "profile": "Fits your profile: {list}"
+  },
+  "part": {
+    "themes": "shares elements of {list}",
+    "genres": "shares the {list} genres",
+    "creator": "has the same {role} ({name})",
+    "keywords": "explores themes like {list}",
+    "era": "belongs to the same era"
+  },
+  "explain": {
+    "because": "We recommend {noun} because, like “{seed}”, it {parts}.",
+    "mood": "We recommend {noun} because it {parts}, in tune with {seed}.",
+    "cross": "We recommend {noun} because, although it's from {category}, like “{seed}” it {parts}.",
+    "detour": "A deliberate detour: {noun} strays from “{seed}” but connects with your taste in an unexpected way.",
+    "detourMood": "A deliberate detour: {noun} is off the usual path, but it may open a new one.",
+    "close": "We recommend {noun} for how close it is to “{seed}”."
+  },
+  "match": {
+    "shared": "They share {list}",
+    "little": "They share very little",
+    "preferred": "“{title}” fits your profile better.",
+    "level": {
+      "very-close": "Kindred spirits",
+      "similar": "Highly compatible",
+      "related": "Distant relatives",
+      "unexpected": "Different worlds"
+    }
+  }
+}

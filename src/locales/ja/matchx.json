@@ -1,0 +1,26 @@
+{
+  "workA": "作品 A",
+  "workB": "作品 B",
+  "pickTwo": "2つの作品を選ぶ",
+  "pickTwoText": "たとえば映画とその原作、迷っている2枚のアルバムなど。",
+  "closer": "あなた向き",
+  "sharedThemes": "共通のテーマ",
+  "sharedGenres": "共通のジャンル",
+  "onlyIn": "「{title}」だけ",
+  "sharedCreators": "共通のクリエイター",
+  "sharedKeywords": "共通のキーワード",
+  "gap": "年代の差",
+  "sameYear": "同じ年",
+  "years": {
+    "one": "{count} 年",
+    "few": "{count} 年",
+    "many": "{count} 年",
+    "other": "{count} 年"
+  },
+  "signIn": "ログインして評価すると、どちらが合うかわかります。",
+  "title": "あなたにぴったりの組み合わせ",
+  "lead": "気分、欲しいもの、エネルギー、求める体験を選ぶと、MOOD が実在のカタログと照合します。",
+  "comparator": "比較",
+  "compareTitle": "どれくらい似ている？",
+  "compareLead": "2つの作品（同じ種類でも別ジャンルでも）を比べ、共通点とあなたに合う方を見つけましょう。"
+}

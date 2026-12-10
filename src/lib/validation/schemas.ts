@@ -2,12 +2,12 @@ import { z } from "zod";
 
 export const REF_REGEX = /^(deezer|tmdb|tvmaze|wikidata|gbooks|openlibrary):(track|album|artist|movie|tv|book):[A-Za-z0-9_\-]{1,64}$/;
 
-export const refSchema = z.string().regex(REF_REGEX, "Referencia de contenido no válida");
+export const refSchema = z.string().regex(REF_REGEX, "validation.ref");
 export const categorySchema = z.enum(["music", "movies", "series", "books"]);
-export const moodSchema = z.enum(["happy", "nostalgic", "romantic", "melancholic", "relaxed", "motivated", "mysterious", "dreamy", "adventurous", "reflective"]);
+export const moodSchema = z.enum(["happy", "nostalgic", "melancholic", "romantic", "relaxed", "anxious", "motivated", "lonely", "dreamy", "mysterious", "creative", "reflective", "energetic", "hopeful", "adventurous"]);
 
 export const searchQuerySchema = z.object({
-  q: z.string().trim().min(1, "Escribe algo para buscar").max(200),
+  q: z.string().trim().min(1, "validation.query").max(200),
   category: z.enum(["all", "music", "movies", "series", "books"]).default("all"),
   page: z.coerce.number().int().min(1).max(500).default(1),
   field: z.string().max(20).optional(),
@@ -29,45 +29,45 @@ export const browseSchema = z.object({
 });
 
 export const collectionSchema = z.object({
-  name: z.string().trim().min(1, "Ponle un nombre").max(80, "Máximo 80 caracteres"),
-  description: z.string().trim().max(400, "Máximo 400 caracteres").optional().or(z.literal("")),
+  name: z.string().trim().min(1, "validation.nameRequired").max(80, "validation.max80"),
+  description: z.string().trim().max(400, "validation.max400").optional().or(z.literal("")),
 });
 
 export const usernameSchema = z
   .string()
   .trim()
   .toLowerCase()
-  .regex(/^[a-z0-9_.]{3,24}$/, "3–24 caracteres: letras, números, punto o guion bajo");
+  .regex(/^[a-z0-9_.]{3,24}$/, "validation.username");
 
 export const profileSchema = z.object({
-  display_name: z.string().trim().min(1, "Escribe un nombre").max(60),
+  display_name: z.string().trim().min(1, "validation.displayName").max(60),
   username: usernameSchema.optional().or(z.literal("")),
   bio: z.string().trim().max(280).optional().or(z.literal("")),
 });
 
 export const passwordChangeSchema = z
   .object({
-    password: z.string().min(8, "Mínimo 8 caracteres").max(72).regex(/[a-zA-Z]/, "Incluye al menos una letra").regex(/[0-9]/, "Incluye al menos un número"),
+    password: z.string().min(8, "validation.min8").max(72).regex(/[a-zA-Z]/, "validation.letter").regex(/[0-9]/, "validation.number"),
     confirm: z.string(),
   })
-  .refine((d) => d.password === d.confirm, { path: ["confirm"], message: "Las contraseñas no coinciden" });
+  .refine((d) => d.password === d.confirm, { path: ["confirm"], message: "validation.mismatch" });
 
 export const credentialsSchema = z.object({
-  email: z.string().trim().email("Correo no válido").max(200),
-  password: z.string().min(8, "Mínimo 8 caracteres").max(72),
+  email: z.string().trim().email("validation.email").max(200),
+  password: z.string().min(8, "validation.min8").max(72),
 });
 
 export const registerSchema = credentialsSchema
   .extend({
-    display_name: z.string().trim().min(2, "Escribe tu nombre completo").max(60),
+    display_name: z.string().trim().min(2, "validation.fullName").max(60),
     password: z
       .string()
-      .min(8, "Mínimo 8 caracteres")
+      .min(8, "validation.min8")
       .max(72)
-      .regex(/[a-zA-Z]/, "Incluye al menos una letra")
-      .regex(/[0-9]/, "Incluye al menos un número"),
+      .regex(/[a-zA-Z]/, "validation.letter")
+      .regex(/[0-9]/, "validation.number"),
     confirm: z.string(),
   })
-  .refine((d) => d.password === d.confirm, { path: ["confirm"], message: "Las contraseñas no coinciden" });
+  .refine((d) => d.password === d.confirm, { path: ["confirm"], message: "validation.mismatch" });
 
 export const compareSchema = z.object({ a: refSchema, b: refSchema });

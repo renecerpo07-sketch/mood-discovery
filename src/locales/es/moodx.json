@@ -1,0 +1,20 @@
+{
+  "emptySource": "Esta fuente no devolvió resultados para este estado de ánimo.",
+  "someFailed": "Algunas fuentes no respondieron:",
+  "titles": {
+    "music": "Para escuchar",
+    "movies": "Para ver esta noche",
+    "series": "Para quedarse varios capítulos",
+    "books": "Para leer despacio"
+  },
+  "emptyTitle": "Elige cómo te sientes",
+  "emptyText": "No hay respuestas incorrectas. Puedes elegir varios estados de ánimo y cambiarlos cuando quieras.",
+  "moods": "Estados de ánimo",
+  "title": "¿Cómo te sientes hoy?",
+  "lead": "Elige uno o varios estados de ánimo y MOOD reúne música, películas, series, libros y fotografía que los acompañan. Cada elección explica su conexión con lo que sientes.",
+  "pickHint": "Puedes combinar hasta {max} estados de ánimo.",
+  "youFeel": "Te sientes",
+  "removeMood": "Quitar {mood}",
+  "visual": "Ver inspiración visual de este mood",
+  "more": "Otras opciones"
+}

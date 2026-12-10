@@ -1,0 +1,26 @@
+{
+  "workA": "作品 A",
+  "workB": "作品 B",
+  "pickTwo": "选择两部作品",
+  "pickTwoText": "例如一部电影和启发它的书，或两张难以抉择的专辑。",
+  "closer": "更契合你",
+  "sharedThemes": "共同主题",
+  "sharedGenres": "共同类型",
+  "onlyIn": "仅见于《{title}》",
+  "sharedCreators": "共同创作者",
+  "sharedKeywords": "共同关键词",
+  "gap": "时间差",
+  "sameYear": "同一年",
+  "years": {
+    "one": "{count} 年",
+    "few": "{count} 年",
+    "many": "{count} 年",
+    "other": "{count} 年"
+  },
+  "signIn": "登录并评价内容，看看哪部更适合你。",
+  "title": "你的完美组合",
+  "lead": "选择你的心情、想要什么、能量多少以及想要的体验，MOOD 会与真实目录交叉匹配。",
+  "comparator": "比较器",
+  "compareTitle": "它们有多相似？",
+  "compareLead": "比较两部作品（同类或跨领域），发现它们的共同点以及哪部更适合你。"
+}

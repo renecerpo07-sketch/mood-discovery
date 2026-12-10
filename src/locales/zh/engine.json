@@ -1,0 +1,54 @@
+{
+  "noun": {
+    "movie": "这部电影",
+    "tv": "这部剧",
+    "book": "这本书",
+    "track": "这首歌",
+    "album": "这张专辑",
+    "artist": "这位艺人"
+  },
+  "role": {
+    "movie": "导演",
+    "tv": "主创",
+    "book": "作者",
+    "track": "艺人",
+    "album": "艺人",
+    "artist": "艺人"
+  },
+  "reason": {
+    "creator": "同一{role}：{names}",
+    "genres": "共同类型：{list}",
+    "themes": "{list}的氛围",
+    "keywords": "共同主题：{list}",
+    "cast": "主演：{names}",
+    "era": "同一年代（{decade} 年代）",
+    "language": "原始语言相同",
+    "profile": "符合你的偏好：{list}"
+  },
+  "part": {
+    "themes": "带有{list}的元素",
+    "genres": "同属{list}类型",
+    "creator": "出自同一位{role}（{name}）",
+    "keywords": "探讨了{list}等主题",
+    "era": "属于同一时代"
+  },
+  "explain": {
+    "because": "推荐{noun}，因为它和《{seed}》一样{parts}。",
+    "mood": "推荐{noun}，因为它{parts}，与{seed}相契合。",
+    "cross": "推荐{noun}：虽然属于{category}，但它和《{seed}》一样{parts}。",
+    "detour": "一次有意的绕行：{noun}与《{seed}》相去甚远，却以意想不到的方式契合你的品味。",
+    "detourMood": "一次有意的绕行：{noun}不走寻常路，却可能为你打开新方向。",
+    "close": "推荐{noun}，因为它与《{seed}》很接近。"
+  },
+  "match": {
+    "shared": "它们共享{list}",
+    "little": "几乎没有共同点",
+    "preferred": "《{title}》更符合你的偏好。",
+    "level": {
+      "very-close": "灵魂伴侣",
+      "similar": "高度契合",
+      "related": "远亲",
+      "unexpected": "截然不同的世界"
+    }
+  }
+}

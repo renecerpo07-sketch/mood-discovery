@@ -15,16 +15,21 @@ import { useCommandSearch } from "@/components/search/command-search";
 import { MOOD_BY_ID, type MoodId } from "@/lib/recommendations/moods";
 import { getBrowserSupabase } from "@/lib/supabase/client";
 import { listRecommendationHistory, type HistoryRow } from "@/lib/database/repo";
-import { THEME_LABEL, type Theme } from "@/lib/recommendations/taxonomy";
+import type { Theme } from "@/lib/recommendations/taxonomy";
+import { useT } from "@/i18n/client";
+import { useLabels } from "@/i18n/labels";
 import { itemHref, type ContentItem, type Recommendation } from "@/types/content";
+import type { PhotoDTO } from "@/components/inspiration/photo-card";
 
 export function ForYou() {
+  const labels = useLabels();
+  const t = useT();
   const { data, error, loading, retry } = useApi<{ themes: Theme[]; items: ContentItem[]; recommendations: Recommendation[]; errors: string[] }>("/api/for-you");
   return (
     <section>
       <SectionHeader
-        eyebrow="Recomendaciones para ti"
-        title={data?.themes.length ? `Porque te atrae ${data.themes.map((t) => THEME_LABEL[t]).slice(0, 2).join(" y ")}` : "Para empezar"}
+        eyebrow={t("dashboard.forYou")}
+        title={data?.themes.length ? t("dashboard.becauseThemes", { list: labels.list(data.themes.slice(0, 2).map(labels.theme)) }) : t("dashboard.toStart")}
       />
       {error && <ErrorState message={error.message} onRetry={retry} />}
       {loading && (
@@ -35,8 +40,8 @@ export function ForYou() {
       {data && data.recommendations.length > 0 && <RecommendationGrid recs={data.recommendations} source="for-you" />}
       {data && !data.recommendations.length && (
         <>
-          <p className="mb-6 max-w-xl text-sm text-soft">Aún no conocemos tus gustos. Mientras tanto, esto es lo que más se está viendo esta semana. Guarda o valora cualquier cosa y esta sección cambiará.</p>
-          <Rail title="Tendencias de la semana" items={data.items} showCategory />
+          <p className="mb-6 max-w-xl text-sm text-soft">{t("home.noTaste")}</p>
+          <Rail title={t("dashboard.weekTrends")} items={data.items} showCategory />
         </>
       )}
     </section>
@@ -44,14 +49,16 @@ export function ForYou() {
 }
 
 export function DashboardMoods({ current }: { current: string | null }) {
+  const labels = useLabels();
+  const t = useT();
   const router = useRouter();
   const mood = current && current in MOOD_BY_ID ? MOOD_BY_ID[current as MoodId] : null;
   return (
     <div className="space-y-4">
       {mood && (
         <p className="text-sm text-soft">
-          Tu último ánimo fue <span className="font-semibold text-fg">{mood.label.toLowerCase()}</span>.{" "}
-          <Link href={`/mood?m=${mood.id}`} className="text-lavender underline-offset-4 hover:underline">Seguir explorándolo</Link>
+          {t("dashboard.lastMood")} <span className="font-semibold text-fg">{labels.mood(mood.id).name}</span>.{" "}
+          <Link href={`/mood?m=${mood.id}`} className="text-lavender underline-offset-4 hover:underline">{t("dashboard.keepExploring")}</Link>
         </p>
       )}
       <MoodPicker compact value={mood ? [mood.id] : []} onChange={(id) => router.push(`/mood?m=${id}`)} />
@@ -60,6 +67,7 @@ export function DashboardMoods({ current }: { current: string | null }) {
 }
 
 export function SearchHero() {
+  const t = useT();
   const search = useCommandSearch();
   return (
     <button
@@ -69,19 +77,21 @@ export function SearchHero() {
       className="glass mt-8 flex h-14 w-full max-w-2xl items-center gap-3 rounded-2xl px-5 text-left text-soft transition hover:border-violet/40 hover:text-fg"
     >
       <Search className="size-5" />
-      <span className="flex-1">Busca una canción, película, serie, libro o artista…</span>
+      <span className="flex-1">{t("dashboard.searchHint")}</span>
       <kbd className="hidden rounded-md border border-line px-2 py-0.5 text-xs text-subtle sm:inline">Ctrl K</kbd>
     </button>
   );
 }
 
 export function Trending() {
+  const t = useT();
   const { data } = useApi<{ items: ContentItem[] }>("/api/radar?section=trending");
   if (!data?.items.length) return null;
-  return <Rail eyebrow="Trending" title="Lo que se mueve esta semana" items={data.items.slice(0, 16)} showCategory />;
+  return <Rail eyebrow={t("dashboard.trending")} title={t("dashboard.trendingTitle")} items={data.items.slice(0, 16)} showCategory />;
 }
 
 export function RecentDiscoveries() {
+  const t = useT();
   const { user } = useLibrary();
   const [rows, setRows] = useState<HistoryRow[] | null>(null);
   useEffect(() => {
@@ -95,7 +105,7 @@ export function RecentDiscoveries() {
   if (!rows?.length) return null;
   return (
     <section>
-      <SectionHeader eyebrow="Historial" title="Descubrimientos recientes" action={<History className="size-4 text-subtle" />} />
+      <SectionHeader eyebrow={t("dashboard.history")} title={t("dashboard.recent")} action={<History className="size-4 text-subtle" />} />
       <div className="scrollbar-none -mx-5 flex gap-4 overflow-x-auto px-5 md:mx-0 md:px-0">
         {rows.map((r) => (
           <Link key={r.id} href={itemHref({ ref: r.item_ref, category: r.category })} className="group w-40 shrink-0">
@@ -111,13 +121,63 @@ export function RecentDiscoveries() {
 
 /** Time-of-day greeting computed in the visitor's own timezone. */
 export function Greeting({ name }: { name: string }) {
-  const hello = useSyncExternalStore(
+  const t = useT();
+  const key = useSyncExternalStore(
     () => () => {},
     () => {
       const h = new Date().getHours();
-      return h < 6 ? "Buenas noches" : h < 13 ? "Buenos días" : h < 21 ? "Buenas tardes" : "Buenas noches";
+      return h < 6 ? "night" : h < 13 ? "morning" : h < 21 ? "afternoon" : "night";
     },
-    () => "Hola",
+    () => "hello",
   );
-  return <>{hello}, {name}.</>;
+  return <>{t(`home.greet.${key}`, { name })}</>;
+}
+
+/** "Because you loved…": similar picks to the most recent favourite (real catalog data via /api/similar). */
+export function BecauseYouLoved() {
+  const t = useT();
+  const { favorites } = useLibrary();
+  const last = [...favorites.values()].sort((a, b) => b.created_at.localeCompare(a.created_at))[0];
+  const { data } = useApi<{ recommendations: Recommendation[] }>(last ? `/api/similar?ref=${encodeURIComponent(last.item_ref)}` : null);
+  if (!last || !data?.recommendations.length) return null;
+  return (
+    <section>
+      <SectionHeader eyebrow={t("home.because")} title={t("home.becauseTitle", { title: last.title })} />
+      <RecommendationGrid recs={data.recommendations.slice(0, 10)} source="similar" seedRef={last.item_ref} />
+    </section>
+  );
+}
+
+/** Recently added: newest releases across catalogs. */
+export function RecentlyAdded() {
+  const t = useT();
+  const { data } = useApi<{ items: ContentItem[] }>("/api/radar?section=new");
+  if (!data?.items.length) return null;
+  return <Rail eyebrow={t("home.recentEyebrow")} title={t("home.recentTitle")} items={data.items.slice(0, 16)} showCategory />;
+}
+
+/** Visual inspiration teaser: credited real photos for the current mood (or a curated collection). */
+export function HomeInspiration({ mood }: { mood: string | null }) {
+  const t = useT();
+  const q = mood && mood in MOOD_BY_ID ? `mood=${mood}` : "collection=cinematic-nights";
+  const { data } = useApi<{ items: PhotoDTO[] }>(`/api/inspiration?${q}&per=8`);
+  const photos = (data?.items ?? []).slice(0, 8);
+  return (
+    <section>
+      <SectionHeader eyebrow={t("nav.inspiration")} title={t("home.inspirationTitle")} action={<Link href="/inspiration" className="text-sm font-semibold text-lavender hover:underline">{t("common.actions.seeAll")}</Link>} />
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+        {photos.length
+          ? photos.map((p) => (
+              <a key={p.id} href={p.pageUrl ?? "/inspiration"} target="_blank" rel="noreferrer" className="group relative aspect-[4/5] overflow-hidden rounded-2xl bg-line/60">
+                {/* eslint-disable-next-line @next/next/no-img-element -- credited Pexels / Openverse photo */}
+                <img src={p.thumb} alt={p.alt ?? ""} loading="lazy" referrerPolicy="no-referrer" className="size-full object-cover transition duration-700 group-hover:scale-105" />
+                <span className="absolute inset-x-0 bottom-0 truncate bg-gradient-to-t from-black/70 to-transparent px-3 pb-2 pt-6 text-[11px] text-white/85">
+                  {t("inspiration.photoBy", { name: p.photographer ?? "—" })} · {p.provider === "pexels" ? "Pexels" : "Openverse"}
+                </span>
+              </a>
+            ))
+          : Array.from({ length: 8 }).map((_, i) => <span key={i} className="aspect-[4/5] animate-pulse rounded-2xl bg-line/50" />)}
+      </div>
+    </section>
+  );
 }

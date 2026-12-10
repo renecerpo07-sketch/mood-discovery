@@ -1,0 +1,19 @@
+{
+  "similarity": "相似度评分",
+  "artist": "艺人",
+  "direction": "导演 / 主创",
+  "noDescription": "来源未提供简介。",
+  "fullPage": "查看完整详情",
+  "trailer": "YouTube 预告片",
+  "related": "相关内容",
+  "noMatches": "匹配不足",
+  "noMatchesText": "目录未返回可比较的内容，请换个标题试试。",
+  "engine": "MOOD 相似度引擎",
+  "tryThese": {
+    "music": "喜欢的话，试试这些歌曲和艺人",
+    "movies": "喜欢的话，试试这些电影",
+    "series": "喜欢的话，试试这些剧集",
+    "books": "喜欢的话，试试这些书"
+  },
+  "engineText": "通过比较类型、主题、关键词、创作者、年代和语言计算，并按你的评价调整。每个结果都会说明原因。"
+}

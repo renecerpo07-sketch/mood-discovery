@@ -1,8 +1,9 @@
+import { localized } from "@/lib/i18n-request";
 import { fail, ok } from "@/lib/api/respond";
 import { forYou } from "@/lib/services/catalog";
 import { getTasteContext } from "@/lib/database/taste";
 
-export async function GET() {
+async function handleGET(_req: Request) {
   try {
     const taste = await getTasteContext();
     return ok(await forYou(taste.profile, [...taste.saved, ...taste.disliked], taste.serendipity));
@@ -10,3 +11,5 @@ export async function GET() {
     return fail(err);
   }
 }
+
+export const GET = localized(handleGET);

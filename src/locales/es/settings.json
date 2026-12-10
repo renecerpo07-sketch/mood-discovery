@@ -1,0 +1,71 @@
+{
+  "title": "Tu cuenta y tus preferencias.",
+  "signIn": "Inicia sesión para editar tu perfil, tus preferencias y tus datos.",
+  "loadError": "No se pudieron cargar tus ajustes",
+  "saved": "Preferencias guardadas",
+  "saveError": "No se pudo guardar",
+  "appearance": {
+    "title": "Apariencia",
+    "text": "Claro, oscuro o según tu sistema. Se guarda en este dispositivo y, con sesión iniciada, en tu cuenta."
+  },
+  "language": {
+    "title": "Idioma",
+    "text": "Idioma de la interfaz. Los títulos y nombres propios no se traducen."
+  },
+  "profile": {
+    "title": "Perfil",
+    "text": "Así te ven en MOOD: foto, nombre y nombre de usuario."
+  },
+  "account": {
+    "title": "Cuenta",
+    "text": "Correo de acceso y contraseña."
+  },
+  "connected": {
+    "title": "Cuentas conectadas",
+    "text": "Métodos con los que puedes iniciar sesión."
+  },
+  "discovery": {
+    "title": "Descubrimiento",
+    "text": "Cómo debe comportarse el motor de recomendaciones.",
+    "contentLanguages": "Idiomas de contenido",
+    "surprise": "Nivel de sorpresa: {value}%",
+    "surpriseHint": "Más alto = más descubrimientos inesperados.",
+    "hideDisliked": "Ocultar lo que marqué como «No es para mí»",
+    "saveHistory": "Guardar mi historial de búsquedas",
+    "onboarding": "Repetir onboarding",
+    "clearHistory": "Borrar historial de búsquedas"
+  },
+  "visual": {
+    "title": "Preferencias visuales",
+    "text": "Colores, estéticas fotográficas y categorías de inspiración que te gustan.",
+    "colors": "Colores favoritos",
+    "aesthetics": "Estéticas fotográficas",
+    "categories": "Categorías de inspiración"
+  },
+  "privacy": {
+    "title": "Privacidad y datos",
+    "text": "Tú decides cómo se usan tus datos. Cada cuenta solo puede ver los suyos.",
+    "personalize": "Personalizar recomendaciones con mi actividad",
+    "personalizeHint": "Si lo desactivas, MOOD recomienda solo a partir de lo que eliges en cada momento.",
+    "sensitive": "MOOD nunca deduce datos sensibles (salud, religión, orientación, política…) a partir de tus gustos culturales.",
+    "export": "Descargar mis datos (JSON)"
+  },
+  "ai": {
+    "title": "IA opcional",
+    "text": "MOOD funciona sin IA: el motor usa reglas y metadatos. Si quieres explicaciones redactadas por un modelo, añade tu propia clave de Anthropic. Se guarda solo en este navegador.",
+    "key": "Clave de API",
+    "saved": "Clave guardada en este navegador",
+    "removed": "Clave eliminada"
+  },
+  "session": {
+    "title": "Sesión y cuenta",
+    "text": "Cerrar sesión en este dispositivo o eliminar tu cuenta y todos tus datos."
+  },
+  "clear": {
+    "title": "¿Borrar historial de búsquedas?",
+    "text": "Se eliminarán todas tus búsquedas guardadas. No se puede deshacer.",
+    "confirm": "Borrar",
+    "done": "Historial borrado",
+    "error": "No se pudo borrar"
+  }
+}

@@ -1,3 +1,4 @@
+import { localized, requestLocale } from "@/lib/i18n-request";
 import { z } from "zod";
 import { NextResponse } from "next/server";
 import { fail } from "@/lib/api/respond";
@@ -13,8 +14,9 @@ import { refSchema } from "@/lib/validation/schemas";
  * Only public catalog metadata (titles, genres, synopsis) is sent — never user data.
  */
 const body = z.object({ seed: refSchema, candidate: refSchema });
+const LANG_NAME: Record<string, string> = { es: "Spanish", en: "English", zh: "Simplified Chinese", ja: "Japanese", ru: "Russian" };
 
-export async function POST(req: Request) {
+async function handlePOST(req: Request) {
   try {
     const key = req.headers.get("x-user-ai-key")?.trim() || env.aiKey;
     if (!key) {
@@ -24,7 +26,7 @@ export async function POST(req: Request) {
     const [a, b] = await Promise.all([getItem(seed), getItem(candidate)]);
     const metrics = similarity(a.item, b.item);
     const describe = (i: typeof a.item) =>
-      `${i.title} (${i.category}, ${i.year ?? "s/f"}) — creadores: ${i.creators.join(", ") || "n/d"}; géneros: ${i.genres.join(", ") || "n/d"}; sinopsis: ${(i.description ?? "").slice(0, 500)}`;
+      `${i.title} (${i.category}, ${i.year ?? "n.d."}) — creators: ${i.creators.join(", ") || "n/a"}; genres: ${i.genres.join(", ") || "n/a"}; synopsis: ${(i.description ?? "").slice(0, 500)}`;
 
     const res = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",
@@ -35,7 +37,7 @@ export async function POST(req: Request) {
         messages: [
           {
             role: "user",
-            content: `Eres el editor cultural de MOOD. En español y en 2 frases (máx. 60 palabras), explica por qué a alguien que disfrutó A podría gustarle B. Sé concreto sobre atmósfera, temas y tono. No inventes datos que no estén aquí.\nA: ${describe(a.item)}\nB: ${describe(b.item)}\nCoincidencias calculadas: ${metrics.sharedThemes.join(", ") || "ninguna clara"}.`,
+            content: `You are MOOD's cultural editor. Write in ${LANG_NAME[requestLocale()] ?? "Spanish"}, in 2 sentences (max 60 words): explain why someone who enjoyed A might like B. Be concrete about atmosphere, themes and tone. Do not invent facts that are not given here.\nA: ${describe(a.item)}\nB: ${describe(b.item)}\nComputed overlaps: ${metrics.sharedThemes.join(", ") || "none clear"}.`,
           },
         ],
       }),
@@ -50,3 +52,5 @@ export async function POST(req: Request) {
     return fail(err);
   }
 }
+
+export const POST = localized(handlePOST);

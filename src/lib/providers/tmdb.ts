@@ -2,6 +2,8 @@ import "server-only";
 import { env } from "@/lib/env";
 import { fetchJson, ProviderError } from "@/lib/api/http";
 import { makeRef, type ContentItem, type Page, type Person } from "@/types/content";
+import { requestLocale } from "@/lib/i18n-request";
+import { TMDB_LANGUAGE } from "@/i18n/config";
 
 /**
  * TMDB integration (movies + TV).
@@ -23,7 +25,8 @@ function ensureConfigured() {
 function url(path: string, params: Record<string, string | number | undefined> = {}) {
   const u = new URL(BASE + path);
   if (!env.tmdbToken && env.tmdbKey) u.searchParams.set("api_key", env.tmdbKey);
-  if (!("language" in params)) u.searchParams.set("language", env.defaultLanguage);
+  // Titles, synopses and genres in the visitor's language (TMDB falls back to the original when untranslated).
+  if (!("language" in params)) u.searchParams.set("language", process.env.DEFAULT_CONTENT_LANGUAGE && requestLocale() === "es" ? env.defaultLanguage : TMDB_LANGUAGE[requestLocale()]);
   for (const [k, v] of Object.entries(params)) {
     if (v !== undefined && v !== "") u.searchParams.set(k, String(v));
   }

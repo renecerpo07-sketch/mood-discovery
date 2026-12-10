@@ -12,7 +12,7 @@ MOOD es una plataforma para descubrir **música, películas, series y libros** s
 | Movie Finder | `/movies` | Busca en TMDB (o en Wikidata sin clave) y lista destacadas, novedades o clásicos. Filtra por género, año, idioma y orden, o por persona (actor/director). |
 | Series Finder | `/series` | Lo mismo para TV: populares, mejor valoradas, por género, año y creador. |
 | Book Finder | `/books` | Busca por título, autor, ISBN, temática, editorial o idioma en Google Books, con Open Library como respaldo. |
-| Mood Explorer | `/mood` | 10 estados de ánimo convertidos en temáticas, géneros y materias. |
+| Mood Explorer | `/mood` | 15 estados de ánimo convertidos en temáticas, géneros y materias. |
 | Cross Discovery | `/discover/cross` | A partir de una obra, encuentra música, artistas, películas, series y libros afines. |
 | Mood Match | `/discover/match` | Combina ánimo, categoría, nivel de energía y tipo de experiencia, con filtros de género. Incluye un comparador de dos obras. |
 | Surprise Me | `/surprise` | Ruleta que baraja y reparte cuatro cartas (película, serie, música y libro). Combina un tema favorito con uno sin explorar y nunca repite lo guardado o descartado. |
@@ -24,6 +24,8 @@ MOOD es una plataforma para descubrir **música, películas, series y libros** s
 | Inicio | `/dashboard` | Saludo, ánimo actual, accesos a Daily, Radar y Surprise, "Para ti", tendencias, historial y catálogos. |
 | Cuentas | `/register`, `/login`, `/settings` | Supabase Auth: correo y contraseña con verificación, Google OAuth, recuperación de contraseña, avatar, @usuario, cambio de correo y contraseña, cuentas conectadas y eliminación de cuenta. Ver [docs/AUTH.md](docs/AUTH.md). |
 | Onboarding | `/onboarding` | 7 pasos opcionales para sembrar tu perfil de gusto. |
+| Inspiración visual | `/inspiration` | Fotografías con autor y licencia de Pexels (con `PEXELS_API_KEY`) u Openverse (Creative Commons, sin clave), por ánimo, estética y color; colecciones curadas y enlaces externos a Cosmos (sin API, sin scraping). Guarda imágenes en tu colección. |
+| Idiomas y temas | Ajustes | Interfaz completa en español, English, 简体中文, 日本語 y Русский; temas claro, oscuro y del sistema. Se guardan en el navegador y, con sesión, en el perfil. |
 
 Valoraciones: **Me encanta / Me gusta / No es para mí**. Actualizan el perfil de gusto y los resultados que descartas no vuelven a aparecer.
 
@@ -71,7 +73,17 @@ Sin ninguna clave, todos los catálogos funcionan:
 - **Películas:** Wikidata + Wikipedia (pósters y sinopsis). Con `TMDB_API_READ_TOKEN` pasa a TMDB, con valoraciones y más datos.
 - **Series:** TVmaze (sin clave). Con TMDB pasa a TMDB.
 - **Libros:** Google Books con respaldo de Open Library.
-- **Cuentas, favoritos y colecciones** necesitan Supabase.
+- **Inspiración visual:** Openverse (sin clave). Con `PEXELS_API_KEY` usa Pexels.
+- **Cuentas, favoritos, colecciones e imágenes guardadas** necesitan Supabase y las tres migraciones de `supabase/migrations` aplicadas en orden (todas son aditivas: no borran datos).
+
+### Traducciones
+
+Los textos viven en `src/locales/<idioma>/<espacio>.json`. Tras editar o añadir claves:
+
+```bash
+node scripts/i18n.mjs index   # regenera el índice
+node scripts/i18n.mjs check   # verifica que los 5 idiomas tengan las mismas claves
+```
 
 Lo que no está configurado muestra un estado claro y no inventa datos. `GET /api/status` indica qué proveedores están activos.
 

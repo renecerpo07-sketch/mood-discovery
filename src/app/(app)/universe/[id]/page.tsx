@@ -1,7 +1,7 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/i18n/server";
 import { CollectionDetail } from "./collection-detail";
 
-export const metadata: Metadata = { title: "Colección" };
+export const generateMetadata = () => pageMeta("pages.collectionOne");
 
 export default async function Page({ params }: PageProps<"/universe/[id]">) {
   const { id } = await params;

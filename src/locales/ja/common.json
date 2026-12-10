@@ -1,0 +1,87 @@
+{
+  "theme": {
+    "label": "テーマ",
+    "light": "ライト",
+    "dark": "ダーク",
+    "system": "システム"
+  },
+  "language": {
+    "label": "言語"
+  },
+  "search": {
+    "placeholder": "アーティスト、映画、本、気分を検索…",
+    "label": "検索"
+  },
+  "actions": {
+    "save": "保存",
+    "saved": "保存済み",
+    "remove": "削除",
+    "open": "開く",
+    "retry": "再試行",
+    "loadMore": "もっと見る",
+    "another": "別のもの",
+    "close": "閉じる",
+    "cancel": "キャンセル",
+    "seeAll": "すべて見る",
+    "surprise": "おまかせ",
+    "signIn": "ログイン",
+    "signUp": "アカウント作成",
+    "signOut": "ログアウト",
+    "addToCollection": "コレクションに追加",
+    "delete": "削除"
+  },
+  "state": {
+    "loading": "読み込み中…",
+    "empty": "まだ何もありません。",
+    "noResults": "「{q}」の結果はありません。"
+  },
+  "errors": {
+    "network": "ネットワークエラー。接続を確認してください。",
+    "request_failed": "リクエストを完了できませんでした。",
+    "internal": "問題が発生しました。もう一度お試しください。",
+    "not_configured": "このデプロイではこのサービスが設定されていません。",
+    "rate_limited": "リクエストが多すぎます。少しお待ちください。",
+    "not_found": "見つかりません。",
+    "timeout": "提供元の応答がタイムアウトしました。",
+    "upstream": "外部サービスが正しく応答しませんでした。",
+    "invalid": "パラメータが無効です。"
+  },
+  "categories": {
+    "music": "音楽",
+    "movies": "映画",
+    "series": "ドラマ",
+    "books": "本",
+    "all": "すべて"
+  },
+  "toast": {
+    "saved": "コレクションに保存しました",
+    "removed": "コレクションから削除しました",
+    "signInToSave": "保存するにはログインしてください",
+    "accountsOff": "このデプロイではアカウントが設定されていません",
+    "error": "保存できませんでした。もう一度お試しください。"
+  },
+  "count": {
+    "items": {
+      "one": "{count} 件",
+      "few": "{count} 件",
+      "many": "{count} 件",
+      "other": "{count} 件"
+    },
+    "results": {
+      "one": "{count} 件の結果",
+      "few": "{count} 件の結果",
+      "many": "{count} 件の結果",
+      "other": "{count} 件の結果"
+    }
+  },
+  "a11y": {
+    "openMenu": "メニューを開く",
+    "menu": "メニュー",
+    "expand": "メニューを展開",
+    "collapse": "メニューを折りたたむ",
+    "home": "MOOD ホーム",
+    "account": "アカウントメニュー",
+    "mainNav": "メイン",
+    "mobileNav": "モバイルナビゲーション"
+  }
+}

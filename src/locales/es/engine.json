@@ -1,0 +1,54 @@
+{
+  "noun": {
+    "movie": "esta película",
+    "tv": "esta serie",
+    "book": "este libro",
+    "track": "esta canción",
+    "album": "este álbum",
+    "artist": "este artista"
+  },
+  "role": {
+    "movie": "director",
+    "tv": "creador",
+    "book": "autor",
+    "track": "artista",
+    "album": "artista",
+    "artist": "artista"
+  },
+  "reason": {
+    "creator": "Mismo {role}: {names}",
+    "genres": "Géneros en común: {list}",
+    "themes": "Atmósfera de {list}",
+    "keywords": "Temas compartidos: {list}",
+    "cast": "Con {names}",
+    "era": "De la misma época (años {decade})",
+    "language": "En el mismo idioma original",
+    "profile": "Encaja con tu perfil: {list}"
+  },
+  "part": {
+    "themes": "comparte elementos de {list}",
+    "genres": "comparte los géneros {list}",
+    "creator": "tiene el mismo {role} ({name})",
+    "keywords": "aborda temas como {list}",
+    "era": "pertenece a la misma época"
+  },
+  "explain": {
+    "because": "Te recomendamos {noun} porque {parts} con «{seed}».",
+    "mood": "Te recomendamos {noun} porque {parts}, en sintonía con {seed}.",
+    "cross": "Te recomendamos {noun} porque, aunque es de {category}, {parts} con «{seed}».",
+    "detour": "Un desvío deliberado: {noun} se aleja de «{seed}», pero conecta con tus gustos de forma inesperada.",
+    "detourMood": "Un desvío deliberado: {noun} se sale de lo habitual, pero puede abrirte un camino nuevo.",
+    "close": "Te recomendamos {noun} por su cercanía con «{seed}»."
+  },
+  "match": {
+    "shared": "Comparten {list}",
+    "little": "Apenas comparten rasgos",
+    "preferred": "«{title}» encaja mejor con tu perfil.",
+    "level": {
+      "very-close": "Almas gemelas",
+      "similar": "Muy compatibles",
+      "related": "Parientes lejanos",
+      "unexpected": "Mundos distintos"
+    }
+  }
+}

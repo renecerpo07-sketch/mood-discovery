@@ -1,27 +1,28 @@
 import { Suspense } from "react";
-import type { Metadata } from "next";
 import { PageHeader, GridSkeleton } from "@/components/layout/primitives";
 import { MoodMatch } from "./mood-match";
+import { getT, pageMeta } from "@/i18n/server";
 import { MoodBuilder } from "./mood-builder";
 
-export const metadata: Metadata = { title: "Mood Match" };
+export const generateMetadata = () => pageMeta("nav.match");
 
-export default function Page() {
+export default async function Page() {
+  const t = await getT();
   return (
     <div className="space-y-24">
       <div>
         <PageHeader
-          eyebrow="Mood Match"
-          title="Tu combinación perfecta"
-          lead="Elige cómo te sientes, qué quieres, cuánta energía tienes y qué experiencia buscas. MOOD lo cruza con catálogos reales."
+          eyebrow={t("nav.match")}
+          title={t("matchx.title")}
+          lead={t("matchx.lead")}
         />
         <MoodBuilder />
       </div>
       <div>
         <PageHeader
-          eyebrow="Comparador"
-          title="¿Cuánto se parecen?"
-          lead="Compara dos obras —del mismo tipo o de mundos distintos— y descubre qué comparten y cuál encaja mejor contigo."
+          eyebrow={t("matchx.comparator")}
+          title={t("matchx.compareTitle")}
+          lead={t("matchx.compareLead")}
         />
         <Suspense fallback={<GridSkeleton count={2} />}>
           <MoodMatch />

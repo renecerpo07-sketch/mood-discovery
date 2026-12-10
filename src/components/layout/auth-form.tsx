@@ -5,8 +5,11 @@ import { Eye, EyeOff, Loader2 } from "lucide-react";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { getBrowserSupabase } from "@/lib/supabase/client";
+import { useT } from "@/i18n/client";
 
 export function Field({ id, label, error, ...props }: React.ComponentProps<"input"> & { id: string; label: string; error?: string }) {
+  const t = useT();
+  if (error && t.has(error)) error = t(error);
   return (
     <div className="space-y-1.5">
       <Label htmlFor={id}>{label}</Label>
@@ -18,6 +21,8 @@ export function Field({ id, label, error, ...props }: React.ComponentProps<"inpu
 
 /** Password input with a visibility toggle. */
 export function PasswordField({ id, label, error, ...props }: React.ComponentProps<"input"> & { id: string; label: string; error?: string }) {
+  const t = useT();
+  if (error && t.has(error)) error = t(error);
   const [show, setShow] = useState(false);
   return (
     <div className="space-y-1.5">
@@ -35,9 +40,9 @@ export function PasswordField({ id, label, error, ...props }: React.ComponentPro
         <button
           type="button"
           onClick={() => setShow((s) => !s)}
-          aria-label={show ? "Ocultar contraseña" : "Mostrar contraseña"}
+          aria-label={show ? t("auth.hidePassword") : t("auth.showPassword")}
           aria-pressed={show}
-          className="absolute right-1.5 top-1/2 grid size-8 -translate-y-1/2 place-items-center rounded-lg text-soft transition hover:bg-white/5 hover:text-fg"
+          className="absolute right-1.5 top-1/2 grid size-8 -translate-y-1/2 place-items-center rounded-lg text-soft transition hover:bg-veil-5 hover:text-fg"
         >
           {show ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
         </button>
@@ -61,9 +66,10 @@ export function FormMessage({ tone = "error", children }: { tone?: "error" | "in
  */
 export function GoogleButton({ next, onError }: { next?: string | null; onError: (message: string) => void }) {
   const [busy, setBusy] = useState(false);
+  const t = useT();
   async function go() {
     const sb = getBrowserSupabase();
-    if (!sb) return onError("La autenticación no está configurada en este despliegue.");
+    if (!sb) return onError(t("auth.notConfigured"));
     setBusy(true);
     const dest = next && next.startsWith("/") && !next.startsWith("//") ? next : "/dashboard";
     const { error } = await sb.auth.signInWithOAuth({
@@ -72,7 +78,7 @@ export function GoogleButton({ next, onError }: { next?: string | null; onError:
     });
     if (error) {
       setBusy(false);
-      onError(/not enabled|unsupported provider/i.test(error.message) ? "El acceso con Google aún no está activado en este proyecto de Supabase (Authentication → Providers → Google)." : error.message);
+      onError(/not enabled|unsupported provider/i.test(error.message) ? t("auth.googleOff") : error.message);
     }
   }
   return (
@@ -81,10 +87,10 @@ export function GoogleButton({ next, onError }: { next?: string | null; onError:
       onClick={go}
       disabled={busy}
       data-cursor="button"
-      className="flex h-11 w-full items-center justify-center gap-3 rounded-full border border-line bg-panel text-sm font-semibold text-fg transition hover:border-white/20 hover:bg-white/5 disabled:opacity-60"
+      className="flex h-11 w-full items-center justify-center gap-3 rounded-full border border-line bg-panel text-sm font-semibold text-fg transition hover:border-veil-20 hover:bg-veil-5 disabled:opacity-60"
     >
       {busy ? <Loader2 className="size-4 animate-spin" /> : <GoogleMark />}
-      Continuar con Google
+      {t("auth.google")}
     </button>
   );
 }
@@ -101,9 +107,10 @@ function GoogleMark() {
 }
 
 export function Divider() {
+  const t = useT();
   return (
     <div className="my-6 flex items-center gap-3 text-xs text-subtle">
-      <span className="h-px flex-1 bg-line" /> o con tu correo <span className="h-px flex-1 bg-line" />
+      <span className="h-px flex-1 bg-line" /> {t("auth.orEmail")} <span className="h-px flex-1 bg-line" />
     </div>
   );
 }

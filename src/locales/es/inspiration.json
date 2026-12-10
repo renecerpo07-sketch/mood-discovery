@@ -1,0 +1,108 @@
+{
+  "title": "Imágenes que se sienten como tú",
+  "lead": "Fotografía real de Pexels y Openverse por estado de ánimo, color, estética y tema. Cada imagen enlaza a su autor y a su fuente.",
+  "searchLabel": "Buscar imágenes",
+  "searchPlaceholder": "Lluvia en la ciudad, luz dorada, biblioteca antigua…",
+  "curated": "Colecciones curadas",
+  "filters": "Filtros",
+  "byMood": "Mood",
+  "aesthetic": "Estética",
+  "color": "Color",
+  "videos": "Vídeos",
+  "results": "Resultados",
+  "sourcePexels": "Fotos de Pexels",
+  "sourceOpenverse": "Fotos con licencia Creative Commons vía Openverse",
+  "cosmos": "Explorar en Cosmos",
+  "emptyTitle": "Sin imágenes para esta combinación",
+  "emptyText": "Quita algún filtro o prueba con otras palabras.",
+  "save": "Guardar imagen",
+  "unsave": "Quitar de guardadas",
+  "original": "Ver original en la fuente",
+  "photoBy": "Foto de {name}",
+  "videoBy": "Vídeo de {name}",
+  "unknownAuthor": "Autor desconocido",
+  "notePexels": "Fotos proporcionadas por Pexels. MOOD no usa estas imágenes como portadas, carteles ni retratos de artistas.",
+  "noteOpenverse": "Imágenes con licencia Creative Commons a través de Openverse; respeta la licencia de cada autor. Para usar Pexels, configura PEXELS_API_KEY en el servidor.",
+  "orientation": {
+    "landscape": "Horizontal",
+    "portrait": "Vertical",
+    "square": "Cuadrada"
+  },
+  "saved": "Imágenes guardadas",
+  "homeTitle": "Inspiración visual",
+  "moodPhotos": "Fotografía del mood",
+  "aesthetics": {
+    "film": "Fotografía analógica",
+    "minimal": "Minimalista",
+    "moody": "Tonos oscuros",
+    "pastel": "Pastel",
+    "neon": "Neón",
+    "nature": "Naturaleza",
+    "portrait": "Retrato",
+    "architecture": "Arquitectura"
+  },
+  "colors": {
+    "red": "Rojo",
+    "orange": "Naranja",
+    "yellow": "Amarillo",
+    "green": "Verde",
+    "turquoise": "Turquesa",
+    "blue": "Azul",
+    "violet": "Violeta",
+    "pink": "Rosa",
+    "brown": "Marrón",
+    "black": "Negro",
+    "gray": "Gris",
+    "white": "Blanco"
+  },
+  "collections": {
+    "cinematic-nights": {
+      "name": "Noches cinematográficas",
+      "line": "Luces de ciudad y encuadres de película."
+    },
+    "nostalgic-memories": {
+      "name": "Recuerdos nostálgicos",
+      "line": "Grano de película y tardes que ya pasaron."
+    },
+    "minimalist-spaces": {
+      "name": "Espacios minimalistas",
+      "line": "Silencio, líneas limpias y aire."
+    },
+    "dreamy-landscapes": {
+      "name": "Paisajes de ensueño",
+      "line": "Bruma, pastel y horizontes suaves."
+    },
+    "urban-solitude": {
+      "name": "Soledad urbana",
+      "line": "Calles vacías y una sola figura."
+    },
+    "romantic-atmosphere": {
+      "name": "Atmósfera romántica",
+      "line": "Luz cálida, velas y cercanía."
+    },
+    "vintage-aesthetics": {
+      "name": "Estética vintage",
+      "line": "Objetos con historia y colores gastados."
+    },
+    "warm-afternoons": {
+      "name": "Tardes cálidas",
+      "line": "La hora dorada, sin prisa."
+    },
+    "dark-academia": {
+      "name": "Dark academia",
+      "line": "Bibliotecas antiguas, madera y velas."
+    },
+    "summer-nostalgia": {
+      "name": "Nostalgia de verano",
+      "line": "Sal, sol y fotos que huelen a vacaciones."
+    },
+    "rainy-days": {
+      "name": "Días de lluvia",
+      "line": "Cristales mojados y ciudades reflejadas."
+    },
+    "abstract-photography": {
+      "name": "Fotografía abstracta",
+      "line": "Luz, textura y formas sin nombre."
+    }
+  }
+}

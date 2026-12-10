@@ -1,0 +1,44 @@
+{
+  "title": "品牌识别",
+  "description": "MOOD 的标志、字标、配色与字体。",
+  "use": {
+    "canvas": "主背景，MOOD 的夜色。",
+    "surface": "次级背景、栏与弹窗。",
+    "panel": "卡片与浮起表面。",
+    "line": "边框与分隔线。",
+    "violet": "主色与主要操作。",
+    "pink": "次要强调色，渐变终点。",
+    "lavender": "柔和紫色，用于激活状态和标签。",
+    "text": "正文与标志描边。",
+    "muted": "次要文本与静止图标。"
+  },
+  "file": {
+    "markDark": "标志 · 深色背景",
+    "markLight": "标志 · 浅色背景",
+    "icon": "应用图标",
+    "iconLight": "应用图标 · 浅色"
+  },
+  "back": "返回",
+  "hero": "交汇。",
+  "heroText": "两个同样大小的圆：你的感受与你的发现。交汇处就是 MOOD。交集是品牌唯一的实心形状，始终使用紫 → 粉渐变。",
+  "markTitle": "MOOD 标志",
+  "logo": "字标",
+  "logoText": "Manrope ExtraBold，字距 −4%。双 O 就是标志本身：圆环粗细与字体笔画一致。",
+  "palette": "配色",
+  "headings": "标题",
+  "headingsText": "ExtraBold 800 用于标题和字标；Bold 700 用于分区。",
+  "body": "正文",
+  "bodyText": "Regular 400 与 Medium 500 用于阅读、界面和数据。",
+  "usage": "使用",
+  "rules": "规则",
+  "r": {
+    "space": "<b>留白：</b>标志周围至少保留两倍圆环粗细的空间。",
+    "size": "<b>最小尺寸：</b>标志 16 px，字标宽 72 px。",
+    "bg": "<b>背景：</b>深色背景上用浅色圆环；浅色背景上用深色圆环。",
+    "accent": "<b>强调：</b>只有交集使用紫 → 粉渐变。",
+    "colors": "<b>不要</b>使用配色之外的颜色，也不要给圆环加渐变。",
+    "shape": "<b>不要</b>分离、旋转或改变圆环比例。"
+  },
+  "files": "文件",
+  "downloads": "下载"
+}

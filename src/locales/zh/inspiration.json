@@ -1,0 +1,108 @@
+{
+  "title": "与你心境相通的影像",
+  "lead": "来自 Pexels 与 Openverse 的真实摄影，可按心情、颜色、美学与主题浏览。每张图片都链接到作者与来源。",
+  "searchLabel": "搜索图片",
+  "searchPlaceholder": "城市里的雨、金色光线、老图书馆…",
+  "curated": "精选合集",
+  "filters": "筛选",
+  "byMood": "心情",
+  "aesthetic": "美学",
+  "color": "颜色",
+  "videos": "视频",
+  "results": "结果",
+  "sourcePexels": "图片来自 Pexels",
+  "sourceOpenverse": "经 Openverse 提供的知识共享许可图片",
+  "cosmos": "在 Cosmos 中探索",
+  "emptyTitle": "此组合没有图片",
+  "emptyText": "移除一些筛选条件或换个关键词。",
+  "save": "保存图片",
+  "unsave": "从已保存中移除",
+  "original": "查看原图来源",
+  "photoBy": "摄影：{name}",
+  "videoBy": "视频：{name}",
+  "unknownAuthor": "作者未知",
+  "notePexels": "图片由 Pexels 提供。MOOD 不会将这些图片用作封面、海报或艺人照片。",
+  "noteOpenverse": "图片经 Openverse 以知识共享许可提供，请遵守各作者的许可。如需使用 Pexels，请在服务器上设置 PEXELS_API_KEY。",
+  "orientation": {
+    "landscape": "横向",
+    "portrait": "纵向",
+    "square": "方形"
+  },
+  "saved": "已保存的图片",
+  "homeTitle": "视觉灵感",
+  "moodPhotos": "心情摄影",
+  "aesthetics": {
+    "film": "胶片摄影",
+    "minimal": "极简",
+    "moody": "暗调",
+    "pastel": "粉彩",
+    "neon": "霓虹",
+    "nature": "自然",
+    "portrait": "人像",
+    "architecture": "建筑"
+  },
+  "colors": {
+    "red": "红色",
+    "orange": "橙色",
+    "yellow": "黄色",
+    "green": "绿色",
+    "turquoise": "青绿色",
+    "blue": "蓝色",
+    "violet": "紫色",
+    "pink": "粉色",
+    "brown": "棕色",
+    "black": "黑色",
+    "gray": "灰色",
+    "white": "白色"
+  },
+  "collections": {
+    "cinematic-nights": {
+      "name": "电影感之夜",
+      "line": "城市灯光与电影般的构图。"
+    },
+    "nostalgic-memories": {
+      "name": "怀旧记忆",
+      "line": "胶片颗粒与逝去的午后。"
+    },
+    "minimalist-spaces": {
+      "name": "极简空间",
+      "line": "宁静、利落的线条与留白。"
+    },
+    "dreamy-landscapes": {
+      "name": "梦幻风景",
+      "line": "薄雾、粉彩与柔和的地平线。"
+    },
+    "urban-solitude": {
+      "name": "城市孤独",
+      "line": "空荡的街道与孤单的身影。"
+    },
+    "romantic-atmosphere": {
+      "name": "浪漫氛围",
+      "line": "暖光、烛火与亲密。"
+    },
+    "vintage-aesthetics": {
+      "name": "复古美学",
+      "line": "有故事的物件与褪色的色彩。"
+    },
+    "warm-afternoons": {
+      "name": "温暖午后",
+      "line": "不慌不忙的黄金时刻。"
+    },
+    "dark-academia": {
+      "name": "暗黑学院风",
+      "line": "古老图书馆、木质与烛光。"
+    },
+    "summer-nostalgia": {
+      "name": "夏日怀旧",
+      "line": "海盐、阳光与带着假期气息的照片。"
+    },
+    "rainy-days": {
+      "name": "雨天",
+      "line": "湿漉漉的窗与倒映的城市。"
+    },
+    "abstract-photography": {
+      "name": "抽象摄影",
+      "line": "光、质感与无名的形状。"
+    }
+  }
+}

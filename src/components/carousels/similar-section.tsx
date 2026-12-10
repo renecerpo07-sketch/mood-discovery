@@ -8,7 +8,8 @@ import { useApi } from "@/hooks/use-api";
 import { useLibrary } from "@/components/providers/library-provider";
 import { getBrowserSupabase } from "@/lib/supabase/client";
 import { logRecommendation } from "@/lib/database/repo";
-import { TIER_LABEL, type ContentItem, type Recommendation, type Tier } from "@/types/content";
+import type { ContentItem, Recommendation, Tier } from "@/types/content";
+import { useT } from "@/i18n/client";
 
 const TIERS: Tier[] = ["very-close", "similar", "related", "unexpected"];
 
@@ -22,17 +23,18 @@ export function useLogOpen(source: Parameters<typeof logRecommendation>[2]) {
 
 export function RecommendationGrid({ recs, source, empty, seedRef }: { recs: Recommendation[]; source: Parameters<typeof logRecommendation>[2]; empty?: string; seedRef?: string }) {
   const [tier, setTier] = useState<Tier | "all">("all");
+  const tr = useT();
   const onOpen = useLogOpen(source);
   const counts = useMemo(() => Object.fromEntries(TIERS.map((t) => [t, recs.filter((r) => r.tier === t).length])), [recs]);
   const shown = tier === "all" ? recs : recs.filter((r) => r.tier === tier);
-  if (!recs.length) return <EmptyState icon={Sparkles} title="Sin coincidencias suficientes" text={empty ?? "Los catálogos no devolvieron contenido comparable. Prueba con otro título."} />;
+  if (!recs.length) return <EmptyState icon={Sparkles} title={tr("cards.noMatches")} text={empty ?? tr("cards.noMatchesText")} />;
   return (
     <div>
       <div className="mb-5 flex flex-wrap gap-2">
-        <Chip active={tier === "all"} onClick={() => setTier("all")}>Todo ({recs.length})</Chip>
+        <Chip active={tier === "all"} onClick={() => setTier("all")}>{tr("search.all")} ({recs.length})</Chip>
         {TIERS.filter((t) => counts[t]).map((t) => (
           <Chip key={t} active={tier === t} onClick={() => setTier(t)}>
-            {TIER_LABEL[t]} ({counts[t]})
+            {tr(`tiers.${t}`)} ({counts[t]})
           </Chip>
         ))}
       </div>
@@ -47,12 +49,12 @@ export function RecommendationGrid({ recs, source, empty, seedRef }: { recs: Rec
 
 export function SimilarSection({ item }: { item: ContentItem }) {
   const { data, error, loading, retry } = useApi<{ recommendations: Recommendation[]; errors: string[] }>(`/api/similar?ref=${encodeURIComponent(item.ref)}`);
-  const noun = item.category === "music" ? "canciones y artistas" : item.category === "books" ? "libros" : item.category === "series" ? "series" : "películas";
+  const t = useT();
   return (
     <section>
-      <SectionHeader eyebrow="Motor de similitud MOOD" title={`Si te gusta, prueba estas ${noun}`} />
+      <SectionHeader eyebrow={t("cards.engine")} title={t(`cards.tryThese.${item.category}`)} />
       <p className="-mt-2 mb-6 max-w-2xl text-sm text-soft">
-        Calculado comparando géneros, temáticas, palabras clave, creadores, época e idioma, ajustado a tus valoraciones. Cada resultado explica por qué aparece.
+        {t("cards.engineText")}
       </p>
       {error && <ErrorState message={error.message} onRetry={retry} />}
       {loading && (
@@ -63,7 +65,7 @@ export function SimilarSection({ item }: { item: ContentItem }) {
         </div>
       )}
       {data && <RecommendationGrid recs={data.recommendations} source="similar" seedRef={item.ref} />}
-      {data?.errors.length ? <p className="mt-4 text-xs text-subtle">Algunas fuentes no respondieron: {data.errors.join(" · ")}</p> : null}
+      {data?.errors.length ? <p className="mt-4 text-xs text-subtle">{t("discoverx.sourcesDown", { list: data.errors.join(" · ") })}</p> : null}
     </section>
   );
 }

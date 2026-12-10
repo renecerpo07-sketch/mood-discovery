@@ -1,0 +1,62 @@
+{
+  "happy": {
+    "name": "快乐",
+    "line": "阳光、节奏，还有想笑的心情。"
+  },
+  "nostalgic": {
+    "name": "怀旧",
+    "line": "回到只存在于记忆中的地方。"
+  },
+  "melancholic": {
+    "name": "忧郁",
+    "line": "献给需要一点真诚的灰色日子。"
+  },
+  "romantic": {
+    "name": "浪漫",
+    "line": "把心意写在脸上的故事与歌。"
+  },
+  "relaxed": {
+    "name": "平静",
+    "line": "把世界的音量调低。"
+  },
+  "anxious": {
+    "name": "焦虑",
+    "line": "温柔熟悉的事物，让呼吸重新平稳。"
+  },
+  "motivated": {
+    "name": "斗志满满",
+    "line": "全力以赴的能量。"
+  },
+  "lonely": {
+    "name": "孤独",
+    "line": "陪伴安静的夜晚和空荡的街道。"
+  },
+  "dreamy": {
+    "name": "梦幻",
+    "line": "柔和的画面、不可能的世界和漂浮的音乐。"
+  },
+  "mysterious": {
+    "name": "神秘",
+    "line": "没有答案的问题与长长的影子。"
+  },
+  "creative": {
+    "name": "创意",
+    "line": "点燃动手动脑的灵感火花。"
+  },
+  "reflective": {
+    "name": "沉思",
+    "line": "结束之后仍留在心里的想法。"
+  },
+  "energetic": {
+    "name": "活力",
+    "line": "大音量、快节奏、不停歇。"
+  },
+  "hopeful": {
+    "name": "充满希望",
+    "line": "望向明天的故事。"
+  },
+  "adventurous": {
+    "name": "冒险",
+    "line": "展开的地图与遥远的地平线。"
+  }
+}

@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { BRAND, WORD_OO, markSvg } from "@/components/brand/geometry";
 import { loadGoogleFont } from "./brand-font";
 
-export const alt = "MOOD — Discover what moves you. Música, películas, series y libros.";
+export const alt = "MOOD — Discover what moves you. Music, films, series and books.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -16,7 +16,7 @@ function ooSvg() {
 /** Social preview: wordmark, the line and the four worlds over an aurora glow. */
 export default async function OpengraphImage() {
   const headline = "MDDiscover what moves you.";
-  const small = "MÚSICA · PELÍCULAS · SERIES · LIBROS Music, stories, movies and books that connect with your mood";
+  const small = "MUSIC · FILM · SERIES · BOOKS Music, stories, films and ideas that match your mood";
   const [extraBold, medium] = await Promise.all([loadGoogleFont("Manrope", 800, headline), loadGoogleFont("Manrope", 500, small)]);
   const fonts = [
     ...(extraBold ? [{ name: "Manrope", data: extraBold, weight: 800 as const, style: "normal" as const }] : []),
@@ -33,7 +33,7 @@ export default async function OpengraphImage() {
         {/* eslint-disable-next-line @next/next/no-img-element -- next/og renders plain <img> */}
         <img src={dataUri(markSvg({ fg: "rgba(248,247,252,0.10)", accent: "rgba(167,139,250,0.35)", accent2: "rgba(240,171,252,0.35)", size: 900 }))} width={900} height={900} alt="" style={{ position: "absolute", right: -330, top: -135 }} />
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "72px 84px", width: "100%" }}>
-          <div style={{ display: "flex", fontSize: 22, letterSpacing: 6, color: BRAND.lavender, fontWeight: 500 }}>MÚSICA · PELÍCULAS · SERIES · LIBROS</div>
+          <div style={{ display: "flex", fontSize: 22, letterSpacing: 6, color: BRAND.lavender, fontWeight: 500 }}>MUSIC · FILM · SERIES · BOOKS</div>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ display: "flex", alignItems: "center", fontSize: 182, fontWeight: 800, letterSpacing: -7, lineHeight: 1 }}>
               <span>M</span>
@@ -43,7 +43,7 @@ export default async function OpengraphImage() {
             </div>
             <div style={{ display: "flex", marginTop: 28, fontSize: 54, fontWeight: 800, letterSpacing: -2 }}>Discover what moves you.</div>
           </div>
-          <div style={{ display: "flex", fontSize: 26, color: BRAND.soft, fontWeight: 500 }}>Music, stories, movies and books that connect with your mood</div>
+          <div style={{ display: "flex", fontSize: 26, color: BRAND.soft, fontWeight: 500 }}>Music, stories, films and ideas that match your mood</div>
         </div>
       </div>
     ),

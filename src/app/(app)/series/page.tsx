@@ -1,14 +1,15 @@
 import { Suspense } from "react";
-import type { Metadata } from "next";
 import { PageHeader, GridSkeleton } from "@/components/layout/primitives";
+import { getT, pageMeta } from "@/i18n/server";
 import { CatalogFinder } from "@/components/search/catalog-finder";
 
-export const metadata: Metadata = { title: "Series Finder" };
+export const generateMetadata = () => pageMeta("nav.series", "pages.series.lead");
 
-export default function Page() {
+export default async function Page() {
+  const t = await getT();
   return (
     <>
-      <PageHeader eyebrow="Series Finder" title="Series" lead="Series de todo el mundo: populares, mejor valoradas, por género, año o por sus creadores y reparto." />
+      <PageHeader eyebrow={t("nav.series")} title={t("pages.series.title")} lead={t("pages.series.lead")} />
       <Suspense fallback={<GridSkeleton />}>
         <CatalogFinder category="series" />
       </Suspense>

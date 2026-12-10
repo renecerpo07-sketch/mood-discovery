@@ -1,0 +1,9 @@
+{
+  "track": "Song",
+  "album": "Album",
+  "artist": "Artist",
+  "movie": "Film",
+  "tv": "Series",
+  "book": "Book",
+  "playlist": "Playlist"
+}

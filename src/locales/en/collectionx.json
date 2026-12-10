@@ -1,0 +1,9 @@
+{
+  "signIn": "Sign in to see this collection",
+  "notFound": "Collection not found",
+  "removed": "“{title}” removed from the collection",
+  "empty": "Empty collection",
+  "emptyText": "Open any page and tap “Collection” to add it here.",
+  "moveBefore": "Move earlier",
+  "moveAfter": "Move later"
+}

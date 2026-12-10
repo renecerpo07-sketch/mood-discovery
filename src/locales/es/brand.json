@@ -1,0 +1,44 @@
+{
+  "title": "Identidad de marca",
+  "description": "El símbolo, el logotipo, la paleta y la tipografía de MOOD.",
+  "use": {
+    "canvas": "Fondo principal. La noche de MOOD.",
+    "surface": "Fondos secundarios, barras y modales.",
+    "panel": "Tarjetas y superficies elevadas.",
+    "line": "Bordes y separadores.",
+    "violet": "Color primario y acción principal.",
+    "pink": "Acento secundario, final de los degradados.",
+    "lavender": "Violeta suave para estados activos y etiquetas.",
+    "text": "Texto principal y trazos del símbolo.",
+    "muted": "Texto secundario e iconos en reposo."
+  },
+  "file": {
+    "markDark": "Símbolo · sobre oscuro",
+    "markLight": "Símbolo · sobre claro",
+    "icon": "Icono de app",
+    "iconLight": "Icono de app · claro"
+  },
+  "back": "Volver",
+  "hero": "Intersección.",
+  "heroText": "Dos círculos del mismo tamaño: lo que sientes y lo que descubres. Donde se cruzan está MOOD. La intersección es la única forma rellena de la marca y siempre lleva el degradado violeta → rosa.",
+  "markTitle": "Símbolo de MOOD",
+  "logo": "Logotipo",
+  "logoText": "Manrope ExtraBold con interletrado −4 %. La doble O es el propio símbolo: el grosor del anillo iguala el trazo de la tipografía.",
+  "palette": "Paleta",
+  "headings": "Titulares",
+  "headingsText": "ExtraBold 800 para titulares y logotipo; Bold 700 para secciones.",
+  "body": "Texto",
+  "bodyText": "Regular 400 y Medium 500 para lectura, interfaz y datos.",
+  "usage": "Uso",
+  "rules": "Reglas",
+  "r": {
+    "space": "<b>Espacio:</b> deja alrededor del símbolo al menos el grosor de un anillo × 2.",
+    "size": "<b>Tamaño mínimo:</b> 16 px el símbolo, 72 px de ancho el logotipo.",
+    "bg": "<b>Fondos:</b> anillos claros sobre Canvas/Surface/Panel; anillos oscuros sobre fondos claros.",
+    "accent": "<b>Acento:</b> solo la intersección lleva el degradado violeta → rosa.",
+    "colors": "<b>No</b> uses colores fuera de la paleta ni degradados en los anillos.",
+    "shape": "<b>No</b> separes, rotes ni cambies la proporción de los anillos."
+  },
+  "files": "Archivos",
+  "downloads": "Descargas"
+}

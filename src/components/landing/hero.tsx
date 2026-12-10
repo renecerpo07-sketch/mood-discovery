@@ -10,6 +10,7 @@ import { GlowButton } from "@/components/motion/glow-button";
 import { useFinePointer } from "@/components/motion/interactive";
 import { useCommandSearch } from "@/components/search/command-search";
 import { useQuickView } from "@/components/cards/quick-view";
+import { useI18n } from "@/i18n/client";
 import { EASE_OUT } from "@/components/motion/variants";
 import { cn } from "@/lib/utils";
 import type { ContentItem } from "@/types/content";
@@ -61,6 +62,7 @@ function FloatingCover({ item, slot, i, mx, my, scroll }: { item: ContentItem; s
 export function Hero({ covers, signedIn }: { covers: ContentItem[]; signedIn: boolean }) {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
+  const { t, locale } = useI18n();
   const fine = useFinePointer();
   const search = useCommandSearch();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
@@ -99,14 +101,15 @@ export function Hero({ covers, signedIn }: { covers: ContentItem[]; signedIn: bo
           transition={{ duration: 0.8, ease: EASE_OUT }}
           className="glass mx-auto mb-8 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs text-soft"
         >
-          <span className="size-1.5 animate-pulse rounded-full bg-pink" /> Música · Películas · Series · Libros
+          <span className="size-1.5 animate-pulse rounded-full bg-pink" /> {t("auth.tagline")}
         </motion.p>
         <TextReveal
           as="h1"
+          key={locale}
           inView={false}
           delay={0.15}
-          text="Discover what moves you."
-          gradientWords={["moves"]}
+          text={t("landing.title")}
+          gradientWords={[t("landing.titleAccent")]}
           className="font-display text-[clamp(3.2rem,9vw,8.5rem)] font-extrabold leading-[0.92] tracking-[-0.05em] text-fg"
         />
         <motion.p
@@ -115,7 +118,7 @@ export function Hero({ covers, signedIn }: { covers: ContentItem[]; signedIn: bo
           transition={{ duration: 1, delay: 0.75, ease: EASE_OUT }}
           className="mx-auto mt-7 max-w-xl text-lg leading-relaxed text-soft md:text-xl"
         >
-          Music, stories, movies and books that connect with your mood.
+          {t("landing.subtitle")}
         </motion.p>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -124,7 +127,7 @@ export function Hero({ covers, signedIn }: { covers: ContentItem[]; signedIn: bo
           className="pointer-events-auto mt-11 flex flex-col items-center justify-center gap-3 sm:flex-row"
         >
           <GlowButton href={signedIn ? "/dashboard" : "/mood"}>
-            Explore my MOOD <ArrowRight className="size-4 transition-transform group-hover/glow:translate-x-1" />
+            {t("landingx.explore")} <ArrowRight className="size-4 transition-transform group-hover/glow:translate-x-1" />
           </GlowButton>
           <button
             type="button"
@@ -132,7 +135,7 @@ export function Hero({ covers, signedIn }: { covers: ContentItem[]; signedIn: bo
             data-cursor="button"
             className="glass inline-flex h-14 items-center gap-3 rounded-full px-6 text-[15px] text-soft transition hover:text-fg"
           >
-            <Search className="size-4" /> Buscar algo que te guste
+            <Search className="size-4" /> {t("landingx.searchLike")}
             <kbd className="rounded-md border border-line px-1.5 text-[10px]">/</kbd>
           </button>
         </motion.div>
@@ -140,13 +143,13 @@ export function Hero({ covers, signedIn }: { covers: ContentItem[]; signedIn: bo
 
       <motion.a
         href="#worlds"
-        aria-label="Bajar"
+        aria-label={t("landingx.scrollDown")}
         className="absolute bottom-8 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-subtle"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.6 }}
       >
-        Scroll
+        {t("landingx.scroll")}
         <ArrowDown className="size-4 animate-bounce" />
       </motion.a>
     </section>

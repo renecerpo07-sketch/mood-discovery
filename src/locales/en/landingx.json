@@ -1,0 +1,62 @@
+{
+  "albums": "Albums playing right now",
+  "cinema": "Film recommendations",
+  "featured": "Editorial · pick of the week",
+  "seeSimilar": "See details and similar",
+  "series": "Series to move into",
+  "books": "Popular books",
+  "catalogsDown": "The catalogues aren't available right now. Try again later.",
+  "tools": "Tools",
+  "toolsTitle": "Everything MOOD can do for you.",
+  "how": "How it works",
+  "howTitle": "Recommendations that explain themselves.",
+  "steps": {
+    "s01": {
+      "title": "Tell us what you like",
+      "text": "A song, a film, a series or a book. Or simply how you feel today."
+    },
+    "s02": {
+      "title": "MOOD finds connections",
+      "text": "We compare genres, themes, creators, eras and languages across real catalogues and score the similarity."
+    },
+    "s03": {
+      "title": "Discover with context",
+      "text": "Every recommendation explains why it appears: very close, similar, related or an unexpected detour."
+    }
+  },
+  "engineNote": "MOOD's engine runs on transparent rules over each catalogue's public metadata. It doesn't use protected content to train models.",
+  "cta": "Your cultural universe, in one place.",
+  "ctaAccent": "universe,",
+  "ctaText": "Save favourites, build collections, rate what you discover and let your profile refine every recommendation.",
+  "explore": "Explore my MOOD",
+  "createMine": "Create my account",
+  "noAccount": "Explore without an account",
+  "worlds": {
+    "music": {
+      "big": "Sound",
+      "text": "Artists, albums and songs from around the world, with 30 seconds to listen before you decide."
+    },
+    "movies": {
+      "big": "Cinema",
+      "text": "From black-and-white classics to this week's premiere, with synopsis, cast and similar titles."
+    },
+    "series": {
+      "big": "Stories",
+      "text": "Long stories to live in: seasons, creators and what's airing today."
+    },
+    "books": {
+      "big": "Pages",
+      "text": "By title, author or subject. Covers, descriptions and your own reading list."
+    }
+  },
+  "enter": "Enter {name}",
+  "bento": {
+    "match": "Pick how you feel, your energy and the experience you want. MOOD does the rest.",
+    "daily": "A song, a film, a series and a book. Every day.",
+    "cross": "From a film to an album, from an album to a book.",
+    "collection": "Favourites, collections, images, to watch, to read and completed."
+  },
+  "searchLike": "Search for something you like",
+  "scrollDown": "Scroll down",
+  "scroll": "Scroll"
+}

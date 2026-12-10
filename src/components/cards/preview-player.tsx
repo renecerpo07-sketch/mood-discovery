@@ -8,7 +8,10 @@ import { cn } from "@/lib/utils";
  * Plays Deezer's official 30-second preview. The source is /api/preview, which redirects
  * to a freshly signed URL each time (Deezer preview links expire after ~15 minutes).
  */
+import { useT } from "@/i18n/client";
+
 export function PreviewPlayer({ trackRef, title, className }: { trackRef: string; title: string; className?: string }) {
+  const t = useT();
   const audio = useRef<HTMLAudioElement>(null);
   const [state, setState] = useState<"idle" | "loading" | "playing" | "paused" | "error">("idle");
   const [progress, setProgress] = useState(0);
@@ -44,8 +47,8 @@ export function PreviewPlayer({ trackRef, title, className }: { trackRef: string
         {state === "loading" ? <Loader2 className="size-4 animate-spin" /> : state === "playing" ? <Pause className="size-4 fill-canvas" /> : <Play className="size-4 translate-x-px fill-canvas" />}
       </button>
       <div className="min-w-0 flex-1">
-        <p className="text-xs font-medium text-fg">{state === "error" ? "Vista previa no disponible" : "Vista previa · 30 s"}</p>
-        <div className="mt-1.5 h-1 w-40 overflow-hidden rounded-full bg-line md:w-56" role="progressbar" aria-label="Progreso de la vista previa" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress)}>
+        <p className="text-xs font-medium text-fg">{state === "error" ? t("player.unavailable") : t("player.preview")}</p>
+        <div className="mt-1.5 h-1 w-40 overflow-hidden rounded-full bg-line md:w-56" role="progressbar" aria-label={t("player.progress")} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress)}>
           <div className="h-full rounded-full bg-fg transition-[width] duration-200" style={{ width: `${progress}%` }} />
         </div>
       </div>

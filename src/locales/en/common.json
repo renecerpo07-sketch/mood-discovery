@@ -1,0 +1,87 @@
+{
+  "theme": {
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "language": {
+    "label": "Language"
+  },
+  "search": {
+    "placeholder": "Search artists, films, books, moods…",
+    "label": "Search"
+  },
+  "actions": {
+    "save": "Save",
+    "saved": "Saved",
+    "remove": "Remove",
+    "open": "Open",
+    "retry": "Try again",
+    "loadMore": "Load more",
+    "another": "Another",
+    "close": "Close",
+    "cancel": "Cancel",
+    "seeAll": "See all",
+    "surprise": "Surprise me",
+    "signIn": "Sign in",
+    "signUp": "Create account",
+    "signOut": "Sign out",
+    "addToCollection": "Add to collection",
+    "delete": "Delete"
+  },
+  "state": {
+    "loading": "Loading…",
+    "empty": "Nothing here yet.",
+    "noResults": "No results for “{q}”."
+  },
+  "errors": {
+    "network": "Network error. Check your connection.",
+    "request_failed": "The request could not be completed.",
+    "internal": "Something went wrong. Please try again.",
+    "not_configured": "This service is not configured on this deployment.",
+    "rate_limited": "Too many requests. Please wait a moment.",
+    "not_found": "Not found.",
+    "timeout": "The provider took too long to respond.",
+    "upstream": "The external provider did not respond correctly.",
+    "invalid": "Invalid parameters."
+  },
+  "categories": {
+    "music": "Music",
+    "movies": "Movies",
+    "series": "TV Series",
+    "books": "Books",
+    "all": "All"
+  },
+  "toast": {
+    "saved": "Saved to your collection",
+    "removed": "Removed from your collection",
+    "signInToSave": "Sign in to save",
+    "accountsOff": "Accounts are not configured on this deployment",
+    "error": "Could not save. Please try again."
+  },
+  "count": {
+    "items": {
+      "one": "{count} item",
+      "few": "{count} items",
+      "many": "{count} items",
+      "other": "{count} items"
+    },
+    "results": {
+      "one": "{count} result",
+      "few": "{count} results",
+      "many": "{count} results",
+      "other": "{count} results"
+    }
+  },
+  "a11y": {
+    "openMenu": "Open menu",
+    "menu": "Menu",
+    "expand": "Expand menu",
+    "collapse": "Collapse menu",
+    "home": "MOOD, home",
+    "account": "Account menu",
+    "mainNav": "Main",
+    "mobileNav": "Mobile navigation"
+  }
+}

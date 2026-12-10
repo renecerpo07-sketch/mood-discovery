@@ -8,19 +8,21 @@ import { Spotlight } from "@/components/motion/interactive";
 import { Stagger, StaggerItem } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
 import type { ContentItem } from "@/types/content";
+import { useT } from "@/i18n/client";
 
 interface Tile { href: string; title: string; text: string; icon: LucideIcon; className: string; art?: "covers" | "radar" | "orbit" }
 
 const TILES: Tile[] = [
-  { href: "/discover/match", title: "Mood Match", text: "Elige cómo te sientes, la energía y la experiencia que buscas. MOOD hace el resto.", icon: GitCompareArrows, className: "md:col-span-2 md:row-span-2", art: "covers" },
-  { href: "/radar", title: "Discovery Radar", text: "Tendencias, joyas ocultas, novedades y selecciones editoriales.", icon: Radar, className: "", art: "radar" },
-  { href: "/daily", title: "Daily Mood", text: "Una canción, una película, una serie y un libro. Cada día.", icon: CalendarHeart, className: "" },
-  { href: "/discover/cross", title: "Cross Discovery", text: "De una película a un disco, de un disco a un libro.", icon: Orbit, className: "", art: "orbit" },
-  { href: "/surprise", title: "Surprise Me", text: "Una ruleta que respeta tus gustos.", icon: Sparkles, className: "" },
-  { href: "/universe", title: "Mi colección", text: "Favoritos, colecciones, por ver, por leer y completados.", icon: Library, className: "md:col-span-2" },
+  { href: "/discover/match", title: "nav.match", text: "landingx.bento.match", icon: GitCompareArrows, className: "md:col-span-2 md:row-span-2", art: "covers" },
+  { href: "/radar", title: "nav.radar", text: "pages.radar.description", icon: Radar, className: "", art: "radar" },
+  { href: "/daily", title: "nav.daily", text: "landingx.bento.daily", icon: CalendarHeart, className: "" },
+  { href: "/discover/cross", title: "nav.cross", text: "landingx.bento.cross", icon: Orbit, className: "", art: "orbit" },
+  { href: "/surprise", title: "nav.surprise", text: "pages.surprise.description", icon: Sparkles, className: "" },
+  { href: "/universe", title: "nav.collection", text: "landingx.bento.collection", icon: Library, className: "md:col-span-2" },
 ];
 
 export function Bento({ covers }: { covers: ContentItem[] }) {
+  const tr = useT();
   return (
     <Stagger className="grid auto-rows-[220px] gap-4 md:grid-cols-4" stagger={0.07}>
       {TILES.map((t) => (
@@ -49,9 +51,9 @@ export function Bento({ covers }: { covers: ContentItem[] }) {
               <t.icon className="size-6 text-lavender transition-transform duration-500 group-hover:scale-110" strokeWidth={1.5} />
               <div className="relative">
                 <p className="flex items-center gap-2 font-heading text-xl font-bold text-fg">
-                  {t.title} <ArrowUpRight className="size-4 text-subtle transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-fg" />
+                  {tr(t.title)} <ArrowUpRight className="size-4 text-subtle transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-fg" />
                 </p>
-                <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-soft">{t.text}</p>
+                <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-soft">{tr(t.text)}</p>
               </div>
             </Link>
           </Spotlight>

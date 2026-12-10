@@ -1,0 +1,40 @@
+{
+  "groups": {
+    "you": "你",
+    "catalogs": "目录",
+    "explore": "探索",
+    "personal": "个人"
+  },
+  "home": "首页",
+  "discover": "发现",
+  "music": "音乐",
+  "movies": "电影",
+  "series": "剧集",
+  "books": "书籍",
+  "mood": "心情探索",
+  "daily": "每日心情",
+  "radar": "发现雷达",
+  "inspiration": "视觉灵感",
+  "playlists": "心情歌单",
+  "cinema": "放映厅",
+  "bookshelf": "书架",
+  "match": "心情匹配",
+  "cross": "跨界发现",
+  "surprise": "随机发现",
+  "collection": "我的收藏",
+  "profile": "心情档案",
+  "settings": "设置",
+  "brand": "品牌",
+  "short": {
+    "moods": "心情",
+    "collection": "收藏"
+  },
+  "tagline": "Discover what moves you.",
+  "guest": {
+    "pitch": "保存收藏、合集、图片和你的心情记录。",
+    "disabled": "账户已停用：此部署未配置 Supabase。"
+  },
+  "footer": {
+    "credits": "音乐来自 Deezer（官方 30 秒试听）并附 YouTube 链接。已配置时影视数据来自 TMDB（本产品使用 TMDB API，但未获 TMDB 认可或认证）；否则电影来自 Wikidata 与 Wikipedia（CC BY-SA），剧集来自 TVmaze（CC BY-SA）。书籍来自 Google Books 与 Open Library。摄影作品来自 Pexels 或 Openverse，并注明作者与许可。"
+  }
+}

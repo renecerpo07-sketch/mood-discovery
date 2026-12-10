@@ -1,0 +1,20 @@
+{
+  "title": "你的每日心情",
+  "todayFeels": "今天的心情是",
+  "intro": "今天 MOOD 选择了“{mood}”：{line}四件作品陪你度过这一天。",
+  "introNamed": "{name}，今天 MOOD 选择了“{mood}”：{line}四件作品陪你度过这一天。",
+  "introPlain": "今天，为你挑选了四件作品。",
+  "introPlainNamed": "{name}，今天为你挑选了四件作品。",
+  "change": "更换今天的心情",
+  "reset": "今日推荐",
+  "view": "查看 {title}",
+  "empty": "今天这个心情下没有新内容，换一个试试。",
+  "slot": {
+    "music": "一首歌",
+    "movies": "今晚的一部电影",
+    "series": "开始追的一部剧",
+    "books": "一本值得读的书"
+  },
+  "phraseLabel": "今日一句",
+  "visual": "视觉参考"
+}

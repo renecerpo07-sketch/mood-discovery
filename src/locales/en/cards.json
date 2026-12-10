@@ -1,0 +1,19 @@
+{
+  "similarity": "Similarity score",
+  "artist": "Artist",
+  "direction": "Director / creator",
+  "noDescription": "No description available from the source.",
+  "fullPage": "View full page",
+  "trailer": "Trailer on YouTube",
+  "related": "Related",
+  "noMatches": "Not enough matches",
+  "noMatchesText": "The catalogues returned nothing comparable. Try another title.",
+  "engine": "MOOD similarity engine",
+  "tryThese": {
+    "music": "If you like it, try these songs and artists",
+    "movies": "If you like it, try these films",
+    "series": "If you like it, try these series",
+    "books": "If you like it, try these books"
+  },
+  "engineText": "Calculated by comparing genres, themes, keywords, creators, era and language, adjusted to your ratings. Every result explains why it appears."
+}

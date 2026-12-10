@@ -8,6 +8,7 @@ import { Divider, Field, FormMessage, GoogleButton, PasswordField } from "@/comp
 import { getBrowserSupabase } from "@/lib/supabase/client";
 import { registerSchema } from "@/lib/validation/schemas";
 import { cn } from "@/lib/utils";
+import { useT } from "@/i18n/client";
 
 function strength(p: string) {
   let s = 0;
@@ -18,10 +19,11 @@ function strength(p: string) {
   if (/[^a-zA-Z0-9]/.test(p)) s++;
   return Math.min(4, s);
 }
-const STRENGTH = ["Muy débil", "Débil", "Aceptable", "Buena", "Excelente"];
+const STRENGTH = ["s0", "s1", "s2", "s3", "s4"];
 
 export function RegisterForm() {
   const router = useRouter();
+  const t = useT();
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [message, setMessage] = useState<string | null>(null);
   const [sentTo, setSentTo] = useState<string | null>(null);
@@ -43,7 +45,7 @@ export function RegisterForm() {
       setErrors(Object.fromEntries(parsed.error.issues.map((i) => [String(i.path[0]), i.message])));
       return;
     }
-    if (!sb) return setMessage("La autenticación no está configurada en este despliegue.");
+    if (!sb) return setMessage(t("auth.notConfigured"));
     setErrors({});
     setMessage(null);
     setBusy(true);
@@ -57,11 +59,11 @@ export function RegisterForm() {
     });
     setBusy(false);
     if (error) {
-      return setMessage(/already registered|already exists/i.test(error.message) ? "Ya existe una cuenta con este correo. Inicia sesión o recupera tu contraseña." : error.message);
+      return setMessage(/already registered|already exists/i.test(error.message) ? t("auth.exists") : error.message);
     }
     // With email confirmation on, Supabase hides existing accounts by returning a user with no identities.
     if (data.user && (data.user.identities?.length ?? 0) === 0) {
-      return setErrors({ email: "Ya existe una cuenta con este correo." });
+      return setErrors({ email: t("auth.existsShort") });
     }
     if (data.session) {
       router.push("/onboarding");
@@ -75,21 +77,21 @@ export function RegisterForm() {
     return (
       <div>
         <MailCheck className="mb-5 size-9 text-lavender" strokeWidth={1.4} />
-        <h1 className="font-display text-3xl font-extrabold tracking-[-0.03em]">Revisa tu correo</h1>
+        <h1 className="font-display text-3xl font-extrabold tracking-[-0.03em]">{t("account.checkEmail")}</h1>
         <p className="mt-3 text-sm leading-relaxed text-soft">
-          Te enviamos un enlace de verificación a <span className="font-medium text-fg">{sentTo}</span>. Ábrelo para activar tu cuenta y empezar el onboarding.
+          {t("auth.sentTo")} <span className="font-medium text-fg">{sentTo}</span>. {t("auth.sentText")}
         </p>
-        <p className="mt-6 text-xs text-subtle">¿No llega? Revisa spam o <button type="button" className="text-lavender underline-offset-4 hover:underline" onClick={() => setSentTo(null)}>vuelve a intentarlo</button>.</p>
+        <p className="mt-6 text-xs text-subtle">{t("auth.notArrived")} <button type="button" className="text-lavender underline-offset-4 hover:underline" onClick={() => setSentTo(null)}>{t("auth.tryAgain")}</button></p>
       </div>
     );
   }
 
   return (
     <div>
-      <p className="eyebrow mb-3 !text-lavender">Empieza tu universo</p>
-      <h1 className="font-display text-3xl font-extrabold tracking-[-0.03em]">Crea tu cuenta</h1>
+      <p className="eyebrow mb-3 !text-lavender">{t("auth.start")}</p>
+      <h1 className="font-display text-3xl font-extrabold tracking-[-0.03em]">{t("auth.createTitle")}</h1>
       <p className="mt-2 text-sm text-soft">
-        ¿Ya tienes una? <Link href="/login" className="font-medium text-fg underline underline-offset-4">Inicia sesión</Link>
+        {t("auth.haveOne")} <Link href="/login" className="font-medium text-fg underline underline-offset-4">{t("auth.login.title")}</Link>
       </p>
       <div className="mt-8">
         <GoogleButton next="/onboarding" onError={setMessage} />
@@ -97,10 +99,10 @@ export function RegisterForm() {
       <Divider />
       <form onSubmit={submit} className="space-y-4" noValidate>
         {message && <FormMessage>{message}</FormMessage>}
-        <Field id="display_name" label="Nombre completo" autoComplete="name" maxLength={60} required error={errors.display_name} />
-        <Field id="email" label="Correo electrónico" type="email" autoComplete="email" required error={errors.email} />
+        <Field id="display_name" label={t("auth.fullName")} autoComplete="name" maxLength={60} required error={errors.display_name} />
+        <Field id="email" label={t("account.email")} type="email" autoComplete="email" required error={errors.email} />
         <div>
-          <PasswordField id="password" label="Contraseña" autoComplete="new-password" minLength={8} required error={errors.password} value={pw} onChange={(e) => setPw(e.target.value)} />
+          <PasswordField id="password" label={t("auth.password")} autoComplete="new-password" minLength={8} required error={errors.password} value={pw} onChange={(e) => setPw(e.target.value)} />
           {pw && (
             <div className="mt-2" aria-live="polite">
               <div className="flex gap-1">
@@ -108,15 +110,15 @@ export function RegisterForm() {
                   <span key={i} className={cn("h-1 flex-1 rounded-full transition-colors", i < level ? (level >= 3 ? "bg-violet" : "bg-pink") : "bg-line")} />
                 ))}
               </div>
-              <p className="mt-1 text-xs text-subtle">Seguridad: {STRENGTH[level]} · mínimo 8 caracteres con letras y números</p>
+              <p className="mt-1 text-xs text-subtle">{t("auth.strength", { level: t(`auth.${STRENGTH[level]}`) })}</p>
             </div>
           )}
         </div>
-        <PasswordField id="confirm" label="Confirmar contraseña" autoComplete="new-password" required error={errors.confirm} />
-        <button type="submit" disabled={busy} className="bg-mood-gradient flex h-11 w-full items-center justify-center gap-2 rounded-full text-sm font-semibold text-canvas transition hover:brightness-110 disabled:opacity-60">
-          {busy && <Loader2 className="size-4 animate-spin" />} Crear cuenta
+        <PasswordField id="confirm" label={t("account.confirmPassword")} autoComplete="new-password" required error={errors.confirm} />
+        <button type="submit" disabled={busy} className="bg-mood-gradient flex h-11 w-full items-center justify-center gap-2 rounded-full text-sm font-semibold text-on-tone transition hover:brightness-110 disabled:opacity-60">
+          {busy && <Loader2 className="size-4 animate-spin" />} {t("common.actions.signUp")}
         </button>
-        <p className="text-center text-xs text-subtle">Te enviaremos un correo para verificar tu dirección. Tus datos solo son visibles para ti.</p>
+        <p className="text-center text-xs text-subtle">{t("auth.verifyNote")}</p>
       </form>
     </div>
   );

@@ -1,0 +1,46 @@
+{
+  "counts": "お気に入り {favorites} · コレクション {collections}",
+  "edit": "プロフィールを編集",
+  "stats": {
+    "favorites": "お気に入り",
+    "love": "大好き",
+    "like": "好き",
+    "dislike": "除外"
+  },
+  "emptyTitle": "プロフィールはまだ空です",
+  "emptyText": "オンボーディングを終えるか評価を始めると、ここに好みが表示されます。",
+  "create": "プロフィールを作る",
+  "atmospheres": "雰囲気",
+  "moves": "あなたを動かすもの",
+  "themes": "好きなテーマ",
+  "genres": "ジャンル",
+  "genresTitle": "カテゴリ別のジャンル",
+  "g": {
+    "music": "音楽ジャンル",
+    "movies": "映画ジャンル",
+    "series": "ドラマのジャンル",
+    "books": "読書の好み"
+  },
+  "creators": "クリエイター",
+  "creatorsTitle": "繰り返し出てくる名前",
+  "c": {
+    "music": "アーティスト",
+    "movies": "監督",
+    "series": "ドラマの制作者",
+    "books": "著者"
+  },
+  "moodsEyebrow": "ムード",
+  "moodsTitle": "よく探るムード",
+  "moodTimes": {
+    "one": "{count} 回",
+    "few": "{count} 回",
+    "many": "{count} 回",
+    "other": "{count} 回"
+  },
+  "moodsEmpty": "まだムードを探していません。",
+  "visualEyebrow": "美学",
+  "visualTitle": "あなたのビジュアル世界",
+  "visualEmpty": "画像を保存するか美学を選んで、ビジュアル世界を作りましょう。",
+  "favorites": "お気に入りのコンテンツ",
+  "history": "発見の履歴"
+}

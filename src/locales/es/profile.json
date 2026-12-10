@@ -1,0 +1,46 @@
+{
+  "counts": "{favorites} favoritos · {collections} colecciones",
+  "edit": "Editar perfil",
+  "stats": {
+    "favorites": "Favoritos",
+    "love": "Me encanta",
+    "like": "Me gusta",
+    "dislike": "Descartados"
+  },
+  "emptyTitle": "Tu perfil está en blanco",
+  "emptyText": "Completa el onboarding o empieza a valorar contenido para ver aquí tus gustos.",
+  "create": "Crear mi perfil",
+  "atmospheres": "Atmósferas",
+  "moves": "Lo que te mueve",
+  "themes": "Temáticas favoritas",
+  "genres": "Géneros",
+  "genresTitle": "Tus géneros por categoría",
+  "g": {
+    "music": "Géneros musicales",
+    "movies": "Géneros cinematográficos",
+    "series": "Tipos de series",
+    "books": "Preferencias literarias"
+  },
+  "creators": "Creadores",
+  "creatorsTitle": "Nombres que se repiten",
+  "c": {
+    "music": "Artistas",
+    "movies": "Directores",
+    "series": "Creadores de series",
+    "books": "Autores"
+  },
+  "moodsEyebrow": "Moods",
+  "moodsTitle": "Tus estados de ánimo más explorados",
+  "moodTimes": {
+    "one": "{count} vez",
+    "few": "{count} veces",
+    "many": "{count} veces",
+    "other": "{count} veces"
+  },
+  "moodsEmpty": "Aún no has explorado estados de ánimo.",
+  "visualEyebrow": "Estética",
+  "visualTitle": "Tu mundo visual",
+  "visualEmpty": "Guarda imágenes o elige tus estéticas para construir tu mundo visual.",
+  "favorites": "Contenidos favoritos",
+  "history": "Historial de descubrimientos"
+}

@@ -1,0 +1,34 @@
+{
+  "eyebrow": "Tu MOOD",
+  "counts": "{saved} guardados · {collections} colecciones · ¿qué te apetece descubrir hoy?",
+  "onboardTitle": "Completa tu perfil cultural",
+  "onboardText": "Dos minutos para que las recomendaciones empiecen a parecerse a ti.",
+  "todayMood": "Mood de hoy",
+  "howFeel": "¿Cómo te sientes ahora? Explora por emoción",
+  "shortcuts": {
+    "daily": "Una canción, una película, una serie y un libro para hoy.",
+    "radar": "Tendencias, joyas ocultas y novedades.",
+    "surprise": "Descubrimiento aleatorio: deja que el azar elija.",
+    "inspiration": "Fotografía real para cada estado de ánimo."
+  },
+  "because": "Porque te encantó",
+  "becauseTitle": "Porque te encantó «{title}»",
+  "recentEyebrow": "Recién añadido",
+  "recentTitle": "Estrenos y lanzamientos recientes",
+  "inspirationTitle": "Inspiración visual para tu momento",
+  "catalogs": "Catálogos",
+  "worlds": "Explora por mundo",
+  "worldsText": {
+    "music": "Canciones, artistas y álbumes",
+    "cinema": "Cine de cualquier época",
+    "series": "Historias por capítulos",
+    "bookshelf": "Por título, autor o tema"
+  },
+  "noTaste": "Aún no conocemos tus gustos. Mientras tanto, esto es lo que más se está viendo esta semana. Guarda o valora cualquier cosa y esta sección cambiará.",
+  "greet": {
+    "morning": "Buenos días, {name}.",
+    "afternoon": "Buenas tardes, {name}.",
+    "night": "Buenas noches, {name}.",
+    "hello": "Hola, {name}."
+  }
+}

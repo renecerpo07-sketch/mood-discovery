@@ -11,14 +11,16 @@ import { api } from "@/hooks/use-api";
 import { useLibrary } from "@/components/providers/library-provider";
 import { getBrowserSupabase } from "@/lib/supabase/client";
 import { logRecommendation } from "@/lib/database/repo";
-import { THEME_LABEL, type Theme } from "@/lib/recommendations/taxonomy";
+import type { Theme } from "@/lib/recommendations/taxonomy";
+import { useT } from "@/i18n/client";
 import type { Recommendation } from "@/types/content";
 import { cn } from "@/lib/utils";
 
 interface SurpriseResponse { themes: Theme[]; picks: Recommendation[]; errors: string[] }
 
-export function SurpriseButton({ className, variant = "default", label = "Surprise me" }: { className?: string; variant?: "default" | "outline"; label?: string }) {
+export function SurpriseButton({ className, variant = "default", label }: { className?: string; variant?: "default" | "outline"; label?: string }) {
   const { user } = useLibrary();
+  const t = useT();
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [data, setData] = useState<SurpriseResponse | null>(null);
@@ -30,7 +32,7 @@ export function SurpriseButton({ className, variant = "default", label = "Surpri
     try {
       const res = await api<SurpriseResponse>("/api/surprise", { cache: "no-store" });
       setData(res);
-      if (!res.picks.length) setError(res.errors[0] ?? "No encontramos sorpresas esta vez. Prueba de nuevo.");
+      if (!res.picks.length) setError(res.errors[0] ?? t("modals.noSurprise"));
       const sb = getBrowserSupabase();
       if (sb && user) res.picks.forEach((p) => logRecommendation(sb, p, "surprise").catch(() => {}));
     } catch (e) {
@@ -55,12 +57,12 @@ export function SurpriseButton({ className, variant = "default", label = "Surpri
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-h-[90vh] overflow-y-auto bg-canvas sm:max-w-2xl">
           <DialogHeader>
-            <p className="eyebrow">Surprise me</p>
-            <DialogTitle className="font-heading text-2xl font-extrabold tracking-tight">Algo que no esperabas</DialogTitle>
+            <p className="eyebrow">{t("nav.surprise")}</p>
+            <DialogTitle className="font-heading text-2xl font-extrabold tracking-tight">{t("modals.unexpected")}</DialogTitle>
             <DialogDescription>
               {data?.themes.length
-                ? `Hoy cruzamos ${THEME_LABEL[data.themes[0]]} con ${THEME_LABEL[data.themes[1]]}. Nada de lo que ya guardaste o descartaste.`
-                : "Mezclamos tus gustos con territorios que aún no has explorado."}
+                ? t("modals.crossing", { a: t(`themes.${data.themes[0]}`), b: t(`themes.${data.themes[1]}`) })
+                : t("modals.mixing")}
             </DialogDescription>
           </DialogHeader>
           {error && <ErrorState message={error} onRetry={roll} />}
@@ -72,7 +74,7 @@ export function SurpriseButton({ className, variant = "default", label = "Surpri
             </AnimatePresence>
           </div>
           <Button variant="outline" className="h-10 rounded-full" onClick={roll} disabled={loading}>
-            <Shuffle /> Otra sorpresa
+            <Shuffle /> {t("modals.another")}
           </Button>
         </DialogContent>
       </Dialog>

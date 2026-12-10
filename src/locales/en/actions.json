@@ -1,0 +1,28 @@
+{
+  "unfavorite": "Remove from favourites",
+  "favorite": "Add to favourites",
+  "notForMe": "Not for me",
+  "rate": "Rate",
+  "inFavorites": "In favourites",
+  "favShort": "Favourite",
+  "list": {
+    "music": {
+      "queue": "To listen",
+      "queued": "In to-listen",
+      "markDone": "Listened",
+      "done": "Listened ✓"
+    },
+    "movies": {
+      "queue": "To watch",
+      "queued": "In to-watch",
+      "markDone": "Watched",
+      "done": "Watched ✓"
+    },
+    "books": {
+      "queue": "To read",
+      "queued": "In to-read",
+      "markDone": "Read",
+      "done": "Read ✓"
+    }
+  }
+}
