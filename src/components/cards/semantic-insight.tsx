@@ -17,6 +17,34 @@ type Action = "interested" | "not_for_me" | "known" | "more_like" | "different" 
 /** "sem.atm.dreamlike" label for a dimension id like "atm.dreamlike". */
 export const dimLabel = (t: (k: string) => string, dim: string) => t(`sem.${dim}`);
 
+export type KeyIdeasData = { families: string[]; styles: string[]; sound: string[]; feel: string[] };
+
+/**
+ * "Ideas clave" of a song: its genre family (what kind of music it is), the verified styles behind
+ * it, how it sounds and how it feels. Only rendered when the analysis found a family.
+ */
+export function KeyIdeas({ ideas, detailed = false, className }: { ideas?: KeyIdeasData; detailed?: boolean; className?: string }) {
+  const t = useT();
+  if (!ideas || (!ideas.families.length && !ideas.styles.length)) return null;
+  const family = ideas.families[0];
+  return (
+    <div className={cn("mt-2 text-[11.5px] leading-snug text-soft", className)}>
+      <p>
+        <span className="eyebrow mr-1 !text-[9px]">{t("sem.ui.keyIdeas")}</span>
+        {family && <span className="font-semibold text-lavender">{ideas.families.slice(0, 2).map((f) => t(`sem.family.${f}.name`)).join(" / ")}</span>}
+        {ideas.styles.length > 0 && <span>{family ? " · " : ""}{ideas.styles.slice(0, 3).join(", ")}</span>}
+      </p>
+      {detailed && family && <p className="mt-1 text-fg/90">{t(`sem.family.${family}.idea`)}</p>}
+      {detailed && ideas.sound.length > 0 && (
+        <p className="mt-1"><span className="text-fg">{t("sem.ui.sounds")}: </span>{ideas.sound.map((d) => dimLabel(t, d)).join(", ")}</p>
+      )}
+      {detailed && ideas.feel.length > 0 && (
+        <p><span className="text-fg">{t("sem.ui.feels")}: </span>{ideas.feel.map((d) => dimLabel(t, d)).join(", ")}</p>
+      )}
+    </div>
+  );
+}
+
 /** Emotional / atmospheric tags of a recommendation (verified-metadata analysis). */
 export function SemanticTags({ rec, max = 4 }: { rec: Recommendation; max?: number }) {
   const t = useT();
@@ -104,7 +132,7 @@ export function SemanticInsight({ rec, seedRef, onDismiss }: { rec: Recommendati
     }
   }
 
-  const facetRows = FACETS.filter((f) => typeof sem.facets[f] === "number" && (rec.item.category === "music" || f !== "frm" || sem.facets[f]! > 0));
+  const facetRows = [...FACETS, "genre"].filter((f) => typeof sem.facets[f] === "number" && (rec.item.category === "music" || (f !== "frm" && f !== "genre") || sem.facets[f]! > 0));
 
   return (
     <div className="mt-1.5">
@@ -161,6 +189,13 @@ export function SemanticInsight({ rec, seedRef, onDismiss }: { rec: Recommendati
 
       {open && (
         <div className="mt-2 space-y-2 rounded-lg bg-canvas px-3 py-2 text-[12px] text-soft">
+          {sem.keyIdeas && <KeyIdeas ideas={sem.keyIdeas} detailed className="!mt-0" />}
+          {sem.sharedFamilies && sem.sharedFamilies.length > 0 && (
+            <p>
+              <span className="text-fg">{t("sem.ui.sameFamily")}: </span>
+              {sem.sharedFamilies.slice(0, 2).map((f) => t(`sem.family.${f}.name`)).join(" / ")}
+            </p>
+          )}
           <dl className="space-y-1">
             {facetRows.map((f) => (
               <div key={f} className="grid grid-cols-[6.5rem_1fr_2.2rem] items-center gap-2">

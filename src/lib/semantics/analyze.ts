@@ -7,6 +7,8 @@
  * the confidence drops instead of guessing.
  */
 import type { ContentItem } from "@/types/content";
+import { normText } from "./text";
+import { musicFamilies } from "./music-genres";
 import { LEXICON, soundFromNumbers, type LexRule } from "./lexicon";
 import { EXPERIENCES, facetOf, FACETS, type Experience, type Facet } from "./vocab";
 
@@ -22,6 +24,10 @@ export interface WorkSemantics {
   /** Experiences inferred from the vector (never read directly from metadata). */
   exp: Partial<Record<Experience, number>>;
   genres: string[];
+  /** Music only: genre families (key ideas, see music-genres.ts), strongest first. */
+  families?: string[];
+  /** Music only: the verified genre labels behind the families, most specific first. */
+  styles?: string[];
   creators: string[];
   /** 0..1: how much verified evidence the vector rests on. */
   confidence: number;
@@ -30,15 +36,7 @@ export interface WorkSemantics {
 }
 
 /** Accent-free lower case, keeping & and - (so "r&b", "lo-fi", "post-rock" survive). */
-export function normText(s: string) {
-  return s
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .replace(/[^a-z0-9&+\-/,. ]/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
+export { normText } from "./text";
 
 type Compiled = { idx: number; rule: LexRule; dims: [string, number][]; res: { cue: string; re: RegExp }[] };
 
@@ -160,9 +158,12 @@ export function analyze({ item, tags = [] }: AnalyzeInput): WorkSemantics {
   const sourceScore = Math.min(1, (Math.min(labelHits, 8) / 8) * 0.5 + (tagSet.length ? 0.2 : 0) + (chunks.length ? 0.15 : 0) + (Object.keys(numeric).length ? 0.05 : 0));
   const confidence = Math.round(Math.min(1, sourceScore * 0.6 + (facetsCovered / FACETS.length) * 0.4) * 100) / 100;
 
+  const fam = item.category === "music" ? musicFamilies(item.genres, tagSet) : null;
+
   return {
     ref: item.ref,
     category: item.category,
+    ...(fam ? { families: fam.families, styles: fam.styles } : {}),
     v,
     ev,
     exp: experiences(v),

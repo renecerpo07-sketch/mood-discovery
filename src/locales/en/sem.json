@@ -156,7 +156,8 @@
     "atm": "Atmosphere",
     "thm": "Themes",
     "sty": "Style",
-    "frm": "Form / sound"
+    "frm": "Form / sound",
+    "genre": "Genre / family"
   },
   "level": {
     "low": "low",
@@ -188,7 +189,11 @@
       "more_like": "Finding more like this…",
       "different": "We'll widen your recommendations with something different.",
       "aspects": "Thanks: we've adjusted what matters most to you."
-    }
+    },
+    "keyIdeas": "Key ideas",
+    "sounds": "Sounds",
+    "feels": "Feels",
+    "sameFamily": "Same music family"
   },
   "discovery": {
     "eyebrow": "Discovery",
@@ -207,6 +212,97 @@
     "differs": "It brings something different: {list}.",
     "profile": "It fits what you usually enjoy: {list}.",
     "experience": "Good for {experience}.",
-    "lowConfidence": "(There is little verified data on this work; the affinity is approximate.)"
+    "lowConfidence": "(There is little verified data on this work; the affinity is approximate.)",
+    "family": "Same music family: {family}."
+  },
+  "family": {
+    "dream-pop": {
+      "name": "Dream pop / shoegaze",
+      "idea": "Ethereal vocals, guitars wrapped in reverb and a dreamy, slow, nocturnal melancholy."
+    },
+    "art-pop": {
+      "name": "Baroque / art pop",
+      "idea": "Pop with strings and orchestral arrangements, artistic ambition and a cinematic air."
+    },
+    "indie-alt": {
+      "name": "Indie / alternative",
+      "idea": "Guitars, independent production and personal lyrics, far from radio pop."
+    },
+    "psychedelic": {
+      "name": "Psychedelia",
+      "idea": "Expansive textures, effects and hypnotic repetition; music for an inner journey."
+    },
+    "rock": {
+      "name": "Rock",
+      "idea": "Electric guitars, driving drums and direct energy."
+    },
+    "punk": {
+      "name": "Punk / post-punk / emo",
+      "idea": "Raw, urgent and emotional: sharp guitars and attitude."
+    },
+    "metal": {
+      "name": "Metal",
+      "idea": "Heavy distortion, intensity and power; dark and cathartic."
+    },
+    "folk-songwriter": {
+      "name": "Folk / singer-songwriter",
+      "idea": "Acoustic and intimate: voice and lyrics tell a close-up story."
+    },
+    "country": {
+      "name": "Country",
+      "idea": "American roots, guitars and stories of the road, home and heartbreak."
+    },
+    "pop": {
+      "name": "Pop",
+      "idea": "Catchy melodies, clear choruses and polished production."
+    },
+    "synth-wave": {
+      "name": "Synth-pop / new wave",
+      "idea": "Synthesizers, drum machines and an 80s nostalgia."
+    },
+    "electronic": {
+      "name": "Electronic / dance",
+      "idea": "Made for the dance floor: steady pulse, synths and euphoria."
+    },
+    "trip-hop": {
+      "name": "Trip hop / downtempo",
+      "idea": "Slow, heavy beats and a smoky, nocturnal mood between electronica and soul."
+    },
+    "ambient": {
+      "name": "Ambient / experimental",
+      "idea": "Soundscapes, textures and silence; for contemplative or exploratory listening."
+    },
+    "hip-hop": {
+      "name": "Hip hop / rap",
+      "idea": "Rhythm and words: beats, rhymes and urban storytelling."
+    },
+    "rnb-soul": {
+      "name": "R&B / soul",
+      "idea": "Warm, expressive vocals, smooth groove and sensuality."
+    },
+    "jazz-blues": {
+      "name": "Jazz / blues",
+      "idea": "Improvisation, swing and raw emotion."
+    },
+    "latin-urban": {
+      "name": "Latin urban",
+      "idea": "Reggaeton and Latin trap: dembow rhythm, dancing and nightlife."
+    },
+    "latin-roots": {
+      "name": "Latin roots",
+      "idea": "Salsa, bolero, cumbia, tango…: tradition, dance and romance."
+    },
+    "classical-score": {
+      "name": "Classical / film scores",
+      "idea": "Orchestra, piano and composition; cinematic emotion."
+    },
+    "reggae": {
+      "name": "Reggae / ska",
+      "idea": "Laid-back offbeat, deep bass and a message."
+    },
+    "afro": {
+      "name": "Afro",
+      "idea": "Afrobeats and amapiano: percussion, groove and joy."
+    }
   }
 }

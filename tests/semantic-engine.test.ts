@@ -121,3 +121,39 @@ describe("experiences", () => {
     expect(S.blackswan.exp.tension ?? 0).toBeGreaterThan(0.5);
   });
 });
+
+describe("music genre families (key ideas)", () => {
+  it("classifies real songs by their verified genres", () => {
+    expect(S.lana.families).toContain("dream-pop");
+    expect(S.cocteau.families?.[0]).toBe("dream-pop");
+    expect(S.portishead.families).toContain("trip-hop");
+    expect(S.daftpunk.families).toContain("electronic");
+    expect(S.badbunny.families).toContain("latin-urban");
+  });
+  it("the most specific genre wins ('dream pop' is not plain 'pop')", async () => {
+    const { familyOf } = await import("@/lib/semantics/music-genres");
+    expect(familyOf("dream pop")).toBe("dream-pop");
+    expect(familyOf("baroque pop")).toBe("art-pop");
+    expect(familyOf("pop")).toBe("pop");
+    expect(familyOf("Something unknown")).toBeNull();
+  });
+  it("shared families raise the genre facet between different artists", () => {
+    const near = compareWorks(S.lana, S.beachhouse);
+    const far = compareWorks(S.lana, S.daftpunk);
+    expect(near.sharedFamilies).toContain("dream-pop");
+    expect(near.facets.genre ?? 0).toBeGreaterThan(far.facets.genre ?? 0);
+  });
+  it("films and books get no music families", () => {
+    expect(S.mulholland.families).toBeUndefined();
+  });
+  it("every family has a name and key idea in all 5 languages", async () => {
+    const { FAMILY_IDS } = await import("@/lib/semantics/music-genres");
+    for (const l of ["es", "en", "zh", "ja", "ru"]) {
+      const j = JSON.parse(fs.readFileSync(`src/locales/${l}/sem.json`, "utf8"));
+      for (const f of FAMILY_IDS) {
+        expect(j.family[f]?.name, `${l}.${f}`).toBeTruthy();
+        expect(j.family[f]?.idea, `${l}.${f}`).toBeTruthy();
+      }
+    }
+  });
+});

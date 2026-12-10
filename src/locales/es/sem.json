@@ -156,7 +156,8 @@
     "atm": "Atmósfera",
     "thm": "Temas",
     "sty": "Estilo",
-    "frm": "Forma / sonido"
+    "frm": "Forma / sonido",
+    "genre": "Género / familia"
   },
   "level": {
     "low": "baja",
@@ -188,7 +189,11 @@
       "more_like": "Buscando más como esto…",
       "different": "Ampliaremos tus recomendaciones con algo distinto.",
       "aspects": "Gracias: ajustamos qué pesa más para ti."
-    }
+    },
+    "keyIdeas": "Ideas clave",
+    "sounds": "Suena",
+    "feels": "Se siente",
+    "sameFamily": "Misma familia musical"
   },
   "discovery": {
     "eyebrow": "Descubrimiento",
@@ -207,6 +212,97 @@
     "differs": "Aporta algo distinto: {list}.",
     "profile": "Encaja con lo que sueles disfrutar: {list}.",
     "experience": "Ideal para {experience}.",
-    "lowConfidence": "(Hay pocos datos verificados sobre esta obra; la afinidad es aproximada.)"
+    "lowConfidence": "(Hay pocos datos verificados sobre esta obra; la afinidad es aproximada.)",
+    "family": "Misma familia musical: {family}."
+  },
+  "family": {
+    "dream-pop": {
+      "name": "Dream pop / shoegaze",
+      "idea": "Voces etéreas, guitarras envueltas en reverberación y una melancolía de ensueño, lenta y nocturna."
+    },
+    "art-pop": {
+      "name": "Pop barroco / art pop",
+      "idea": "Pop con arreglos de cuerdas y orquesta, ambición artística y aire cinematográfico."
+    },
+    "indie-alt": {
+      "name": "Indie / alternativo",
+      "idea": "Guitarras, producción independiente y letras personales, lejos del pop de radio."
+    },
+    "psychedelic": {
+      "name": "Psicodelia",
+      "idea": "Texturas expansivas, efectos y repetición hipnótica; música para viajar hacia dentro."
+    },
+    "rock": {
+      "name": "Rock",
+      "idea": "Guitarras eléctricas, batería contundente y energía directa."
+    },
+    "punk": {
+      "name": "Punk / post-punk / emo",
+      "idea": "Crudo, urgente y emocional: guitarras afiladas y actitud."
+    },
+    "metal": {
+      "name": "Metal",
+      "idea": "Distorsión pesada, intensidad y potencia; oscuro y catártico."
+    },
+    "folk-songwriter": {
+      "name": "Folk / cantautor",
+      "idea": "Acústico e íntimo: la voz y la letra cuentan una historia cercana."
+    },
+    "country": {
+      "name": "Country",
+      "idea": "Raíces americanas, guitarras y relatos de carretera, hogar y desamor."
+    },
+    "pop": {
+      "name": "Pop",
+      "idea": "Melodías pegadizas, estribillos claros y producción pulida."
+    },
+    "synth-wave": {
+      "name": "Synth-pop / new wave",
+      "idea": "Sintetizadores, ritmos de caja de ritmos y una nostalgia ochentera."
+    },
+    "electronic": {
+      "name": "Electrónica / dance",
+      "idea": "Pensada para la pista: pulso constante, sintetizadores y euforia."
+    },
+    "trip-hop": {
+      "name": "Trip hop / downtempo",
+      "idea": "Ritmos lentos y graves, atmósfera nocturna y humeante, entre la electrónica y el soul."
+    },
+    "ambient": {
+      "name": "Ambient / experimental",
+      "idea": "Paisajes sonoros, texturas y silencio; escucha contemplativa o de exploración."
+    },
+    "hip-hop": {
+      "name": "Hip hop / rap",
+      "idea": "El ritmo y la palabra: beats, rimas y relato urbano."
+    },
+    "rnb-soul": {
+      "name": "R&B / soul",
+      "idea": "Voces cálidas y expresivas, groove suave y sensualidad."
+    },
+    "jazz-blues": {
+      "name": "Jazz / blues",
+      "idea": "Improvisación, swing y emoción a flor de piel."
+    },
+    "latin-urban": {
+      "name": "Urbano latino",
+      "idea": "Reguetón y trap latino: ritmo de dembow, baile y noche."
+    },
+    "latin-roots": {
+      "name": "Raíces latinas",
+      "idea": "Salsa, bolero, cumbia, tango…: tradición, baile y romance."
+    },
+    "classical-score": {
+      "name": "Clásica / bandas sonoras",
+      "idea": "Orquesta, piano y composición; emoción cinematográfica."
+    },
+    "reggae": {
+      "name": "Reggae / ska",
+      "idea": "Contratiempo relajado, bajo profundo y mensaje."
+    },
+    "afro": {
+      "name": "Afro",
+      "idea": "Afrobeats y amapiano: percusión, groove y alegría."
+    }
   }
 }

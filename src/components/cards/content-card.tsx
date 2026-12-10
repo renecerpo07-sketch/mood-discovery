@@ -7,7 +7,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { Check, Heart, Star, Tv } from "lucide-react";
 import { FavoriteButton, RatingButtons } from "./item-actions";
 import { AiExplain } from "./ai-explain";
-import { SemanticInsight, SemanticTags } from "./semantic-insight";
+import { KeyIdeas, SemanticInsight, SemanticTags } from "./semantic-insight";
 import { useQuickView } from "./quick-view";
 import { TiltCard } from "@/components/motion/interactive";
 import { EASE_OUT } from "@/components/motion/variants";
@@ -240,6 +240,7 @@ export function RecommendationCard({ rec, index = 0, onOpen, seedRef }: { rec: R
           <h3 className="line-clamp-1 font-heading text-[15px] font-bold text-fg transition-colors group-hover:text-lavender">{item.title}</h3>
           {item.subtitle && <p className="line-clamp-1 text-[13px] text-soft">{item.subtitle}</p>}
         </Link>
+        <KeyIdeas ideas={rec.sem?.keyIdeas} />
         <p className="mt-2 line-clamp-3 text-[13px] leading-relaxed text-soft">{rec.explanation}</p>
         <SemanticTags rec={rec} />
         <SemanticInsight rec={rec} seedRef={seedRef} onDismiss={() => setDismissed(true)} />

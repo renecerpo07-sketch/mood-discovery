@@ -13,6 +13,7 @@
  * The number is a ranking signal with a confidence, not an objective measure of similarity.
  */
 import type { Category } from "@/types/content";
+import { normText } from "./text";
 import type { WorkSemantics } from "./analyze";
 import { facetOf, FACETS, isSoundDim, type Facet } from "./vocab";
 
@@ -24,7 +25,8 @@ export const BASE_WEIGHTS: Weights = { emo: 0.25, atm: 0.2, thm: 0.2, sty: 0.15,
 
 /** Per-category adaptation: music leans on sound and atmosphere, books on themes and style. */
 export const CATEGORY_WEIGHTS: Record<Category | "cross", Partial<Weights>> = {
-  music: { emo: 0.25, atm: 0.2, thm: 0.12, sty: 0.16, frm: 0.17, genre: 0.05, creators: 0.05 },
+  // Music: genre families are a real guide to what a song sounds like, so they weigh a bit more.
+  music: { emo: 0.24, atm: 0.2, thm: 0.1, sty: 0.14, frm: 0.16, genre: 0.11, creators: 0.05 },
   movies: { emo: 0.24, atm: 0.21, thm: 0.2, sty: 0.14, frm: 0.11, genre: 0.05, creators: 0.05 },
   series: { emo: 0.23, atm: 0.18, thm: 0.2, sty: 0.12, frm: 0.17, genre: 0.05, creators: 0.05 },
   books: { emo: 0.23, atm: 0.15, thm: 0.25, sty: 0.17, frm: 0.1, genre: 0.05, creators: 0.05 },
@@ -103,6 +105,8 @@ export interface SimilarityResult {
   differs: string[];
   sharedCreators: string[];
   sharedGenres: string[];
+  /** Music genre families both songs belong to. */
+  sharedFamilies: string[];
   crossCategory: boolean;
   /** Number of core facets (emo/atm/thm/sty/frm) that genuinely agree. */
   depth: number;
@@ -153,7 +157,19 @@ export function compareWorks(a: WorkSemantics, b: WorkSemantics, userFacetWeight
   }
 
   const sharedGenres = a.genres.filter((g) => b.genres.includes(g));
-  if (w.genre && a.genres.length && b.genres.length) {
+  const fa = a.families ?? [], fb = b.families ?? [];
+  const sharedFamilies = fa.filter((f) => fb.includes(f));
+  if (w.genre && fa.length && fb.length) {
+    // Music: genre families (dream pop ≈ shoegaze ≈ slowcore) plus exact verified styles.
+    const sa = (a.styles ?? []).map(normText), sb = (b.styles ?? []).map(normText);
+    const exact = sa.filter((x) => sb.includes(x)).length / Math.max(1, Math.min(sa.length, sb.length));
+    // The main family counts double: two songs whose MAIN families match are closer than a side overlap.
+    const main = fa[0] === fb[0] ? 1 : sharedFamilies.length ? 0.6 : 0;
+    const g = Math.min(1, 0.7 * main + 0.3 * exact);
+    facets.genre = Math.round(g * 1000) / 1000;
+    num += w.genre * g;
+    den += w.genre;
+  } else if (w.genre && a.genres.length && b.genres.length) {
     const g = sharedGenres.length / Math.min(a.genres.length, b.genres.length);
     facets.genre = Math.round(g * 1000) / 1000;
     num += w.genre * g;
@@ -188,6 +204,7 @@ export function compareWorks(a: WorkSemantics, b: WorkSemantics, userFacetWeight
     differs: strongB.sort((p, q) => q[1] - p[1]).map(([d]) => d).slice(0, 3),
     sharedCreators,
     sharedGenres,
+    sharedFamilies,
     crossCategory: cross,
     depth,
     conflict: Math.round(conflict * 100) / 100,

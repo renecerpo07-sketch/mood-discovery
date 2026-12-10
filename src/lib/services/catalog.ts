@@ -8,7 +8,7 @@ import * as books from "@/lib/providers/books";
 import { memo, ProviderError } from "@/lib/api/http";
 import { requestLocale, serverT } from "@/lib/i18n-request";
 import { dominantThemes } from "@/lib/recommendations/engine";
-import { semanticRank, semanticsFor, virtualSemantics, isVirtualRef } from "@/lib/semantics/engine";
+import { keyIdeas, semanticRank, semanticsFor, virtualSemantics, isVirtualRef } from "@/lib/semantics/engine";
 import { bookSubjectsForVector, musicStylesForVector, themesForVector } from "@/lib/semantics/queries";
 import type { WorkSemantics } from "@/lib/semantics/analyze";
 import { THEME_TO_BOOK_SUBJECT, THEME_TO_MUSIC, THEME_TO_TMDB_MOVIE, THEME_TO_TMDB_TV, type Theme } from "@/lib/recommendations/taxonomy";
@@ -319,7 +319,14 @@ export async function similarTo(ref: string, o: RecOptions = {}) {
 /** What the client may see of a work's analysis (dimensions with evidence, experiences, confidence). */
 export function publicSemantics(s: WorkSemantics) {
   const dims = Object.entries(s.v).sort((a, b) => b[1] - a[1]).slice(0, 16);
-  return { v: Object.fromEntries(dims), ev: Object.fromEntries(dims.map(([d]) => [d, s.ev[d] ?? []])), exp: s.exp, confidence: s.confidence, analyzer: s.analyzer };
+  return {
+    v: Object.fromEntries(dims),
+    ev: Object.fromEntries(dims.map(([d]) => [d, s.ev[d] ?? []])),
+    exp: s.exp,
+    confidence: s.confidence,
+    analyzer: s.analyzer,
+    ...(s.category === "music" ? { keyIdeas: keyIdeas(s) } : {}),
+  };
 }
 
 export async function crossDiscovery(ref: string, o: RecOptions = {}) {

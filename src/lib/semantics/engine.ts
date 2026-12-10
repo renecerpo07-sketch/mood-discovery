@@ -89,6 +89,16 @@ const names = (dims: string[], max = 3) => {
   return listJoin(dims.slice(0, max).map((d) => t(dimKey(d))), t.locale);
 };
 
+/** What kind of music a song is: family, verified styles, how it sounds, how it feels. */
+export function keyIdeas(s: WorkSemantics) {
+  return {
+    families: (s.families ?? []).slice(0, 2),
+    styles: (s.styles ?? []).slice(0, 4),
+    sound: topDims(s, 3, ["frm"]).map((d) => d.dim),
+    feel: topDims(s, 2, ["emo", "atm"]).map((d) => d.dim),
+  };
+}
+
 export function semanticExplanation(seed: ContentItem, cand: ContentItem, s: SimilarityResult, aff: { hits: string[] }, candSem: WorkSemantics): string {
   const t = serverT();
   const noun = t(`engine.noun.${cand.kind}`);
@@ -103,6 +113,9 @@ export function semanticExplanation(seed: ContentItem, cand: ContentItem, s: Sim
     else parts.push(t(otherCreator ? "sem.explain.otherCreator" : "sem.explain.same", { list: names(shared), seed: seed.title, role: t(`engine.role.${cand.kind}`) }));
   } else {
     parts.push(t("sem.explain.weak", { noun, seed: seed.title }));
+  }
+  if (s.sharedFamilies?.length && cand.category === "music" && seed.category === "music") {
+    parts.push(t("sem.explain.family", { family: s.sharedFamilies.slice(0, 2).map((f) => t(`sem.family.${f}.name`)).join(" / ") }));
   }
   if (s.differs.length && shared.length) parts.push(t("sem.explain.differs", { list: names(s.differs, 2) }));
   if (aff.hits.length) parts.push(t("sem.explain.profile", { list: names(aff.hits, 2) }));
@@ -161,6 +174,7 @@ export function rankWithSemantics(seed: ContentItem, seedSem: WorkSemantics, can
         crossCategory: s.crossCategory,
         vector: Object.fromEntries(topDims(cs, 14).map((d) => [d.dim, d.w])),
         evidence: Object.fromEntries(s.shared.slice(0, 4).map((d) => [d, cs.ev[d] ?? []])),
+        ...(cand.category === "music" ? { keyIdeas: keyIdeas(cs), sharedFamilies: s.sharedFamilies } : {}),
       },
       _creators: cand.creators.map(normText),
     });

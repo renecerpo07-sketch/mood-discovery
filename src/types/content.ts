@@ -79,6 +79,10 @@ export interface RecommendationSemantics {
   vector: Record<string, number>;
   /** Verified labels behind the shared dimensions. */
   evidence: Record<string, string[]>;
+  /** Music: "key ideas" that say what kind of music it is (see lib/semantics/music-genres). */
+  keyIdeas?: { families: string[]; styles: string[]; sound: string[]; feel: string[] };
+  /** Music: genre families shared with the seed. */
+  sharedFamilies?: string[];
 }
 
 export type RatingValue = "love" | "like" | "dislike";

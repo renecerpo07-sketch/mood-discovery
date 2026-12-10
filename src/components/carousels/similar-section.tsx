@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { KeyIdeas, type KeyIdeasData } from "@/components/cards/semantic-insight";
 import { Sparkles } from "lucide-react";
 import { RecommendationCard } from "@/components/cards/content-card";
 import { Chip, EmptyState, ErrorState, SectionHeader } from "@/components/layout/primitives";
@@ -48,7 +49,7 @@ export function RecommendationGrid({ recs, source, empty, seedRef }: { recs: Rec
 }
 
 export function SimilarSection({ item }: { item: ContentItem }) {
-  const { data, error, loading, retry } = useApi<{ recommendations: Recommendation[]; errors: string[] }>(`/api/similar?ref=${encodeURIComponent(item.ref)}`);
+  const { data, error, loading, retry } = useApi<{ recommendations: Recommendation[]; errors: string[]; seedSemantics?: { keyIdeas?: KeyIdeasData } | null }>(`/api/similar?ref=${encodeURIComponent(item.ref)}`);
   const t = useT();
   return (
     <section>
@@ -56,6 +57,11 @@ export function SimilarSection({ item }: { item: ContentItem }) {
       <p className="-mt-2 mb-6 max-w-2xl text-sm text-soft">
         {t("cards.engineText")}
       </p>
+      {data?.seedSemantics?.keyIdeas && (
+        <div className="mb-6 max-w-2xl rounded-2xl border border-line bg-panel/70 px-4 py-3">
+          <KeyIdeas ideas={data.seedSemantics.keyIdeas} detailed className="!mt-0 text-[12.5px]" />
+        </div>
+      )}
       {error && <ErrorState message={error.message} onRetry={retry} />}
       {loading && (
         <div className="grid gap-3 md:grid-cols-2">
