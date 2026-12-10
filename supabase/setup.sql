@@ -329,7 +329,7 @@ end $$;
 --    (Avatar files are removed by the app through the Storage API first: Supabase blocks
 --    direct SQL deletes on storage.objects.)
 create or replace function public.delete_my_account() returns void
-language plpgsql security definer set search_path = public, auth as $
+language plpgsql security definer set search_path = public, auth as $$
 declare me uuid := (select auth.uid());
 begin
   if me is null then
