@@ -74,7 +74,7 @@ Sin ninguna clave, todos los catálogos funcionan:
 - **Series:** TVmaze (sin clave). Con TMDB pasa a TMDB.
 - **Libros:** Google Books con respaldo de Open Library.
 - **Inspiración visual:** Openverse (sin clave). Con `PEXELS_API_KEY` usa Pexels.
-- **Cuentas, favoritos, colecciones e imágenes guardadas** necesitan Supabase y las tres migraciones de `supabase/migrations` aplicadas en orden (todas son aditivas: no borran datos).
+- **Cuentas, favoritos, colecciones e imágenes guardadas** necesitan Supabase y las cuatro migraciones de `supabase/migrations` aplicadas en orden, o `supabase/setup.sql` de una vez (todas son aditivas: no borran datos).
 
 ### Traducciones
 
