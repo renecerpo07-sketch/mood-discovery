@@ -15,5 +15,5 @@
     "series": "If you like it, try these series",
     "books": "If you like it, try these books"
   },
-  "engineText": "Calculated by comparing genres, themes, keywords, creators, era and language, adjusted to your ratings. Every result explains why it appears."
+  "engineText": "Calculated by comparing what each work conveys (emotions, atmosphere, themes, style and, for music, its genre family) from verified data, adjusted to your ratings. Every result explains why it appears and how confident we are."
 }
