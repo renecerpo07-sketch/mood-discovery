@@ -25,3 +25,6 @@ export const providerStatus = () => ({
   pexels: Boolean(env.pexelsKey),
   photos: true,
 });
+
+/** Optional: Supabase secret (service) key, server-only. Enables the shared semantic catalog cache. */
+export const supabaseSecretKey = () => process.env.SUPABASE_SECRET_KEY ?? process.env.SUPABASE_SERVICE_ROLE_KEY ?? "";

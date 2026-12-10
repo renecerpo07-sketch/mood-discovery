@@ -56,6 +56,29 @@ export interface Recommendation {
   tier: Tier;
   reasons: string[];
   explanation: string;
+  /** Semantic engine details (present when the semantic engine ranked this item). */
+  sem?: RecommendationSemantics;
+}
+
+export interface RecommendationSemantics {
+  /** Similarity per facet (emo, atm, thm, sty, frm, genre, creators), 0..1. */
+  facets: Partial<Record<string, number>>;
+  /** Dimensions both works share strongly (ids like "atm.dreamlike"). */
+  shared: string[];
+  /** Strong dimensions of this work that the seed lacks. */
+  differs: string[];
+  /** This work's own strongest dimensions. */
+  tags: string[];
+  /** Experiences it is good for (ids like "reflect"). */
+  experiences: string[];
+  confidence: number;
+  level: "low" | "medium" | "high";
+  sharedCreators: string[];
+  crossCategory: boolean;
+  /** Compact semantic vector (top dimensions), stored with feedback to learn the user's taste. */
+  vector: Record<string, number>;
+  /** Verified labels behind the shared dimensions. */
+  evidence: Record<string, string[]>;
 }
 
 export type RatingValue = "love" | "like" | "dislike";

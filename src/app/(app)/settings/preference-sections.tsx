@@ -136,7 +136,7 @@ export function PrivacySection({ sb, user, personalize, onPersonalize }: { sb: S
   const exportData = async () => {
     setBusy(true);
     try {
-      const tables = ["profiles", "user_preferences", "user_discovery_settings", "favorite_items", "ratings", "collections", "collection_items", "search_history", "recommendation_history", "mood_history", "saved_images"];
+      const tables = ["profiles", "user_preferences", "user_discovery_settings", "favorite_items", "ratings", "collections", "collection_items", "search_history", "recommendation_history", "mood_history", "saved_images", "recommendation_feedback"];
       const out: Record<string, unknown> = { exported_at: new Date().toISOString(), user: { id: user.id, email: user.email } };
       for (const table of tables) {
         const { data, error } = await sb.from(table).select("*");

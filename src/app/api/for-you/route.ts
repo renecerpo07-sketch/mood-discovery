@@ -6,7 +6,7 @@ import { getTasteContext } from "@/lib/database/taste";
 async function handleGET(_req: Request) {
   try {
     const taste = await getTasteContext();
-    return ok(await forYou(taste.profile, [...taste.saved, ...taste.disliked], taste.serendipity));
+    return ok(await forYou(taste.profile, [...taste.saved, ...taste.disliked, ...taste.dismissed], taste.serendipity));
   } catch (err) {
     return fail(err);
   }

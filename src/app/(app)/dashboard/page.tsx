@@ -7,7 +7,7 @@ import { Aurora } from "@/components/motion/backgrounds";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
 import { Spotlight } from "@/components/motion/interactive";
 import { getT, pageMeta } from "@/i18n/server";
-import { BecauseYouLoved, ForYou, HomeInspiration, RecentDiscoveries, RecentlyAdded, DashboardMoods, Greeting, SearchHero, Trending } from "./sections";
+import { BecauseYouLoved, Discovery, ForYou, HomeInspiration, RecentDiscoveries, RecentlyAdded, DashboardMoods, Greeting, SearchHero, Trending } from "./sections";
 
 // Per-user content (session cookie) and live catalog data.
 export const dynamic = "force-dynamic";
@@ -87,6 +87,7 @@ export default async function DashboardPage() {
       </Stagger>
 
       <ForYou />
+      <Discovery />
 
       <BecauseYouLoved />
 

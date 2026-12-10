@@ -7,7 +7,10 @@ import * as deezer from "@/lib/providers/deezer";
 import * as books from "@/lib/providers/books";
 import { memo, ProviderError } from "@/lib/api/http";
 import { requestLocale, serverT } from "@/lib/i18n-request";
-import { dominantThemes, rank } from "@/lib/recommendations/engine";
+import { dominantThemes } from "@/lib/recommendations/engine";
+import { semanticRank, semanticsFor, virtualSemantics, isVirtualRef } from "@/lib/semantics/engine";
+import { bookSubjectsForVector, musicStylesForVector, themesForVector } from "@/lib/semantics/queries";
+import type { WorkSemantics } from "@/lib/semantics/analyze";
 import { THEME_TO_BOOK_SUBJECT, THEME_TO_MUSIC, THEME_TO_TMDB_MOVIE, THEME_TO_TMDB_TV, type Theme } from "@/lib/recommendations/taxonomy";
 import { MOOD_BY_ID, MOODS, type MoodId } from "@/lib/recommendations/moods";
 import { topThemes, type TasteProfile } from "@/lib/recommendations/profile";
@@ -249,41 +252,104 @@ export interface RecOptions {
   limit?: number;
 }
 
+interface RankOpts {
+  profile?: TasteProfile | null;
+  exclude?: Set<string>;
+  limit?: number;
+  serendipity?: number;
+  seedSem?: WorkSemantics;
+}
+
+/** Semantic ranking for every recommendation surface (see lib/semantics). */
+async function rank(seed: ContentItem, items: ContentItem[], o: RankOpts = {}): Promise<Recommendation[]> {
+  const taste = o.profile?.sem ?? null;
+  const seedSem = o.seedSem ?? (isVirtualRef(seed.ref) && taste && taste.signals ? virtualSemantics(seed, seed.ref === "mood:profile" ? taste.pos : undefined) : undefined);
+  const { recs } = await semanticRank(seed, items, { taste, exclude: o.exclude, limit: o.limit, serendipity: o.serendipity, seedSem });
+  return recs;
+}
+
+/**
+ * Candidates by OTHER creators that share verified traits with the seed (Wikidata):
+ * artists sharing specific genres, films sharing genres / main subjects / movements,
+ * series sharing them; books by the subjects the seed's semantics point to.
+ */
+async function crossCreatorCandidates(item: ContentItem, seedSem: WorkSemantics | undefined, errors: string[]): Promise<ContentItem[]> {
+  if (item.provider === "deezer") {
+    const artistId = item.kind === "artist" ? item.providerId : (item.meta?.artistId as string | undefined);
+    if (!artistId) return [];
+    const tags = await safe(() => wikidata.artistGenresByDeezerIds([artistId]), new Map(), errors);
+    const genres = tags.get(artistId)?.genres ?? [];
+    if (!genres.length) return [];
+    const artists = (await safe(() => wikidata.artistsSharingGenres(genres, [artistId]), [], errors)).slice(0, 12);
+    if (item.kind === "artist") {
+      const found = await Promise.all(artists.map((a) => safe(async () => (await deezer.getArtist(a.deezerId)).item, null as ContentItem | null)));
+      return found.filter((x): x is ContentItem => Boolean(x));
+    }
+    const tops = await Promise.all(artists.map((a) => safe(() => deezer.artistTop(a.deezerId, 2), [] as ContentItem[])));
+    return tops.flat();
+  }
+  if (item.provider === "wikidata" && item.kind === "movie") return safe(() => wikidata.filmsSharingTraits(item.providerId, 30), [], errors);
+  if (item.provider === "tvmaze") {
+    const tags = await safe(() => wikidata.seriesTagsByTvmazeIds([item.providerId]), new Map(), errors);
+    const ids = (await safe(() => wikidata.seriesSharingTraits(tags.get(item.providerId) ?? [], [item.providerId]), [], errors)).slice(0, 16);
+    const shows = await Promise.all(ids.map((id) => safe(() => tvmaze.details(id), null as ContentItem | null)));
+    return shows.filter((x): x is ContentItem => Boolean(x));
+  }
+  if (item.category === "books" && seedSem) {
+    const subjects = bookSubjectsForVector(seedSem.v, 3);
+    const pages = await Promise.all(subjects.map((sub) => safe(() => books.searchBooks(sub, { field: "subject" }), emptyPage, errors)));
+    return pages.flatMap((pg, i) => pg.items.map((b) => (b.genres.length ? b : { ...b, genres: [subjects[i]] })));
+  }
+  return [];
+}
+
 export async function similarTo(ref: string, o: RecOptions = {}) {
   const errors: string[] = [];
   const detail = await getItem(ref);
-  const candidates = await memo(`cands:${ref}:${requestLocale()}`, 1800, () => sameCategoryCandidates(detail, errors));
-  const recs = rank(detail.item, candidates, { profile: o.profile, exclude: new Set(o.exclude), limit: o.limit ?? 20, serendipity: 0.15 });
-  return { seed: detail.item, recommendations: recs, errors };
+  const seedSem = (await semanticsFor([detail.item])).get(detail.item.ref);
+  const candidates = await memo(`cands2:${ref}:${requestLocale()}`, 1800, async () => {
+    const [same, cross] = await Promise.all([sameCategoryCandidates(detail, errors), crossCreatorCandidates(detail.item, seedSem, errors)]);
+    // Other creators first: the same artist / director / author is only a complementary signal.
+    return [...cross, ...same];
+  });
+  const recs = await rank(detail.item, candidates, { profile: o.profile, exclude: new Set(o.exclude), limit: o.limit ?? 20, serendipity: 0.15, seedSem });
+  return { seed: detail.item, seedSemantics: seedSem ? publicSemantics(seedSem) : null, recommendations: recs, errors };
+}
+
+/** What the client may see of a work's analysis (dimensions with evidence, experiences, confidence). */
+export function publicSemantics(s: WorkSemantics) {
+  const dims = Object.entries(s.v).sort((a, b) => b[1] - a[1]).slice(0, 16);
+  return { v: Object.fromEntries(dims), ev: Object.fromEntries(dims.map(([d]) => [d, s.ev[d] ?? []])), exp: s.exp, confidence: s.confidence, analyzer: s.analyzer };
 }
 
 export async function crossDiscovery(ref: string, o: RecOptions = {}) {
   const errors: string[] = [];
   const { item } = await getItem(ref);
-  let themes = dominantThemes(item, 5);
+  const seedSem = (await semanticsFor([item])).get(item.ref);
+  // Where to look comes from what the work transmits (its semantic vector), not from its creators.
+  let themes = (seedSem ? themesForVector(seedSem.v, 5) : []) as Theme[];
+  if (!themes.length) themes = dominantThemes(item, 5);
   if (!themes.length && o.profile) themes = topThemes(o.profile, 4);
+  const styles = seedSem ? musicStylesForVector(seedSem.v, 4) : [];
+  const subjects = seedSem ? bookSubjectsForVector(seedSem.v, 2) : [];
   const exclude = new Set(o.exclude);
   const lang = item.language?.slice(0, 2);
 
   const [music, movies, series, bookItems] = await Promise.all([
-    item.category === "music" ? [] : musicByThemes(themes, "track", errors),
+    item.category === "music" ? [] : styles.length ? Promise.all(styles.map((g) => safe(() => deezer.tracksForStyle(g, 15), [], errors))).then((x) => x.flat()) : musicByThemes(themes, "track", errors),
     item.category === "movies" ? [] : screenByThemes("movie", themes, {}, errors).then((x) => enrichScreen(x, 6)),
     item.category === "series" ? [] : screenByThemes("tv", themes, {}, errors).then((x) => enrichScreen(x, 6)),
-    item.category === "books" ? [] : booksByThemes(themes, lang === "es" ? "es" : undefined, errors),
+    item.category === "books"
+      ? []
+      : subjects.length
+        ? Promise.all(subjects.map((sub) => safe(() => books.searchBooks(sub, { field: "subject", language: lang === "es" ? "es" : undefined }), emptyPage, errors))).then((x) => x.flatMap((pg, i) => pg.items.map((b) => (b.genres.length ? b : { ...b, genres: [subjects[i]] }))))
+        : booksByThemes(themes, lang === "es" ? "es" : undefined, errors),
   ]);
-  const artists = item.category === "music" ? [] : await musicByThemes(themes, "artist", errors);
+  const artists = item.category === "music" ? [] : styles.length ? (await Promise.all(styles.slice(0, 2).map((g) => safe(() => deezer.artistsForStyle(g, 15), [], errors)))).flat() : await musicByThemes(themes, "artist", errors);
 
-  const r = (c: ContentItem[], limit = 8) => rank(item, c, { profile: o.profile, exclude, limit, serendipity: 0.25 });
-  return {
-    seed: item,
-    themes,
-    music: r(music),
-    artists: r(artists, 6),
-    movies: r(movies),
-    series: r(series),
-    books: r(bookItems),
-    errors,
-  };
+  const r = (c: ContentItem[], limit = 8) => rank(item, c, { profile: o.profile, exclude, limit, serendipity: 0.25, seedSem });
+  const [rm, ra, rmo, rs, rb] = await Promise.all([r(music), r(artists, 6), r(movies), r(series), r(bookItems)]);
+  return { seed: item, themes, music: rm, artists: ra, movies: rmo, series: rs, books: rb, errors };
 }
 
 /** A pseudo-seed that represents a mood, so the engine can explain mood matches. */
@@ -317,7 +383,8 @@ export async function moodFeed(moodId: MoodId, o: RecOptions & { page?: number }
   const seed = moodSeed(moodId);
   const exclude = new Set(o.exclude);
   const r = (items: ContentItem[]) => rank(seed, items, { profile: o.profile, exclude, limit: 12, serendipity: 0 });
-  return { mood: m, movies: r(movies.items), series: r(series.items), music: r(music), books: r(bookItems), errors };
+  const [rm, rs, rmu, rb] = await Promise.all([r(movies.items), r(series.items), r(music), r(bookItems)]);
+  return { mood: m, movies: rm, series: rs, music: rmu, books: rb, errors };
 }
 
 /** Several moods at once (max 3): each feed is fetched, then everything is re-ranked against the blend. */
@@ -338,7 +405,8 @@ export async function moodBlend(ids: MoodId[], o: RecOptions & { page?: number }
     return feeds.flatMap((f) => f[k].map((r) => r.item)).filter((i) => (seen.has(i.ref) ? false : (seen.add(i.ref), true)));
   };
   const r = (k: "movies" | "series" | "music" | "books") => rank(seed, pool(k), { profile: o.profile, exclude, limit: 12, serendipity: 0 });
-  return { mood: MOOD_BY_ID[unique[0]], moods: unique.map((id) => MOOD_BY_ID[id]), movies: r("movies"), series: r("series"), music: r("music"), books: r("books"), errors: [...new Set(feeds.flatMap((f) => f.errors))] };
+  const [rm, rs, rmu, rb] = await Promise.all([r("movies"), r("series"), r("music"), r("books")]);
+  return { mood: MOOD_BY_ID[unique[0]], moods: unique.map((id) => MOOD_BY_ID[id]), movies: rm, series: rs, music: rmu, books: rb, errors: [...new Set(feeds.flatMap((f) => f.errors))] };
 }
 
 /* ------------------------------------------------------------------ */
@@ -371,19 +439,19 @@ export async function surprise(o: RecOptions & { seed?: number; serendipity?: nu
     want("books") ? booksByThemes(themes, undefined, errors) : none,
   ]);
   const seed: ContentItem = { ref: "mood:surprise", provider: "tmdb", kind: "movie", category: "movies", providerId: "surprise", title: serverT()("catalog.seed.taste"), genres: [], keywords: themes, creators: [] };
-  const pick = (items: ContentItem[]) => {
-    const pool = rank(seed, shuffle(items, rnd), { profile: o.profile, exclude, limit: 6, serendipity: Math.max(0.2, (o.serendipity ?? 0.15) * 2) });
+  const pick = async (items: ContentItem[]) => {
+    const pool = await rank(seed, shuffle(items, rnd), { profile: o.profile, exclude, limit: 6, serendipity: Math.max(0.2, (o.serendipity ?? 0.15) * 2) });
     return pool[Math.floor(rnd() * Math.min(pool.length, 3))] ?? null;
   };
   if (o.category) {
     // One category: deal four different cards from it.
     const items = { movies, series, music, books: bookItems }[o.category];
-    const pool = rank(seed, shuffle(items, rnd), { profile: o.profile, exclude, limit: 12, serendipity: Math.max(0.2, (o.serendipity ?? 0.15) * 2) });
+    const pool = await rank(seed, shuffle(items, rnd), { profile: o.profile, exclude, limit: 12, serendipity: Math.max(0.2, (o.serendipity ?? 0.15) * 2) });
     return { themes, picks: shuffle(pool, rnd).slice(0, 4), errors };
   }
   return {
     themes,
-    picks: [pick(movies), pick(series), pick(music), pick(bookItems)].filter(Boolean) as Recommendation[],
+    picks: (await Promise.all([pick(movies), pick(series), pick(music), pick(bookItems)])).filter(Boolean) as Recommendation[],
     errors,
   };
 }
@@ -414,7 +482,9 @@ function shuffle<T>(arr: T[], rnd: () => number) {
 
 export async function forYou(profile: TasteProfile | null, exclude: string[] = [], serendipity = 0.15) {
   const errors: string[] = [];
-  const themes = profile ? topThemes(profile, 3) : [];
+  // Learned semantic taste first (what the saved works transmit), then declared themes.
+  const semThemes = profile?.sem?.signals ? (themesForVector(profile.sem.pos, 3) as Theme[]) : [];
+  const themes = semThemes.length ? semThemes : profile ? topThemes(profile, 3) : [];
   if (!themes.length) {
     const [movies, series] = await Promise.all([
       safe(() => screen.list("movie", "trending"), emptyPage, errors),
@@ -431,7 +501,7 @@ export async function forYou(profile: TasteProfile | null, exclude: string[] = [
   const seed: ContentItem = { ref: "mood:profile", provider: "tmdb", kind: "movie", category: "movies", providerId: "profile", title: serverT()("catalog.seed.favorites"), genres: [], keywords: themes, creators: [] };
   const ex = new Set(exclude);
   const r = (c: ContentItem[]) => rank(seed, c, { profile, exclude: ex, limit: 6, serendipity });
-  const recs = interleave([r(movies), r(series), r(music), r(bookItems)]);
+  const recs = interleave(await Promise.all([r(movies), r(series), r(music), r(bookItems)]));
   return { themes, items: [] as ContentItem[], recommendations: recs, errors };
 }
 
@@ -586,7 +656,47 @@ export async function moodMatch(o: RecOptions & { mood: MoodId; category?: Categ
   return {
     mood: m,
     blendedWith: partner,
-    recommendations: rank(seed, pool, { profile: o.profile, exclude: new Set(o.exclude), limit: 24, serendipity: 0.1 }),
+    recommendations: await rank(seed, pool, { profile: o.profile, exclude: new Set(o.exclude), limit: 24, serendipity: 0.1 }),
     errors: feeds.flatMap((f) => f?.errors ?? []),
   };
+}
+
+/**
+ * DESCUBRIMIENTO: works that keep the core of the user's taste but come from creators they have
+ * never saved or rated, and lean on the SECONDARY dimensions of their profile (facets they like
+ * but have explored less). Controlled diversity: a novelty quota per category and per creator.
+ */
+export async function discovery(profile: TasteProfile | null, exclude: string[] = []) {
+  const errors: string[] = [];
+  const taste = profile?.sem ?? null;
+  if (!taste || taste.signals < 3) {
+    return { ready: false, signals: taste?.signals ?? 0, anchor: [] as string[], explore: [] as string[], recommendations: [] as Recommendation[], errors };
+  }
+  const dims = Object.entries(taste.pos).sort((a, b) => b[1] - a[1]);
+  const anchor = dims.slice(0, 3).map(([d]) => d);
+  const explore = dims.slice(3, 9).map(([d]) => d);
+  // Exploration vector: keep the anchor, lift the secondary facets.
+  const v: Record<string, number> = {};
+  for (const [d, w] of dims) v[d] = Math.min(1, explore.includes(d) ? w * 1.8 : anchor.includes(d) ? w * 0.8 : w);
+  const exploreV = Object.fromEntries(explore.map((d) => [d, taste.pos[d]]));
+  const themes = themesForVector(exploreV, 3) as Theme[];
+  const styles = musicStylesForVector(exploreV, 3);
+  const subjects = bookSubjectsForVector(exploreV, 2);
+
+  const [movies, series, music, bookItems] = await Promise.all([
+    themes.length ? screenByThemes("movie", themes, {}, errors) : Promise.resolve([]),
+    themes.length ? screenByThemes("tv", themes, {}, errors) : Promise.resolve([]),
+    Promise.all(styles.map((g) => safe(() => deezer.tracksForStyle(g, 15), [], errors))).then((x) => x.flat()),
+    Promise.all(subjects.map((sub) => safe(() => books.searchBooks(sub, { field: "subject" }), emptyPage, errors))).then((x) =>
+      x.flatMap((pg, i) => pg.items.map((b) => (b.genres.length ? b : { ...b, genres: [subjects[i]] }))),
+    ),
+  ]);
+  const known = new Set(taste.knownCreators.map((c) => c.toLowerCase()));
+  const fresh = (c: ContentItem[]) => c.filter((i) => !i.creators.some((x) => known.has(x.toLowerCase())));
+  const seed: ContentItem = { ref: "mood:discovery", provider: "tmdb", kind: "movie", category: "movies", providerId: "discovery", title: serverT()("catalog.seed.favorites"), genres: [], keywords: [], creators: [] };
+  const seedSem = virtualSemantics(seed, v);
+  const ex = new Set(exclude);
+  const r = (c: ContentItem[]) => rank(seed, fresh(c), { profile, exclude: ex, limit: 4, serendipity: 0.35, seedSem });
+  const recs = interleave(await Promise.all([r(movies), r(series), r(music), r(bookItems)]));
+  return { ready: true, signals: taste.signals, anchor, explore, recommendations: recs, errors };
 }

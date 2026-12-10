@@ -16,7 +16,7 @@ async function handleGET(req: Request) {
   try {
     const p = schema.parse(params(req));
     const taste = await getTasteContext();
-    return ok(await moodMatch({ ...p, profile: taste.profile, exclude: [...taste.saved, ...taste.disliked] }));
+    return ok(await moodMatch({ ...p, profile: taste.profile, exclude: [...taste.saved, ...taste.disliked, ...taste.dismissed] }));
   } catch (err) {
     return fail(err);
   }

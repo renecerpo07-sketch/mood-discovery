@@ -1,0 +1,1164 @@
+{
+ "capturedAt": "2026-12-10T03:43:08.683Z",
+ "source": "https://mood-discovery.vercel.app",
+ "works": {
+  "lana": {
+   "item": {
+    "ref": "deezer:track:16149853",
+    "provider": "deezer",
+    "kind": "track",
+    "category": "music",
+    "providerId": "16149853",
+    "title": "Video Games",
+    "subtitle": "Lana Del Rey",
+    "year": 2012,
+    "genres": [
+     "Alternativo"
+    ],
+    "keywords": [],
+    "creators": [
+     "Lana Del Rey"
+    ],
+    "description": null,
+    "meta": {
+     "album": "Born To Die",
+     "albumId": "1503218",
+     "artistId": "1424821",
+     "durationMs": 282000,
+     "hasPreview": 1,
+     "bpm": 122.3,
+     "explicit": null
+    }
+   },
+   "tags": [
+    "rock music",
+    "rhythm and blues",
+    "baroque pop",
+    "indie rock",
+    "trip hop",
+    "psychedelic pop",
+    "dream pop",
+    "indie pop",
+    "slowcore",
+    "sadcore"
+   ]
+  },
+  "cocteau": {
+   "item": {
+    "ref": "deezer:track:942505",
+    "provider": "deezer",
+    "kind": "track",
+    "category": "music",
+    "providerId": "942505",
+    "title": "Heaven or Las Vegas",
+    "subtitle": "Cocteau Twins",
+    "year": 1990,
+    "genres": [
+     "Alternativo"
+    ],
+    "keywords": [],
+    "creators": [
+     "Cocteau Twins"
+    ],
+    "description": null,
+    "meta": {
+     "album": "Heaven or Las Vegas",
+     "albumId": "106054",
+     "artistId": "1041",
+     "durationMs": 298000,
+     "hasPreview": 1,
+     "bpm": null,
+     "explicit": null
+    }
+   },
+   "tags": [
+    "shoegaze",
+    "ethereal wave",
+    "gothic rock",
+    "dream pop",
+    "post-punk"
+   ]
+  },
+  "mazzy": {
+   "item": {
+    "ref": "deezer:track:3360821",
+    "provider": "deezer",
+    "kind": "track",
+    "category": "music",
+    "providerId": "3360821",
+    "title": "Fade Into You",
+    "subtitle": "Mazzy Star",
+    "year": 1993,
+    "genres": [
+     "Rock"
+    ],
+    "keywords": [],
+    "creators": [
+     "Mazzy Star"
+    ],
+    "description": null,
+    "meta": {
+     "album": "So Tonight That I Might See",
+     "albumId": "319814",
+     "artistId": "1306",
+     "durationMs": 292000,
+     "hasPreview": 1,
+     "bpm": 157.2,
+     "explicit": null
+    }
+   },
+   "tags": [
+    "dream pop"
+   ]
+  },
+  "portishead": {
+   "item": {
+    "ref": "deezer:track:982678",
+    "provider": "deezer",
+    "kind": "track",
+    "category": "music",
+    "providerId": "982678",
+    "title": "Glory Box",
+    "subtitle": "Portishead",
+    "year": 1994,
+    "genres": [
+     "Rock"
+    ],
+    "keywords": [],
+    "creators": [
+     "Portishead"
+    ],
+    "description": null,
+    "meta": {
+     "album": "Dummy",
+     "albumId": "109301",
+     "artistId": "1069",
+     "durationMs": 308000,
+     "hasPreview": 1,
+     "bpm": 120.19,
+     "explicit": null
+    }
+   },
+   "tags": [
+    "alternative rock",
+    "trip hop",
+    "downtempo",
+    "electronica",
+    "experimental rock"
+   ]
+  },
+  "beachhouse": {
+   "item": {
+    "ref": "deezer:track:1137148802",
+    "provider": "deezer",
+    "kind": "track",
+    "category": "music",
+    "providerId": "1137148802",
+    "title": "Space Song",
+    "subtitle": "Beach House",
+    "year": 2015,
+    "genres": [
+     "Alternativo"
+    ],
+    "keywords": [],
+    "creators": [
+     "Beach House"
+    ],
+    "description": null,
+    "meta": {
+     "album": "Depression Cherry",
+     "albumId": "185280862",
+     "artistId": "75055",
+     "durationMs": 320000,
+     "hasPreview": 1,
+     "bpm": null,
+     "explicit": null
+    }
+   },
+   "tags": [
+    "indie rock",
+    "ambient music",
+    "shoegaze",
+    "dream pop",
+    "neo-psychedelia"
+   ]
+  },
+  "nickdrake": {
+   "item": {
+    "ref": "deezer:track:1379123002",
+    "provider": "deezer",
+    "kind": "track",
+    "category": "music",
+    "providerId": "1379123002",
+    "title": "Pink Moon",
+    "subtitle": "Nick Drake",
+    "year": 2021,
+    "genres": [
+     "Pop"
+    ],
+    "keywords": [],
+    "creators": [
+     "Nick Drake"
+    ],
+    "description": null,
+    "meta": {
+     "album": "Pink Moon",
+     "albumId": "231727202",
+     "artistId": "2062",
+     "durationMs": 124000,
+     "hasPreview": 1,
+     "bpm": null,
+     "explicit": null
+    }
+   },
+   "tags": [
+    "folk music",
+    "baroque pop",
+    "traditional folk music"
+   ]
+  },
+  "daftpunk": {
+   "item": {
+    "ref": "deezer:track:3135553",
+    "provider": "deezer",
+    "kind": "track",
+    "category": "music",
+    "providerId": "3135553",
+    "title": "One More Time",
+    "subtitle": "Daft Punk",
+    "year": 2001,
+    "genres": [
+     "Electro"
+    ],
+    "keywords": [],
+    "creators": [
+     "Daft Punk"
+    ],
+    "description": null,
+    "meta": {
+     "album": "Discovery",
+     "albumId": "302127",
+     "artistId": "27",
+     "durationMs": 320000,
+     "hasPreview": 1,
+     "bpm": null,
+     "explicit": null
+    }
+   },
+   "tags": [
+    "electronic music",
+    "house music",
+    "dance music",
+    "electronic rock",
+    "electronica",
+    "synth-pop",
+    "French house",
+    "nu-disco",
+    "leftfield house"
+   ]
+  },
+  "badbunny": {
+   "item": {
+    "ref": "deezer:track:1741494317",
+    "provider": "deezer",
+    "kind": "track",
+    "category": "music",
+    "providerId": "1741494317",
+    "title": "Tití Me Preguntó",
+    "subtitle": "Bad Bunny",
+    "year": 2022,
+    "genres": [
+     "Latino"
+    ],
+    "keywords": [],
+    "creators": [
+     "Bad Bunny"
+    ],
+    "description": null,
+    "meta": {
+     "album": "Un Verano Sin Ti",
+     "albumId": "316164367",
+     "artistId": "10583405",
+     "durationMs": 243000,
+     "hasPreview": 1,
+     "bpm": null,
+     "explicit": "sí"
+    }
+   },
+   "tags": [
+    "reggaeton",
+    "Latin trap"
+   ]
+  },
+  "mulholland": {
+   "item": {
+    "ref": "wikidata:movie:Q272608",
+    "provider": "wikidata",
+    "kind": "movie",
+    "category": "movies",
+    "providerId": "Q272608",
+    "title": "Mulholland Drive",
+    "subtitle": "David Lynch",
+    "year": 2001,
+    "genres": [
+     "Misterio",
+     "Suspense",
+     "LGBT",
+     "Policíaco de suspenso",
+     "Drama psicológico",
+     "Terror psicológico"
+    ],
+    "keywords": [
+     "sueño y realidad",
+     "autoconcepto",
+     "Agencia",
+     "identidad personal",
+     "libertad",
+     "necesidad",
+     "Los Ángeles",
+     "Mulholland Drive"
+    ],
+    "creators": [
+     "David Lynch"
+    ],
+    "description": "Mulholland Drive (titulada El camino de los sueños en Argentina y Sueños, misterios y secretos en el resto de Hispanoamérica) es una película estadounidense de culto de 2001, perteneciente a los géneros misterio, surrealismo y neo-noir. Fue escrita y dirigida por David Lynch y protagonizada por Naomi Watts, Laura Harring y Justin Theroux. La historia combina varias tramas aparentemente inconexas que, con el tiempo, revelan sus vínculos, incorporando escenas oníricas e imágenes surrealistas características del estilo narrativo críptico de Lynch.\nOriginalmente concebida como un episodio piloto de televisión, una gran parte de la película fue filmada en 1999 con el plan de Lynch de mantener el final abierto para una posible serie. Sin embargo, tras ver la versión de Lynch, los ejecutivos de televisión decidieron rechazarla. Lynch entonces proporcionó un final para el proyecto, convirtiéndolo en un largometraje. El resultado medio-piloto, medio-largometraje, junto con el estilo característico de Lynch, ha dejado el significado general de los acontecimientos de la película abierta a la interpretación. Lynch se ha negado a ofrecer una explicación de sus intenciones para la narración, dejando al público, críticos y miembros del reparto a especular sobre lo que sucede.",
+    "meta": {
+     "runtime": 147,
+     "writers": "David Lynch",
+     "country": "Estados Unidos",
+     "imdb": "tt0166924",
+     "eswiki": "Mulholland Drive (película)",
+     "enwiki": "Mulholland Drive (film)",
+     "localwiki": "Mulholland Drive (película)"
+    }
+   },
+   "tags": [
+    "liberty",
+    "amnesia",
+    "identity",
+    "self-concept",
+    "personal identity",
+    "necessity",
+    "agency",
+    "discontinuity",
+    "oneirism",
+    "dream and reality",
+    "chance",
+    "drama film",
+    "fantasy film",
+    "horror film",
+    "independent film",
+    "experimental film",
+    "crime film",
+    "romance film",
+    "art film",
+    "surrealist film",
+    "mystery film",
+    "neo-noir",
+    "thriller film",
+    "suspense film",
+    "crime thriller film",
+    "LGBTQ-related film",
+    "psychological drama film",
+    "psychological horror film",
+    "psychological thriller film",
+    "crime drama film"
+   ]
+  },
+  "persona": {
+   "item": {
+    "ref": "wikidata:movie:Q695255",
+    "provider": "wikidata",
+    "kind": "movie",
+    "category": "movies",
+    "providerId": "Q695255",
+    "title": "Persona",
+    "subtitle": "Ingmar Bergman",
+    "year": 1966,
+    "genres": [
+     "Arte",
+     "Drama"
+    ],
+    "keywords": [
+     "Suecia"
+    ],
+    "creators": [
+     "Ingmar Bergman"
+    ],
+    "description": "Persona es una película sueca de 1966 escrita, dirigida y producida por Ingmar Bergman, y con actuación principal de Bibi Andersson y Liv Ullmann. La historia gira en torno a una joven enfermera llamada Alma (Andersson) y su paciente, la conocida actriz de teatro Elisabet Vogler (Ullmann), quien, sin motivo aparente, ha dejado de hablar. Ambas se trasladan temporalmente a una cabaña, donde Alma se dedica al cuidado de Elisabet, y comienza a sentirse identificada con su paciente.\nCon elementos de terror psicológico, Persona ha sido objeto de considerables análisis, interpretaciones y debates. La película, que aborda temas como la dualidad, la locura y la identidad personal, ha sido interpretada como una representación de la teoría junguiana de la persona y explora el cine, el lesbianismo, la maternidad, o el aborto, entre otros. El estilo experimental de su prólogo y su narración también han sido objeto de discusión. La enigmática película ha sido llamada el Monte Everest del análisis cinematográfico; según el historiador de Peter Cowie, «Todo lo que uno dice sobre Persona puede ser contradicho; lo contrario también será cierto.»​\nBergman escribió Persona teniendo en mente a Ullmann y Andersson como protagonistas, y la idea de explorar sus identidades, y rodar la película en Estocolmo y Fårö en 1965. Durante la producción, los realizadores experimentaron con efectos, usando humo y un espejo para encuadrar una escena y combinar en un solo plano las caras de los personajes principales en posproducción.",
+    "meta": {
+     "runtime": 84,
+     "writers": "Ingmar Bergman",
+     "country": "Suecia",
+     "imdb": "tt0060827",
+     "eswiki": "Persona (película)",
+     "enwiki": "Persona (1966 film)",
+     "localwiki": "Persona (película)"
+    }
+   },
+   "tags": [
+    "drama film",
+    "art film"
+   ]
+  },
+  "blackswan": {
+   "item": {
+    "ref": "wikidata:movie:Q180214",
+    "provider": "wikidata",
+    "kind": "movie",
+    "category": "movies",
+    "providerId": "Q180214",
+    "title": "Black Swan",
+    "subtitle": "Darren Aronofsky",
+    "year": 2010,
+    "genres": [
+     "Suspenso psicológico",
+     "Suspense",
+     "Terror psicológico",
+     "Drama",
+     "Terror",
+     "LGBT"
+    ],
+    "keywords": [
+     "perfeccionismo",
+     "psicosis",
+     "ballet",
+     "El lago de los cisnes",
+     "Doppelgänger",
+     "alucinación",
+     "Nueva York",
+     "Lincoln Center"
+    ],
+    "creators": [
+     "Darren Aronofsky",
+     "Mark Heyman",
+     "John J. McLaughlin"
+    ],
+    "description": "Black Swan (conocida como El cisne negro en Hispanoamérica y Cisne negro en España) es una película estadounidense de terror psicológico dirigida en 2010 por Darren Aronofsky. Está protagonizada por Natalie Portman, Vincent Cassel, Mila Kunis, Barbara Hershey y Winona Ryder. Portman ganó el Óscar, el Globo de Oro y el Premio de la Asociación de Críticos y Guionistas estadounidenses por su actuación en este filme. Además, el filme obtuvo nominaciones a los BAFTA, a los Globos de Oro y a los Premios Óscar en la categoría de mejor película.\nAronofsky concibió la premisa al conectar su visión de El lago de los cisnes con un guion trunco sobre actores reemplazantes y la noción de ser acechado por un doble. El director también consideró a Black Swan como una pieza compañera a su film anterior El luchador, con ambas cintas envueltas en logradas interpretaciones de los distintos tipos de arte. Portman y él discutieron el proyecto por primera vez en 2000 y luego de un corto compromiso con Universal Pictures, Black Swan fue producida en Nueva York en 2009 bajo Fox Searchlight Pictures. Portman y Kunis tuvieron entrenamiento de ballet durante meses.",
+    "meta": {
+     "runtime": 108,
+     "writers": "Mark Heyman, John J. McLaughlin",
+     "country": "Estados Unidos",
+     "imdb": "tt0947798",
+     "eswiki": "Black Swan",
+     "enwiki": "Black Swan (film)",
+     "localwiki": "Black Swan"
+    }
+   },
+   "tags": [
+    "lesbianism",
+    "ballet",
+    "hallucination",
+    "psychosis",
+    "Swan Lake",
+    "doppelgänger",
+    "perfectionism",
+    "drama film",
+    "horror film",
+    "psychological horror fiction",
+    "thriller film",
+    "LGBTQ-related film",
+    "magic realist film",
+    "psychological thriller film"
+   ]
+  },
+  "eternal": {
+   "item": {
+    "ref": "wikidata:movie:Q208269",
+    "provider": "wikidata",
+    "kind": "movie",
+    "category": "movies",
+    "providerId": "Q208269",
+    "title": "Eternal Sunshine of the Spotless Mind",
+    "subtitle": "Michel Gondry",
+    "year": 2004,
+    "genres": [
+     "Comedia romántica",
+     "Comedia dramática",
+     "Ciencia ficción",
+     "Melodrama",
+     "Fantasía"
+    ],
+    "keywords": [
+     "Borrado de la memoria",
+     "relationship conflict",
+     "alegroa",
+     "pena de amor",
+     "recollection",
+     "estrategia de afrontamiento",
+     "Nueva York"
+    ],
+    "creators": [
+     "Michel Gondry",
+     "Charlie Kaufman",
+     "Pierre Bismuth"
+    ],
+    "description": "Eternal Sunshine of the Spotless Mind (titulada ¡Olvídate de mí! en España y Eterno resplandor de una mente sin recuerdos en Hispanoamérica) es una película estadounidense del año 2004, de los géneros de  drama, romance y ciencia ficción. Está dirigida por Michel Gondry y escrita por Charlie Kaufman. La historia, creada por Pierre Bismuth, Kaufman y Gondry, trata sobre una pareja separada que, mediante un proceso de borrado de memoria, se han borrado uno al otro y luego vuelven a conocerse. El reparto coral incluye a Jim Carrey, Kate Winslet, Kirsten Dunst, Mark Ruffalo, Elijah Wood y Tom Wilkinson. El título del filme proviene de un verso del poema Eloisa to Abelard (1717), de Alexander Pope.\nLa cinta contiene elementos de thriller psicológico, usa una narrativa no lineal para explorar la naturaleza de la memoria y el amor romántico. Fue estrenada en Estados Unidos el 19 de marzo de 2004, recibiendo el aplauso unánime de la crítica y el público, que elogiaron la trama, el guion, la dirección de Gondry, el estilo visual, la edición, la partitura musical, los temas y las actuaciones, concretamente las de Carrey y Winslet.",
+    "meta": {
+     "runtime": 104,
+     "writers": "Charlie Kaufman, Michel Gondry, Pierre Bismuth",
+     "country": "Estados Unidos",
+     "imdb": "tt0338013",
+     "eswiki": "Eternal Sunshine of the Spotless Mind",
+     "enwiki": "Eternal Sunshine of the Spotless Mind",
+     "localwiki": "Eternal Sunshine of the Spotless Mind"
+    }
+   },
+   "tags": [
+    "fantasy film",
+    "science fiction film",
+    "comedy drama",
+    "melodrama",
+    "romantic comedy film",
+    "amnesia",
+    "romantic love",
+    "alegria",
+    "coping",
+    "recollection",
+    "memory erasure",
+    "lovesickness",
+    "relationship conflict"
+   ]
+  },
+  "lostintranslation": {
+   "item": {
+    "ref": "wikidata:movie:Q107270",
+    "provider": "wikidata",
+    "kind": "movie",
+    "category": "movies",
+    "providerId": "Q107270",
+    "title": "Lost in Translation",
+    "subtitle": "Sofia Coppola",
+    "year": 2003,
+    "genres": [
+     "Comedia romántica",
+     "Independiente",
+     "Drama"
+    ],
+    "keywords": [
+     "fleeting relationship",
+     "amistad",
+     "crisis de la mediana edad",
+     "existencialismo",
+     "simpatía",
+     "Tokio",
+     "Japón",
+     "Kioto"
+    ],
+    "creators": [
+     "Sofia Coppola"
+    ],
+    "description": "Lost in Translation (en Hispanoamérica, Perdidos en Tokio) es la segunda película escrita y dirigida por Sofia Coppola. Es una coproducción de Japón y Estados Unidos, ambientada en Tokio y estrenada en el 2003. La cinta fue nominada a cuatro premios Óscar (mejor película y Bill Murray como mejor actor), la directora ganó el premio al mejor guion original, y también fue nominada en la categoría de mejor director.",
+    "meta": {
+     "runtime": 97,
+     "writers": "Sofia Coppola",
+     "country": "Estados Unidos, Japón",
+     "imdb": "tt0335266",
+     "eswiki": "Lost in Translation",
+     "enwiki": "Lost in Translation",
+     "localwiki": "Lost in Translation"
+    }
+   },
+   "tags": [
+    "drama film",
+    "independent film",
+    "romantic comedy film",
+    "friendship",
+    "existentialism",
+    "sympathy",
+    "midlife crisis",
+    "fleeting relationship"
+   ]
+  },
+  "hangover": {
+   "item": {
+    "ref": "wikidata:movie:Q219315",
+    "provider": "wikidata",
+    "kind": "movie",
+    "category": "movies",
+    "providerId": "Q219315",
+    "title": "The Hangover",
+    "subtitle": "Todd Phillips",
+    "year": 2009,
+    "genres": [
+     "Comedia"
+    ],
+    "keywords": [
+     "Los Ángeles"
+    ],
+    "creators": [
+     "Todd Phillips",
+     "Jon Lucas",
+     "Scott Moore"
+    ],
+    "description": "The Hangover (Resacón en Las Vegas en España y ¿Qué pasó ayer? en Hispanoamérica) es una película dirigida por Todd Phillips y protagonizada por Bradley Cooper, Ed Helms, Zach Galifianakis y Justin Bartha. Se estrenó el 5 de junio de 2009 en Estados Unidos y sus secuelas son The Hangover Part II (2011) y The Hangover Part III (2013). Ganó un premio Globo de Oro en la categoría de mejor película de comedia o musical y su guion estuvo nominado a un Bafta.",
+    "meta": {
+     "runtime": 100,
+     "writers": "Jon Lucas, Scott Moore",
+     "country": "Estados Unidos",
+     "imdb": "tt1119646",
+     "eswiki": "The Hangover",
+     "enwiki": "The Hangover",
+     "localwiki": "The Hangover"
+    }
+   },
+   "tags": [
+    "comedy film"
+   ]
+  },
+  "lostHighway": {
+   "item": {
+    "ref": "wikidata:movie:Q289204",
+    "provider": "wikidata",
+    "kind": "movie",
+    "category": "movies",
+    "providerId": "Q289204",
+    "title": "Lost Highway",
+    "subtitle": "David Lynch",
+    "year": 1997,
+    "genres": [
+     "Neo-noir",
+     "Misterio",
+     "Suspense",
+     "Negro",
+     "Drama",
+     "Suspenso psicológico"
+    ],
+    "keywords": [
+     "Los Ángeles"
+    ],
+    "creators": [
+     "David Lynch",
+     "Barry Gifford"
+    ],
+    "description": "Lost Highway (en Argentina, España, Panamá y Uruguay Carretera perdida; en México, Por el lado oscuro del camino)​ es una película estadounidense de 1997 ​ dirigida por David Lynch. Está protagonizada por Bill Pullman, Patricia Arquette, Balthazar Getty y Robert Blake.​ Se trata de un thriller psicológico con elementos de cine negro, cine policíaco y surrealismo​ cuya trama se centra en un músico que comienza a recibir misteriosas cintas VHS con grabaciones de él y su esposa en su casa.",
+    "meta": {
+     "runtime": 135,
+     "writers": "David Lynch, Barry Gifford",
+     "country": "Estados Unidos, Francia",
+     "imdb": "tt0116922",
+     "eswiki": "Lost Highway (película)",
+     "enwiki": "Lost Highway (film)",
+     "localwiki": "Lost Highway (película)"
+    }
+   },
+   "tags": [
+    "drama film",
+    "fantasy film",
+    "film noir",
+    "horror film",
+    "crime film",
+    "surrealist film",
+    "mystery film",
+    "neo-noir",
+    "thriller film",
+    "suspense film",
+    "crime thriller film",
+    "psychological drama film",
+    "psychological horror film",
+    "psychological thriller film",
+    "crime drama film"
+   ]
+  },
+  "twinpeaks": {
+   "item": {
+    "ref": "tvmaze:tv:156",
+    "provider": "tvmaze",
+    "kind": "tv",
+    "category": "series",
+    "providerId": "156",
+    "title": "Twin Peaks",
+    "subtitle": "David Lynch, Mark Frost",
+    "year": 1990,
+    "genres": [
+     "Crimen",
+     "Misterio",
+     "Sobrenatural"
+    ],
+    "keywords": [
+     "Crime",
+     "Mystery",
+     "Supernatural"
+    ],
+    "creators": [
+     "David Lynch",
+     "Mark Frost"
+    ],
+    "description": "Set in the fictional town of Twin Peaks in northeast Washington state, this is the story of FBI Special Agent Dale Cooper and his investigation of the murder of a popular local teenage schoolgirl, Laura Palmer.",
+    "meta": {
+     "runtime": 62,
+     "seasons": 3,
+     "episodes": 48,
+     "status": "Ended",
+     "network": "Paramount+ with Showtime",
+     "weight": 99
+    }
+   },
+   "tags": []
+  },
+  "dark": {
+   "item": {
+    "ref": "tvmaze:tv:17861",
+    "provider": "tvmaze",
+    "kind": "tv",
+    "category": "series",
+    "providerId": "17861",
+    "title": "Dark",
+    "subtitle": "Jantje Friese, Baran bo Odar",
+    "year": 2017,
+    "genres": [
+     "Drama",
+     "Ciencia ficción",
+     "Sobrenatural"
+    ],
+    "keywords": [
+     "Drama",
+     "Science-Fiction",
+     "Supernatural"
+    ],
+    "creators": [
+     "Jantje Friese",
+     "Baran bo Odar"
+    ],
+    "description": "A family saga with a supernatural twist, Dark is set in a German town in present day where the disappearance of two young children exposes the double lives and fractured relationships among four families.",
+    "meta": {
+     "runtime": 56,
+     "seasons": 3,
+     "episodes": 26,
+     "status": "Ended",
+     "network": "Netflix",
+     "weight": 100
+    }
+   },
+   "tags": []
+  },
+  "truedetective": {
+   "item": {
+    "ref": "tvmaze:tv:5",
+    "provider": "tvmaze",
+    "kind": "tv",
+    "category": "series",
+    "providerId": "5",
+    "title": "True Detective",
+    "subtitle": "Nic Pizzolatto",
+    "year": 2014,
+    "genres": [
+     "Drama",
+     "Crimen",
+     "Suspense"
+    ],
+    "keywords": [
+     "Drama",
+     "Crime",
+     "Thriller"
+    ],
+    "creators": [
+     "Nic Pizzolatto"
+    ],
+    "description": "Touch darkness and darkness touches you back. True Detective centers on troubled cops and the investigations that drive them to the edge. Each season features a new cast and a new case.True Detective is an American anthology crime drama television series created and written by Nic Pizzolatto.",
+    "meta": {
+     "runtime": 63,
+     "seasons": 5,
+     "episodes": 30,
+     "status": "Running",
+     "network": "HBO",
+     "weight": 100
+    }
+   },
+   "tags": []
+  },
+  "severance": {
+   "item": {
+    "ref": "tvmaze:tv:44933",
+    "provider": "tvmaze",
+    "kind": "tv",
+    "category": "series",
+    "providerId": "44933",
+    "title": "Severance",
+    "subtitle": "Dan Erickson",
+    "year": 2022,
+    "genres": [
+     "Drama",
+     "Ciencia ficción",
+     "Misterio"
+    ],
+    "keywords": [
+     "Drama",
+     "Science-Fiction",
+     "Mystery"
+    ],
+    "creators": [
+     "Dan Erickson"
+    ],
+    "description": "Mark Scout leads a team at Lumon Industries, whose employees have undergone a severance procedure, which surgically divides their memories between their work and personal lives. This daring experiment in \"work-life balance\" is called into question as Mark finds himself at the center of an unraveling mystery that will force him to confront the true nature of his work… and of himself.",
+    "meta": {
+     "runtime": 49,
+     "seasons": 3,
+     "episodes": 19,
+     "status": "Running",
+     "network": "Apple TV",
+     "weight": 100
+    }
+   },
+   "tags": []
+  },
+  "friends": {
+   "item": {
+    "ref": "tvmaze:tv:431",
+    "provider": "tvmaze",
+    "kind": "tv",
+    "category": "series",
+    "providerId": "431",
+    "title": "Friends",
+    "subtitle": "David Crane, Marta Kauffman",
+    "year": 1994,
+    "genres": [
+     "Comedia",
+     "Romance"
+    ],
+    "keywords": [
+     "Comedy",
+     "Romance"
+    ],
+    "creators": [
+     "David Crane",
+     "Marta Kauffman"
+    ],
+    "description": "Six young (20-something) people from New York City (Manhattan), on their own and struggling to survive in the real world, find the companionship, comfort and support they get from each other to be the perfect antidote to the pressures of life.This average group of buddies goes through massive mayhem, family trouble, past and future romances, fights, laughs, tears and surprises as they learn what it really means to be a friend.",
+    "meta": {
+     "runtime": 30,
+     "seasons": 10,
+     "episodes": 236,
+     "status": "Ended",
+     "network": "NBC",
+     "weight": 100
+    }
+   },
+   "tags": []
+  },
+  "brooklyn": {
+   "item": {
+    "ref": "tvmaze:tv:49",
+    "provider": "tvmaze",
+    "kind": "tv",
+    "category": "series",
+    "providerId": "49",
+    "title": "Brooklyn Nine-Nine",
+    "subtitle": "Dan Goor, Mike Schur",
+    "year": 2013,
+    "genres": [
+     "Comedia",
+     "Acción",
+     "Crimen"
+    ],
+    "keywords": [
+     "Comedy",
+     "Action",
+     "Crime"
+    ],
+    "creators": [
+     "Dan Goor",
+     "Mike Schur"
+    ],
+    "description": "Brooklyn Nine-Nine is an ensemble comedy about a talented-but-carefree detective, a by-the-book police captain and their precinct colleagues. While based in the workplace, Brooklyn Nine-Nine is not really about the job – it's about the men and women behind the badge.",
+    "meta": {
+     "runtime": 30,
+     "seasons": 8,
+     "episodes": 153,
+     "status": "Ended",
+     "network": "NBC",
+     "weight": 99
+    }
+   },
+   "tags": []
+  },
+  "norwegianwood": {
+   "item": {
+    "ref": "openlibrary:book:OL2625457W",
+    "provider": "openlibrary",
+    "kind": "book",
+    "category": "books",
+    "providerId": "OL2625457W",
+    "title": "Norwegian Wood",
+    "subtitle": "村上春樹",
+    "year": 1987,
+    "genres": [
+     "Student",
+     "Theaterwissenschaft",
+     "Liebesbeziehung",
+     "Belletristische Darstellung",
+     "Fiction, romance, general",
+     "College students"
+    ],
+    "keywords": [
+     "Student",
+     "Theaterwissenschaft",
+     "Liebesbeziehung",
+     "Belletristische Darstellung",
+     "Fiction, romance, general",
+     "College students",
+     "Fiction",
+     "Man-woman relationships",
+     "Young men",
+     "Fiction, romance, contemporary",
+     "Japan, fiction",
+     "Near and far eastern fiction (fictional works by one author)",
+     "Chinese fiction",
+     "Chang pian xiao shuo",
+     "Japanese fiction",
+     "Translations into Chinese",
+     "Translations into Russian",
+     "College students in fiction",
+     "Nineteen sixties",
+     "Xiao shuo"
+    ],
+    "creators": [
+     "村上春樹"
+    ],
+    "description": "As his plane lands at a European airport, thirty-seven-year-old Toru Watanabe casually hears an old Beatles song. Suddenly, the music transports him back to his youth, to the turbulent Tokyo of the late sixties. He then remembers, with melancholy and unease, the unstable and mysterious Naoko, the girlfriend of his best—and only—friend from adolescence, Kizuki, and how Kizuki's suicide distanced them for a year until they reunited at university. There, they began an intimate relationship, which was soon cut short by Naoko’s fragile mental health, leading to her admission to a rest center. Shortly afterward, Watanabe fell in love with Midori, a lively and determined young woman. Indecisive and plagued by fears, Watanabe experienced only bewilderment and disillusionment in the very areas where everything was supposed to make sense: sex, love, and death. The unbearable situation led him to seek a delicate balance between his hopes and the need to find his place in the world.\r\n\r\nMientras su avión aterriza en un aeropuerto europeo, Toru Watanabe, de treinta y siete años, escucha casualmente una vieja canción de los Beatles: de pronto, la música le hace retroceder a su juventud, al turbulento Tokio de finales de los sesenta. Recuerda entonces, con melancolía y desasosiego, a la inestable y misteriosa Naoko, la novia de su mejor -y único- amigo de la adolescencia, Kizuki, y cómo el suicidio de éste les distanció durante un año, hasta que se reencontraron en la universidad. Iniciaron allí una relación íntima, truncada, sin embargo, por la frágil salud mental de Naoko, a quien hubo que internar en un centro de reposo. Al poco, Watanabe se enamoró de Midori, una joven activa y resuelta. Indeciso, acosado por los temores, Watanabe sólo experimentaba el deslumbramiento y el desengaño allá donde todo debía cobrar sentido: el sexo, el amor y la muerte. La insostenible situación le llevó entonces a intentar alcanzar el delicado equilibrio entre sus esperanzas y la necesidad de encontrar su lugar en el mundo.",
+    "meta": {}
+   },
+   "tags": []
+  },
+  "belljar": {
+   "item": {
+    "ref": "openlibrary:book:OL1865528W",
+    "provider": "openlibrary",
+    "kind": "book",
+    "category": "books",
+    "providerId": "OL1865528W",
+    "title": "The Bell Jar",
+    "subtitle": "Sylvia Plath",
+    "year": 2006,
+    "genres": [
+     "women college students",
+     "summer",
+     "Classics",
+     "Literature",
+     "Psychology",
+     "Feminism"
+    ],
+    "keywords": [
+     "women college students",
+     "summer",
+     "Classics",
+     "Literature",
+     "Psychology",
+     "Feminism",
+     "Novel",
+     "Poetry",
+     "Mental Health",
+     "American",
+     "Adult",
+     "Fiction",
+     "Mental Depression",
+     "Suicidal behavior",
+     "Mentally ill",
+     "Psychiatric hospital patients",
+     "Mental illness",
+     "Women authors",
+     "Treatment",
+     "Women periodical editors"
+    ],
+    "creators": [
+     "Sylvia Plath"
+    ],
+    "description": "The Bell Jar is the only novel written by American poet Sylvia Plath. It is an intensely realistic and emotional record of a successful and talented young woman's descent into madness.",
+    "meta": {}
+   },
+   "tags": []
+  },
+  "catcher": {
+   "item": {
+    "ref": "openlibrary:book:OL3335245W",
+    "provider": "openlibrary",
+    "kind": "book",
+    "category": "books",
+    "providerId": "OL3335245W",
+    "title": "The Catcher in the Rye",
+    "subtitle": "J. D. Salinger",
+    "year": 1945,
+    "genres": [
+     "fictional works",
+     "Runaway teenagers",
+     "Fiction",
+     "Adolescence",
+     "teenage boys",
+     "Runaway teenagers in literature"
+    ],
+    "keywords": [
+     "fictional works",
+     "Runaway teenagers",
+     "Fiction",
+     "Adolescence",
+     "teenage boys",
+     "Runaway teenagers in literature",
+     "Brothers and sisters",
+     "Emotionally disturbed teenage boys",
+     "Preparatory schools",
+     "Open Library Staff Picks",
+     "Bildungsromans",
+     "Alienation in teenagers",
+     "Interpersonal relations",
+     "juvenile fiction",
+     "Fictional Works Publication Type",
+     "Classics",
+     "Caulfield, holden (fictitious character), fiction",
+     "New york (n.y.), fiction",
+     "American fiction (fictional works by one author)",
+     "Fiction, coming of age"
+    ],
+    "creators": [
+     "J. D. Salinger"
+    ],
+    "description": "Story of Holden Caufield with his idiosyncrasies, penetrating insight, confusion, sensitivity and negativism. Holden, knowing he is to be expelled from school, decides to leave early. He spends three days in New York City and tells the story of what he did and suffered there.",
+    "meta": {}
+   },
+   "tags": []
+  },
+  "stranger": {
+   "item": {
+    "ref": "openlibrary:book:OL1230613W",
+    "provider": "openlibrary",
+    "kind": "book",
+    "category": "books",
+    "providerId": "OL1230613W",
+    "title": "L’étranger",
+    "subtitle": "Albert Camus",
+    "year": 1998,
+    "genres": [
+     "Philosophical Novels",
+     "Murder",
+     "Fiction",
+     "Medicine in Literature",
+     "French",
+     "Novelas francesas"
+    ],
+    "keywords": [
+     "Philosophical Novels",
+     "Murder",
+     "Fiction",
+     "Medicine in Literature",
+     "French",
+     "Novelas francesas",
+     "Asesinato",
+     "Ficción",
+     "Relatos de aventuras",
+     "Critique et interprétation",
+     "Social conditions",
+     "Camus, Albert, 1913-1960. L'étranger",
+     "Criticism and interpretation",
+     "French language materials",
+     "Algeria, fiction",
+     "Fiction, general",
+     "Homicide",
+     "Adventure stories",
+     "Action and adventure fiction",
+     "Continental european fiction (fictional works by one author)"
+    ],
+    "creators": [
+     "Albert Camus"
+    ],
+    "description": "*L'Étranger* est le premier roman publié d’Albert Camus, paru en 1942. Il prend place dans la tétralogie que Camus nommera « cycle de l’absurde » qui décrit les fondements de la philosophie camusienne : l’absurde. Le roman a été traduit en soixante-huit langues.",
+    "meta": {}
+   },
+   "tags": []
+  },
+  "bridget": {
+   "item": {
+    "ref": "openlibrary:book:OL547745W",
+    "provider": "openlibrary",
+    "kind": "book",
+    "category": "books",
+    "providerId": "OL547745W",
+    "title": "Bridget Jones's Diary",
+    "subtitle": "Helen Fielding",
+    "year": null,
+    "genres": [
+     "single women",
+     "Diary fiction",
+     "Humorous fiction",
+     "Fiction",
+     "Humorous stories",
+     "human relationships"
+    ],
+    "keywords": [
+     "single women",
+     "Diary fiction",
+     "Humorous fiction",
+     "Fiction",
+     "Humorous stories",
+     "human relationships",
+     "Humour",
+     "Dieting for women",
+     "Publishing",
+     "English Humous fiction",
+     "Women",
+     "English Diary novels",
+     "Open Library Staff Picks",
+     "Triangles (Interpersonal relations)",
+     "Office romance",
+     "Friendship",
+     "Single people",
+     "Dating (Social customs)",
+     "Ficción",
+     "Solteras"
+    ],
+    "creators": [
+     "Helen Fielding"
+    ],
+    "description": "Bridget Jones's Diary is a 1996 novel by Helen Fielding. Written in the form of a personal diary, the novel chronicles a year in the life of Bridget Jones, a thirty-something single working woman living in London. She writes about her career, self-image, vices, family, friends, and romantic relationships.\r\n\r\n\r\n----------\r\nAlso contained in:\r\n[Novels (Bridget Jones's Diary / Bridget Jones - The Edge of Reason)](https://openlibrary.org/works/OL17546573W)",
+    "meta": {}
+   },
+   "tags": []
+  },
+  "hobbit": {
+   "item": {
+    "ref": "openlibrary:book:OL27482W",
+    "provider": "openlibrary",
+    "kind": "book",
+    "category": "books",
+    "providerId": "OL27482W",
+    "title": "The Hobbit",
+    "subtitle": "J.R.R. Tolkien",
+    "year": 1938,
+    "genres": [
+     "Fantasy",
+     "Arkenstone",
+     "Battle of Five Armies",
+     "invisibility",
+     "thrushes",
+     "hobbits"
+    ],
+    "keywords": [
+     "Fantasy",
+     "Arkenstone",
+     "Battle of Five Armies",
+     "invisibility",
+     "thrushes",
+     "hobbits",
+     "wizards",
+     "dwarves",
+     "elves",
+     "trolls",
+     "giant spiders",
+     "the one ring",
+     "juvenile fantasy",
+     "Fantasy fiction",
+     "Juvenile fiction",
+     "Fiction",
+     "Classics",
+     "General",
+     "Media Tie-In",
+     "Teen & Young Adult literature"
+    ],
+    "creators": [
+     "J.R.R. Tolkien"
+    ],
+    "description": "The Hobbit is a tale of high adventure, undertaken by a company of dwarves in search of dragon-guarded gold. A reluctant partner in this perilous quest is Bilbo Baggins, a comfort-loving unambitious hobbit, who surprises even himself by his resourcefulness and skill as a burglar.\r\n\r\nEncounters with trolls, goblins, dwarves, elves, and giant spiders, conversations with the dragon, Smaug, and a rather unwilling presence at the Battle of Five Armies are just some of the adventures that befall Bilbo.\r\n\r\nBilbo Baggins has taken his place among the ranks of the immortals of children’s fiction. Written by Professor Tolkien for his children, The Hobbit met with instant critical acclaim when published.",
+    "meta": {}
+   },
+   "tags": []
+  }
+ }
+}

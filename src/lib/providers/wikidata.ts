@@ -325,3 +325,131 @@ export async function details(id: string) {
     return { item: { ...item, description: text ?? item.description }, related };
   });
 }
+
+/* ------------------------------------------------------------------ */
+/* Semantic enrichment (verified labels in English for MOOD's analyzer) */
+/* ------------------------------------------------------------------ */
+
+const qOf = (uri: string) => uri.split("/").pop()!;
+const safeIds = (ids: string[], re: RegExp) => [...new Set(ids.filter((x) => re.test(x)))].sort();
+/** Very broad genres: shared by thousands of artists, so they say little about two specific artists. */
+export const GENERIC_MUSIC_GENRES = new Set([
+  "Q11399", "Q37073", "Q45981", "Q183504", "Q842324", "Q11401", "Q9778", "Q11366", "Q211756", "Q188450", "Q6010", "Q484641", "Q1640319",
+  "Q58339", "Q850412", "Q164444", "Q83440", "Q8341", "Q131272",
+]);
+
+export interface ArtistTags { qid: string; genres: { q: string; label: string }[] }
+
+/** Wikidata genres of Deezer artists (P2722 = Deezer artist ID), in one SPARQL call per 60 ids. */
+export async function artistGenresByDeezerIds(ids: string[]): Promise<Map<string, ArtistTags>> {
+  const list = safeIds(ids, /^\d{1,12}$/);
+  const out = new Map<string, ArtistTags>();
+  for (let i = 0; i < list.length; i += 60) {
+    const chunk = list.slice(i, i + 60);
+    const rows = await memo(`wd:artistgenres:${chunk.join(",")}`, 86400, () =>
+      sparql(`SELECT ?dz ?a ?g ?gLabel WHERE { VALUES ?dz { ${chunk.map((d) => `"${d}"`).join(" ")} } ?a wdt:P2722 ?dz . OPTIONAL { ?a wdt:P136 ?g } SERVICE wikibase:label { bd:serviceParam wikibase:language "en,mul". } }`, 86400),
+    );
+    for (const r of rows) {
+      const dz = r.dz.value;
+      const cur = out.get(dz) ?? { qid: qOf(r.a.value), genres: [] };
+      if (r.g && r.gLabel && !cur.genres.some((g) => g.q === qOf(r.g.value))) cur.genres.push({ q: qOf(r.g.value), label: r.gLabel.value });
+      out.set(dz, cur);
+    }
+  }
+  return out;
+}
+
+/** Deezer artists who share the given (specific) Wikidata genres, scored by how many they share. */
+export async function artistsSharingGenres(genres: { q: string }[], excludeDeezer: string[] = [], perGenre = 14): Promise<{ deezerId: string; name: string; shared: number }[]> {
+  const specific = genres.filter((g) => !GENERIC_MUSIC_GENRES.has(g.q));
+  const pick = (specific.length >= 2 ? specific : genres).slice(0, 6);
+  const lists = await Promise.all(
+    pick.map((g) =>
+      memo(`wd:genreartists:${g.q}:${perGenre}`, 86400, () =>
+        sparql(`SELECT ?dz ?aLabel ?sl WHERE { ?a wdt:P136 wd:${g.q}; wdt:P2722 ?dz; wikibase:sitelinks ?sl . SERVICE wikibase:label { bd:serviceParam wikibase:language "en,mul". } } ORDER BY DESC(?sl) LIMIT ${perGenre}`, 86400),
+      ).catch(() => [] as Record<string, { value: string }>[]),
+    ),
+  );
+  const score = new Map<string, { deezerId: string; name: string; shared: number }>();
+  lists.forEach((rows, i) => {
+    const w = GENERIC_MUSIC_GENRES.has(pick[i].q) ? 0.3 : 1;
+    for (const r of rows) {
+      const id = r.dz.value;
+      if (excludeDeezer.includes(id) || !/^\d+$/.test(id)) continue;
+      const cur = score.get(id) ?? { deezerId: id, name: r.aLabel?.value ?? id, shared: 0 };
+      cur.shared += w;
+      score.set(id, cur);
+    }
+  });
+  return [...score.values()].sort((a, b) => b.shared - a.shared);
+}
+
+/** English labels of a film's genres (P136), main subjects (P921) and movements (P135). */
+export async function filmTags(ids: string[]): Promise<Map<string, string[]>> {
+  const list = safeIds(ids, /^Q\d+$/);
+  const out = new Map<string, string[]>();
+  for (let i = 0; i < list.length; i += 50) {
+    const chunk = list.slice(i, i + 50);
+    const rows = await memo(`wd:filmtags:${chunk.join(",")}`, 86400, () =>
+      sparql(`SELECT ?f ?xLabel WHERE { VALUES ?f { ${chunk.map((q) => `wd:${q}`).join(" ")} } ?f wdt:P136|wdt:P921|wdt:P135 ?x . SERVICE wikibase:label { bd:serviceParam wikibase:language "en,mul". } }`, 86400),
+    );
+    for (const r of rows) {
+      const q = qOf(r.f.value);
+      if (!r.xLabel?.value || /^Q\d+$/.test(r.xLabel.value)) continue;
+      out.set(q, [...(out.get(q) ?? []), r.xLabel.value]);
+    }
+  }
+  return out;
+}
+
+/** Broad film genres excluded when looking for films that share specific traits. */
+const GENERIC_FILM = ["Q130232", "Q157443", "Q188473", "Q959790", "Q2484376", "Q1054574", "Q319221", "Q1200678", "Q200092", "Q471839", "Q157394", "Q202866", "Q93204", "Q1361932", "Q842256", "Q172980", "Q369747", "Q17013749", "Q645928", "Q24925", "Q1033891"];
+
+/** Films by OTHER directors that share specific genres, main subjects or movements with a film. */
+export async function filmsSharingTraits(id: string, limit = 30): Promise<ContentItem[]> {
+  if (!/^Q\d+$/.test(id)) return [];
+  const rows = await memo(`wd:filmtraits:${id}:${limit}`, 86400, () =>
+    sparql(
+      `SELECT ?f (COUNT(DISTINCT ?x) AS ?n) (MAX(?sl) AS ?s) WHERE { wd:${id} wdt:P136|wdt:P921|wdt:P135 ?x . FILTER(?x NOT IN (${GENERIC_FILM.map((q) => `wd:${q}`).join(", ")})) ?f wdt:P136|wdt:P921|wdt:P135 ?x . ?f wdt:P31 wd:Q11424; wikibase:sitelinks ?sl . FILTER(?f != wd:${id}) FILTER(?sl >= 10) FILTER NOT EXISTS { wd:${id} wdt:P57 ?d . ?f wdt:P57 ?d } } GROUP BY ?f ORDER BY DESC(?n) DESC(?s) LIMIT ${limit}`,
+      86400,
+    ),
+  );
+  return hydrate(rows.map((r) => qOf(r.f.value)));
+}
+
+/** Very broad TV genres (hundreds to thousands of series each). */
+const GENERIC_TV = new Set(["Q1366112", "Q9335577", "Q67175872", "Q140472311", "Q98526245", "Q343782", "Q56064758"]);
+
+/** English genre / main subject / movement labels of TV series, keyed by TVmaze id (P8600). */
+export async function seriesTagsByTvmazeIds(ids: string[]): Promise<Map<string, { q: string; label: string }[]>> {
+  const list = safeIds(ids, /^\d{1,9}$/);
+  const out = new Map<string, { q: string; label: string }[]>();
+  for (let i = 0; i < list.length; i += 60) {
+    const chunk = list.slice(i, i + 60);
+    const rows = await memo(`wd:seriestags:${chunk.join(",")}`, 86400, () =>
+      sparql(`SELECT ?tv ?x ?xLabel WHERE { VALUES ?tv { ${chunk.map((d) => `"${d}"`).join(" ")} } ?s wdt:P8600 ?tv . ?s wdt:P136|wdt:P921|wdt:P135 ?x . SERVICE wikibase:label { bd:serviceParam wikibase:language "en,mul". } }`, 86400),
+    );
+    for (const r of rows) {
+      if (!r.xLabel?.value || /^Q\d+$/.test(r.xLabel.value)) continue;
+      const cur = out.get(r.tv.value) ?? [];
+      if (!cur.some((x) => x.q === qOf(r.x.value))) cur.push({ q: qOf(r.x.value), label: r.xLabel.value });
+      out.set(r.tv.value, cur);
+    }
+  }
+  return out;
+}
+
+/** TVmaze ids of OTHER series sharing specific genres / subjects / movements, best first. */
+export async function seriesSharingTraits(traits: { q: string }[], excludeTvmaze: string[] = [], perTrait = 15) {
+  const specific = traits.filter((t) => !GENERIC_TV.has(t.q)).slice(0, 6);
+  const lists = await Promise.all(
+    specific.map((t) =>
+      memo(`wd:traitseries:${t.q}:${perTrait}`, 86400, () =>
+        sparql(`SELECT ?tv ?sl WHERE { ?s wdt:P136|wdt:P921|wdt:P135 wd:${t.q}; wdt:P8600 ?tv; wikibase:sitelinks ?sl . } ORDER BY DESC(?sl) LIMIT ${perTrait}`, 86400),
+      ).catch(() => [] as Record<string, { value: string }>[]),
+    ),
+  );
+  const score = new Map<string, number>();
+  for (const rows of lists) for (const r of rows) if (!excludeTvmaze.includes(r.tv.value)) score.set(r.tv.value, (score.get(r.tv.value) ?? 0) + 1);
+  return [...score.entries()].sort((a, b) => b[1] - a[1]).map(([id]) => id);
+}

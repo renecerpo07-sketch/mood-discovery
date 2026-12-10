@@ -9,7 +9,7 @@ async function handleGET(req: Request) {
   try {
     const { ref } = z.object({ ref: refSchema }).parse(params(req));
     const taste = await getTasteContext();
-    return ok(await crossDiscovery(ref, { profile: taste.profile, exclude: taste.disliked }));
+    return ok(await crossDiscovery(ref, { profile: taste.profile, exclude: [...taste.disliked, ...taste.dismissed] }));
   } catch (err) {
     return fail(err);
   }

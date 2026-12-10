@@ -11,7 +11,7 @@ async function handleGET(req: Request) {
   try {
     const { section } = schema.parse(params(req));
     const taste = await getTasteContext();
-    return ok(await radar(section, { profile: taste.profile, exclude: taste.disliked }), taste.signedIn ? 0 : 1800);
+    return ok(await radar(section, { profile: taste.profile, exclude: [...taste.disliked, ...taste.dismissed] }), taste.signedIn ? 0 : 1800);
   } catch (err) {
     return fail(err);
   }

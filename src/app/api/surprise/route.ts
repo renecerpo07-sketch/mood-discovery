@@ -9,7 +9,7 @@ async function handleGET(req: Request) {
   try {
     const { category } = z.object({ category: z.enum(["music", "movies", "series", "books"]).optional() }).parse(params(req));
     const taste = await getTasteContext();
-    return ok(await surprise({ profile: taste.profile, exclude: [...taste.saved, ...taste.disliked], serendipity: taste.serendipity, category }));
+    return ok(await surprise({ profile: taste.profile, exclude: [...taste.saved, ...taste.disliked, ...taste.dismissed], serendipity: taste.serendipity, category }));
   } catch (err) {
     return fail(err);
   }

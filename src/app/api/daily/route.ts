@@ -16,7 +16,7 @@ async function handleGET(req: Request) {
     const p = schema.parse(params(req));
     const date = p.date ?? new Date().toISOString().slice(0, 10);
     const taste = await getTasteContext();
-    return ok(await daily(date, { mood: p.mood, profile: taste.profile, exclude: [...taste.saved, ...taste.disliked] }), taste.signedIn ? 0 : 3600);
+    return ok(await daily(date, { mood: p.mood, profile: taste.profile, exclude: [...taste.saved, ...taste.disliked, ...taste.dismissed] }), taste.signedIn ? 0 : 3600);
   } catch (err) {
     return fail(err);
   }

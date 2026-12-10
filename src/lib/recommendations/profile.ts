@@ -3,6 +3,7 @@
  * favorites, ratings, onboarding answers and mood choices.
  */
 import type { Category, ContentItem, RatingValue } from "@/types/content";
+import type { SemanticTaste } from "@/lib/semantics/taste";
 import { norm, themesFrom, type Theme } from "./taxonomy";
 import { themeName } from "./labels";
 import type { Features } from "./engine";
@@ -19,6 +20,8 @@ export interface TasteProfile {
   decades: Record<string, number>;
   categories: Record<Category, number>;
   signals: number;
+  /** Learned semantic taste (emotions, atmospheres, themes…), see lib/semantics/taste. */
+  sem?: SemanticTaste | null;
 }
 
 export interface Signal {

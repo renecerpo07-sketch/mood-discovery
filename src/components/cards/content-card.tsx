@@ -1,11 +1,13 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element -- remote covers from many CDNs; plain lazy <img> keeps them quota-free */
+import { useState } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import { Check, Heart, Star, Tv } from "lucide-react";
 import { FavoriteButton, RatingButtons } from "./item-actions";
 import { AiExplain } from "./ai-explain";
+import { SemanticInsight, SemanticTags } from "./semantic-insight";
 import { useQuickView } from "./quick-view";
 import { TiltCard } from "@/components/motion/interactive";
 import { EASE_OUT } from "@/components/motion/variants";
@@ -210,6 +212,8 @@ export function RecommendationCard({ rec, index = 0, onOpen, seedRef }: { rec: R
   const { item } = rec;
   const t = useT();
   const handle = useOpenHandler(item, () => onOpen?.(rec));
+  const [dismissed, setDismissed] = useState(false);
+  if (dismissed) return null;
   return (
     <motion.article
       initial={{ opacity: 0, y: 24 }}
@@ -237,6 +241,8 @@ export function RecommendationCard({ rec, index = 0, onOpen, seedRef }: { rec: R
           {item.subtitle && <p className="line-clamp-1 text-[13px] text-soft">{item.subtitle}</p>}
         </Link>
         <p className="mt-2 line-clamp-3 text-[13px] leading-relaxed text-soft">{rec.explanation}</p>
+        <SemanticTags rec={rec} />
+        <SemanticInsight rec={rec} seedRef={seedRef} onDismiss={() => setDismissed(true)} />
         {seedRef && <AiExplain seedRef={seedRef} candidateRef={item.ref} />}
         <div className="mt-auto flex items-center justify-between gap-2 pt-3">
           <RatingButtons item={item} compact />

@@ -48,6 +48,37 @@ export function ForYou() {
   );
 }
 
+/** DESCUBRIMIENTO: new creators and less-explored facets of the user's semantic taste. */
+export function Discovery() {
+  const t = useT();
+  const { data, error, loading, retry } = useApi<{ ready: boolean; signals: number; anchor: string[]; explore: string[]; recommendations: Recommendation[]; errors: string[] }>("/api/discovery");
+  if (data && !data.ready) {
+    return (
+      <section>
+        <SectionHeader eyebrow={t("sem.discovery.eyebrow")} title={t("sem.discovery.title")} />
+        <p className="max-w-xl text-sm text-soft">{t("sem.discovery.needSignals", { n: String(Math.max(0, 3 - data.signals)) })}</p>
+      </section>
+    );
+  }
+  return (
+    <section>
+      <SectionHeader
+        eyebrow={t("sem.discovery.eyebrow")}
+        title={data?.explore.length ? t("sem.discovery.titleExplore", { list: data.explore.slice(0, 2).map((d) => t(`sem.${d}`)).join(" · ") }) : t("sem.discovery.title")}
+      />
+      {data && data.anchor.length > 0 && <p className="-mt-2 mb-4 max-w-2xl text-sm text-soft">{t("sem.discovery.lead", { list: data.anchor.map((d) => t(`sem.${d}`)).join(", ") })}</p>}
+      {error && <ErrorState message={error.message} onRetry={retry} />}
+      {loading && (
+        <div className="grid gap-3 md:grid-cols-2">
+          {Array.from({ length: 4 }).map((_, i) => <div key={i} className="h-40 animate-pulse rounded-2xl bg-line/50" />)}
+        </div>
+      )}
+      {data && data.recommendations.length > 0 && <RecommendationGrid recs={data.recommendations} source="for-you" />}
+      {data && data.ready && !data.recommendations.length && <p className="text-sm text-soft">{t("sem.discovery.empty")}</p>}
+    </section>
+  );
+}
+
 export function DashboardMoods({ current }: { current: string | null }) {
   const labels = useLabels();
   const t = useT();
