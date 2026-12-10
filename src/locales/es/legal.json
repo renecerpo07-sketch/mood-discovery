@@ -1,0 +1,101 @@
+{
+  "eyebrow": "Legal",
+  "updated": "Última actualización: {date}",
+  "contactLink": "Abrir una consulta en GitHub",
+  "privacyLink": "Privacidad",
+  "termsLink": "Condiciones",
+  "privacy": {
+    "title": "Política de privacidad",
+    "description": "Qué datos guarda MOOD, para qué los usa y cómo puedes borrarlos.",
+    "intro": "MOOD es una plataforma para descubrir música, películas, series, libros y arte según tu estado de ánimo. Esta política explica qué datos personales tratamos cuando usas MOOD y qué control tienes sobre ellos.",
+    "who": {
+      "h": "Quién es responsable",
+      "p": "MOOD es un proyecto independiente publicado en mood-discovery.vercel.app. Su código es abierto y está disponible en GitHub. El responsable del tratamiento es la persona que mantiene el proyecto, a quien puedes contactar como se indica al final de esta página."
+    },
+    "data": {
+      "h": "Qué datos recogemos",
+      "p": "Si creas una cuenta: tu correo electrónico, tu nombre y, si entras con Google, la foto de perfil que Google comparte (nombre, correo y foto; nada más).\nLo que tú guardas en MOOD: favoritos, colecciones, valoraciones, imágenes guardadas, tu perfil cultural, tus preferencias y tu historial de moods, búsquedas y recomendaciones.\nPuedes explorar MOOD sin cuenta; en ese caso no guardamos nada en nuestros servidores.\nNo pedimos datos de pago, ni ubicación precisa, ni contactos."
+    },
+    "use": {
+      "h": "Para qué los usamos",
+      "p": "Solo para que MOOD funcione: iniciar sesión, guardar tu biblioteca, sincronizarla entre dispositivos y personalizar las recomendaciones. No vendemos tus datos, no los compartimos con anunciantes y no mostramos publicidad."
+    },
+    "providers": {
+      "h": "Servicios que usamos",
+      "p": "Supabase guarda las cuentas y la base de datos, protegida para que cada persona solo pueda leer y modificar sus propios datos.\nVercel aloja la web.\nGoogle se usa solo si eliges «Continuar con Google».\nPara buscar contenido consultamos catálogos públicos (Deezer, TMDB, Wikidata, TVmaze, Open Library, Pexels, Openverse); a ellos solo se envía el texto que buscas, nunca tu cuenta.\nSi la función de explicaciones con IA está activa, se envían a Anthropic solo datos públicos de las obras (título, autores, géneros y sinopsis) para generar el texto; nunca tus datos personales. Si usas tu propia clave de IA, se guarda solo en tu navegador, no en nuestra base de datos."
+    },
+    "storage": {
+      "h": "Cookies y almacenamiento local",
+      "p": "Usamos solo lo necesario: las cookies de sesión de Supabase para mantenerte conectado, una cookie con tu idioma (mood-locale) y el almacenamiento local del navegador para tu tema, tus búsquedas recientes, el estado del menú y, si la configuras, tu propia clave de IA. No usamos cookies de publicidad ni de rastreo."
+    },
+    "rights": {
+      "h": "Tus derechos y cómo borrar tus datos",
+      "p": "Puedes ver y editar tus datos desde tu perfil y la configuración. Puedes borrar tu cuenta en cualquier momento desde Configuración → Cuenta → «Eliminar mi cuenta»: se borran tu perfil, favoritos, colecciones, imágenes, valoraciones e historial de forma definitiva. Si quieres una copia de tus datos o tienes cualquier otra solicitud, escríbenos."
+    },
+    "retention": {
+      "h": "Cuánto tiempo los guardamos",
+      "p": "Mientras tu cuenta exista. Al eliminarla, los datos se borran de la base de datos de inmediato; las copias de seguridad del proveedor pueden conservarlos un tiempo limitado antes de desaparecer."
+    },
+    "children": {
+      "h": "Menores",
+      "p": "MOOD no está dirigido a menores de 13 años. Si crees que un menor nos ha dado datos, escríbenos y los borraremos."
+    },
+    "changes": {
+      "h": "Cambios en esta política",
+      "p": "Si cambiamos algo importante, actualizaremos esta página y la fecha de arriba."
+    },
+    "contact": {
+      "h": "Contacto",
+      "p": "Para cualquier pregunta sobre privacidad, abre una consulta en el repositorio público del proyecto."
+    }
+  },
+  "terms": {
+    "title": "Condiciones del servicio",
+    "description": "Las reglas para usar MOOD.",
+    "intro": "Estas condiciones regulan el uso de MOOD (mood-discovery.vercel.app). Al usar MOOD aceptas estas condiciones; si no estás de acuerdo, no lo uses.",
+    "accept": {
+      "h": "Aceptación",
+      "p": "Al crear una cuenta o usar MOOD confirmas que has leído estas condiciones y la política de privacidad."
+    },
+    "service": {
+      "h": "Qué es MOOD",
+      "p": "MOOD es un servicio gratuito para descubrir y organizar música, películas, series, libros y arte según tu estado de ánimo. Se ofrece «tal cual» y puede cambiar, interrumpirse o dejar de existir sin previo aviso."
+    },
+    "account": {
+      "h": "Tu cuenta",
+      "p": "Eres responsable de mantener segura tu cuenta y de la información que guardas en ella. Puedes eliminarla cuando quieras desde la configuración."
+    },
+    "use": {
+      "h": "Uso aceptable",
+      "p": "No uses MOOD para actividades ilegales, para intentar acceder a datos de otras personas, para sobrecargar el servicio de forma automatizada ni para subir contenido que no tengas derecho a usar."
+    },
+    "content": {
+      "h": "Tu contenido",
+      "p": "Lo que guardas (colecciones, notas, valoraciones, imágenes) sigue siendo tuyo. Solo lo usamos para mostrártelo y hacer funcionar el servicio."
+    },
+    "third": {
+      "h": "Contenido de terceros",
+      "p": "Los títulos, portadas, imágenes, vistas previas y datos de catálogo pertenecen a sus autores y se muestran a través de servicios públicos (Deezer, TMDB, Wikidata, TVmaze, Open Library, Pexels, Openverse y otros), con sus propias condiciones. MOOD no aloja ni vende ese contenido y los enlaces externos son responsabilidad de esos sitios."
+    },
+    "ai": {
+      "h": "Recomendaciones y textos generados",
+      "p": "Las recomendaciones y las explicaciones generadas con IA son orientativas y pueden contener errores. No sustituyen la información oficial de cada obra."
+    },
+    "liability": {
+      "h": "Responsabilidad",
+      "p": "En la medida en que la ley lo permita, MOOD no se hace responsable de daños derivados del uso o de la imposibilidad de usar el servicio, ni del contenido de servicios de terceros."
+    },
+    "termination": {
+      "h": "Suspensión",
+      "p": "Podemos suspender cuentas que incumplan estas condiciones. Tú puedes dejar de usar MOOD y eliminar tu cuenta en cualquier momento."
+    },
+    "changes": {
+      "h": "Cambios",
+      "p": "Podemos actualizar estas condiciones. Publicaremos la nueva versión aquí con su fecha."
+    },
+    "contact": {
+      "h": "Contacto",
+      "p": "Para dudas sobre estas condiciones, abre una consulta en el repositorio público del proyecto."
+    }
+  }
+}

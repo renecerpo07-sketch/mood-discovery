@@ -364,6 +364,14 @@ export function AppFooter() {
           <MoodMark className="h-3.5 w-auto" /> MOOD — {t("nav.tagline")}{" "}
           <Link href="/brand" className={a}>
             {t("nav.brand")}
+          </Link>{" "}
+          ·{" "}
+          <Link href="/privacy" className={a}>
+            {t("legal.privacyLink")}
+          </Link>{" "}
+          ·{" "}
+          <Link href="/terms" className={a}>
+            {t("legal.termsLink")}
           </Link>
         </p>
         <p className="max-w-2xl leading-relaxed">
