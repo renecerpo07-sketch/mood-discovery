@@ -157,7 +157,8 @@ export function compareWorks(a: WorkSemantics, b: WorkSemantics, userFacetWeight
   }
 
   const sharedGenres = a.genres.filter((g) => b.genres.includes(g));
-  const fa = a.families ?? [], fb = b.families ?? [];
+  // Only the main families count (an artist can carry many genres in Wikidata).
+  const fa = (a.families ?? []).slice(0, 2), fb = (b.families ?? []).slice(0, 2);
   const sharedFamilies = fa.filter((f) => fb.includes(f));
   if (w.genre && fa.length && fb.length) {
     // Music: genre families (dream pop ≈ shoegaze ≈ slowcore) plus exact verified styles.

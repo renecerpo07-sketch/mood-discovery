@@ -115,7 +115,7 @@ export function semanticExplanation(seed: ContentItem, cand: ContentItem, s: Sim
     parts.push(t("sem.explain.weak", { noun, seed: seed.title }));
   }
   if (s.sharedFamilies?.length && cand.category === "music" && seed.category === "music") {
-    parts.push(t("sem.explain.family", { family: s.sharedFamilies.slice(0, 2).map((f) => t(`sem.family.${f}.name`)).join(" / ") }));
+    parts.push(t("sem.explain.family", { family: s.sharedFamilies.slice(0, 2).map((f) => t(`sem.family.${f}.name`)).join(" · ") }));
   }
   if (s.differs.length && shared.length) parts.push(t("sem.explain.differs", { list: names(s.differs, 2) }));
   if (aff.hits.length) parts.push(t("sem.explain.profile", { list: names(aff.hits, 2) }));

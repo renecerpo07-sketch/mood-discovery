@@ -31,7 +31,7 @@ export function KeyIdeas({ ideas, detailed = false, className }: { ideas?: KeyId
     <div className={cn("mt-2 text-[11.5px] leading-snug text-soft", className)}>
       <p>
         <span className="eyebrow mr-1 !text-[9px]">{t("sem.ui.keyIdeas")}</span>
-        {family && <span className="font-semibold text-lavender">{ideas.families.slice(0, 2).map((f) => t(`sem.family.${f}.name`)).join(" / ")}</span>}
+        {family && <span className="font-semibold text-lavender">{ideas.families.slice(0, 2).map((f) => t(`sem.family.${f}.name`)).join(" · ")}</span>}
         {ideas.styles.length > 0 && <span>{family ? " · " : ""}{ideas.styles.slice(0, 3).join(", ")}</span>}
       </p>
       {detailed && family && <p className="mt-1 text-fg/90">{t(`sem.family.${family}.idea`)}</p>}
@@ -193,7 +193,7 @@ export function SemanticInsight({ rec, seedRef, onDismiss }: { rec: Recommendati
           {sem.sharedFamilies && sem.sharedFamilies.length > 0 && (
             <p>
               <span className="text-fg">{t("sem.ui.sameFamily")}: </span>
-              {sem.sharedFamilies.slice(0, 2).map((f) => t(`sem.family.${f}.name`)).join(" / ")}
+              {sem.sharedFamilies.slice(0, 2).map((f) => t(`sem.family.${f}.name`)).join(" · ")}
             </p>
           )}
           <dl className="space-y-1">
